@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ==================== FULL FAVICON BLOCK ==================== -->
+<link rel="apple-touch-icon" sizes="180x180" href="/my-favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/my-favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/my-favicon/favicon-16x16.png">
+<link rel="shortcut icon" href="/my-favicon/favicon.ico">
+<link rel="manifest" href="/my-favicon/site.webmanifest">
+<meta name="theme-color" content="#1B3A4B">
+<!-- ==================== END FAVICON BLOCK ==================== -->
+<meta name="robots" content="noindex, nofollow">
+<title>Lustforlife — Панель управления</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#1B3A4B;--sea-light:#2E5A6E;--gold:#C8A96E;--gold-light:#D4BE8E;--sand:#F5F1EB;--sand-dark:#C4B8A5;--white:#FEFCF9;--text:#3D3529;--text-light:#6B5D50;--red:#C0392B;--green:#27AE60;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--sand);color:var(--text);}
+
+.login-wrap{display:flex;align-items:center;justify-content:center;height:100vh;}
+.login-box{background:var(--white);padding:3rem;width:380px;box-shadow:0 4px 30px rgba(0,0,0,0.08);}
+.login-box h1{font-size:1.4rem;color:var(--sea);margin-bottom:0.5rem;}
+.login-box p{font-size:0.85rem;color:var(--text-light);margin-bottom:2rem;}
+.login-box input{width:100%;padding:0.8rem 1rem;border:1px solid #ddd;font-family:inherit;font-size:0.9rem;margin-bottom:1rem;outline:none;}
+.login-box input:focus{border-color:var(--sea);}
+.login-box button{width:100%;padding:0.9rem;background:var(--sea);color:white;border:none;font-family:inherit;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;}
+.login-box button:hover{background:var(--sea-light);}
+.login-error{color:var(--red);font-size:0.8rem;margin-bottom:1rem;display:none;}
+
+.admin{display:none;}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;background:var(--sea);padding:1.5rem 0;color:white;z-index:50;overflow-y:auto;display:flex;flex-direction:column;}
+.sidebar-brand{font-size:1.1rem;font-weight:500;padding:0 1.2rem 1.5rem;letter-spacing:0.05em;}
+.sidebar-brand span{font-size:0.65rem;display:block;color:var(--gold);letter-spacing:0.15em;text-transform:uppercase;margin-top:0.2rem;}
+.sidebar a{display:block;padding:0.7rem 1.2rem;color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.82rem;transition:all 0.2s;border-left:3px solid transparent;}
+.sidebar a:hover,.sidebar a.active{color:white;background:rgba(255,255,255,0.05);border-left-color:var(--gold);}
+.sidebar-section{font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.25);padding:1.2rem 1.2rem 0.4rem;margin-top:0.5rem;}
+.sidebar-bottom{margin-top:auto;padding-top:1rem;}
+.sidebar-bottom a{font-size:0.75rem;color:rgba(255,255,255,0.3);}
+
+.curr-toggle{display:flex;gap:0.25rem;padding:0.7rem 1.2rem 0.3rem;}
+.curr-btn{flex:1;padding:0.35rem 0;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.45);font-family:inherit;font-size:0.68rem;letter-spacing:0.06em;cursor:pointer;transition:all 0.2s;}
+.curr-btn.active{background:rgba(200,169,110,0.18);border-color:var(--gold);color:var(--gold);}
+.curr-btn:hover:not(.active){color:rgba(255,255,255,0.75);border-color:rgba(255,255,255,0.25);}
+.curr-rate-note{font-size:0.54rem;color:rgba(255,255,255,0.2);text-align:center;padding:0 1.2rem 0.8rem;letter-spacing:0.04em;}
+
+.main{margin-left:220px;padding:1.5rem 2rem;min-height:100vh;}
+.page-title{font-size:1.4rem;font-weight:600;color:var(--sea);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.8rem;}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem;}
+.stat{background:var(--white);padding:1.2rem;box-shadow:0 1px 8px rgba(0,0,0,0.04);}
+.stat-num{font-size:1.8rem;font-weight:700;color:var(--sea);}
+.stat-lbl{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);margin-top:0.2rem;}
+
+.cal-nav{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-bottom:1.5rem;}
+.cal-nav button{background:var(--sea);color:white;border:none;padding:0.5rem 1rem;cursor:pointer;font-family:inherit;font-size:0.8rem;border-radius:3px;}
+.cal-nav button:hover{background:var(--sea-light);}
+.cal-nav span{font-size:1.1rem;font-weight:600;color:var(--sea);min-width:180px;text-align:center;}
+
+.room-cal{background:var(--white);margin-bottom:1.5rem;box-shadow:0 1px 8px rgba(0,0,0,0.04);overflow:hidden;}
+.room-cal-header{background:var(--sea);color:white;padding:0.8rem 1.2rem;font-size:0.9rem;font-weight:500;display:flex;justify-content:space-between;align-items:center;}
+.room-cal-header .room-type{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);}
+.cal-head{padding:0.5rem;text-align:center;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);background:var(--sand);}
+.cal-day{min-height:48px;padding:0.3rem;border:1px solid var(--sand);position:relative;font-size:0.75rem;cursor:default;}
+.cal-day.empty{background:rgba(0,0,0,0.01);}
+.cal-day .day-num{font-weight:500;color:var(--text);margin-bottom:2px;}
+.cal-day.today .day-num{color:var(--gold);font-weight:700;}
+.cal-booking{font-size:0.6rem;padding:1px 4px;border-radius:2px;margin:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:white;cursor:pointer;position:relative;}
+.cal-booking:hover{opacity:0.85;}
+.tooltip{display:none;position:absolute;z-index:100;background:var(--sea);color:white;padding:0.6rem 0.8rem;font-size:0.72rem;line-height:1.5;border-radius:4px;box-shadow:0 4px 15px rgba(0,0,0,0.2);white-space:nowrap;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:4px;}
+.cal-booking:hover .tooltip{display:block;}
+.cal-legend{display:flex;gap:0.8rem;flex-wrap:wrap;margin-bottom:1rem;padding:0.6rem 0.8rem;background:var(--white);box-shadow:0 1px 8px rgba(0,0,0,0.04);}
+.cal-legend span{display:flex;align-items:center;gap:0.4rem;font-size:0.72rem;color:var(--text-light);}
+.leg-dot{display:inline-block;width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+
+.block-modal{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;}
+.block-modal.open{display:flex;}
+.block-box{background:var(--white);width:440px;max-width:95vw;padding:2rem;box-shadow:0 10px 40px rgba(0,0,0,0.15);}
+.block-box h3{font-size:1.1rem;color:var(--sea);margin-bottom:1.5rem;}
+.block-box .fg{margin-bottom:1rem;}
+.block-box label{display:block;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);margin-bottom:0.3rem;}
+.block-box input,.block-box select,.block-box textarea{width:100%;padding:0.7rem;border:1px solid var(--sand-dark);font-family:inherit;font-size:0.85rem;outline:none;}
+.block-box input:focus,.block-box select:focus{border-color:var(--sea);}
+.block-box textarea{resize:vertical;min-height:60px;}
+.block-box .row2{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;}
+.btn{padding:0.7rem 1.5rem;font-family:inherit;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border:none;transition:all 0.2s;}
+.btn-sea{background:var(--sea);color:white;}.btn-sea:hover{background:var(--sea-light);}
+.btn-outline{background:transparent;color:var(--text-light);border:1px solid var(--sand-dark);}.btn-outline:hover{border-color:var(--sea);color:var(--sea);}
+.btn-red{background:transparent;color:var(--red);border:1px solid var(--red);}.btn-red:hover{background:var(--red);color:white;}
+.btn-green{background:transparent;color:var(--green);border:1px solid var(--green);}.btn-green:hover{background:var(--green);color:white;}
+.msg{padding:0.6rem 0.8rem;font-size:0.8rem;margin:0.8rem 0;display:none;}
+.msg.ok{background:#E8F5E9;color:var(--green);display:block;}.msg.err{background:#FFEBEE;color:var(--red);display:block;}
+
+.detail-page{display:none;}.detail-page.active{display:block;}
+.detail-card{background:var(--white);padding:2rem;box-shadow:0 1px 8px rgba(0,0,0,0.04);margin-bottom:1.5rem;}
+.detail-card h3{font-size:1rem;font-weight:600;color:var(--sea);margin-bottom:1.2rem;padding-bottom:0.8rem;border-bottom:1px solid var(--sand);}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.detail-item label{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);display:block;}
+.detail-item .val{font-size:0.95rem;color:var(--text);margin-top:0.2rem;}
+.detail-item .val.big{font-size:1.3rem;font-weight:600;color:var(--sea);}
+.badge{display:inline-block;padding:0.2rem 0.6rem;font-size:0.65rem;letter-spacing:0.05em;text-transform:uppercase;border-radius:2px;}
+.badge-confirmed{background:#E8F5E9;color:var(--green);}.badge-cancelled{background:#FFEBEE;color:var(--red);}.badge-blocked{background:#FFF3E0;color:#E65100;}
+
+.email-thread{max-height:400px;overflow-y:auto;margin-bottom:1rem;}
+.email-msg{padding:1rem;margin-bottom:0.8rem;border-left:3px solid;border-radius:0 4px 4px 0;}
+.email-msg.outgoing{background:rgba(46,90,110,0.05);border-color:var(--sea);}
+.email-msg.incoming{background:rgba(200,169,110,0.05);border-color:var(--gold);}
+.email-meta{font-size:0.68rem;color:var(--text-light);margin-bottom:0.4rem;}
+.email-subject{font-weight:600;font-size:0.85rem;color:var(--sea);margin-bottom:0.3rem;}
+.email-body{font-size:0.85rem;line-height:1.6;color:var(--text);}
+.compose{background:var(--sand);padding:1.2rem;margin-top:0.5rem;}
+.compose input,.compose textarea{width:100%;padding:0.7rem;border:1px solid var(--sand-dark);font-family:inherit;font-size:0.85rem;outline:none;margin-bottom:0.8rem;background:white;}
+.compose textarea{min-height:100px;resize:vertical;}
+
+.tbl{width:100%;border-collapse:collapse;background:var(--white);}
+.tbl th{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);text-align:left;padding:0.8rem 1rem;border-bottom:1px solid var(--sand);background:var(--sand);}
+.tbl td{padding:0.7rem 1rem;font-size:0.82rem;border-bottom:1px solid var(--sand);}
+.tbl tr:hover{background:rgba(200,169,110,0.03);}
+.tbl-filters{display:flex;gap:0.5rem;margin-bottom:1rem;}
+.tbl-filters select{padding:0.5rem;border:1px solid var(--sand-dark);font-family:inherit;font-size:0.8rem;outline:none;}
+
+/* ─── Messages group toggle ─── */
+.msg-group-toggle{display:flex;gap:0;margin-bottom:1.5rem;border:1px solid var(--sand-dark);width:fit-content;}
+.msg-group-btn{padding:0.55rem 1.4rem;font-family:inherit;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;border:none;background:var(--white);color:var(--text-light);cursor:pointer;transition:all 0.2s;}
+.msg-group-btn.active{background:var(--sea);color:white;}
+.msg-group-btn:hover:not(.active){background:var(--sand);color:var(--text);}
+
+/* ─── Archive button on message row ─── */
+.msg-row-archive{background:none;border:1px solid rgba(196,184,165,0.5);color:var(--text-light);font-family:inherit;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.25rem 0.6rem;cursor:pointer;transition:all 0.2s;white-space:nowrap;flex-shrink:0;}
+.msg-row-archive:hover{border-color:var(--sea);color:var(--sea);}
+.msg-row-archive.unarchive:hover{border-color:var(--green);color:var(--green);}
+
+/* ─── Messages tab ─── */
+.msg-row{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--white);border-bottom:1px solid var(--sand);cursor:pointer;transition:background 0.15s;}
+.msg-row:last-child{border-bottom:none;}
+.msg-row:hover{background:var(--sand);}
+.msg-row.has-unread{background:#FFF8F0;}
+.msg-row-avatar{width:42px;height:42px;border-radius:50%;background:var(--sea);color:white;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:600;flex-shrink:0;text-transform:uppercase;}
+.msg-row-body{flex:1;min-width:0;}
+.msg-row-top{display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.15rem;}
+.msg-row-name{font-weight:600;font-size:0.9rem;color:var(--sea);}
+.msg-row-room{font-size:0.72rem;color:var(--text-light);background:var(--sand);padding:1px 6px;border-radius:2px;}
+.msg-row-dates{font-size:0.72rem;color:var(--text-light);margin-bottom:0.2rem;}
+.msg-row-snippet{font-size:0.8rem;color:var(--text-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.msg-row-snippet.no-msgs{font-style:italic;color:var(--sand-dark);}
+.msg-row-meta{display:flex;flex-direction:column;align-items:flex-end;gap:0.35rem;flex-shrink:0;}
+.msg-unread-dot{background:#E53935;color:white;border-radius:10px;padding:1px 8px;font-size:0.68rem;font-weight:700;}
+.msg-row-time{font-size:0.68rem;color:var(--text-light);}
+
+/* ─── Mobile hamburger button ─── */
+.mob-header{display:none;background:var(--sea);padding:0.8rem 1.2rem;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:60;}
+.mob-brand{color:var(--sand);font-size:1rem;font-weight:500;letter-spacing:0.05em;}
+.mob-hamburger{background:none;border:none;cursor:pointer;padding:0.3rem;display:flex;flex-direction:column;gap:5px;}
+.mob-hamburger span{display:block;width:22px;height:2px;background:rgba(255,255,255,0.85);transition:all 0.3s;}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:49;}
+.sidebar-overlay.open{display:block;}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+
+@media(max-width:900px){
+  .mob-header{display:flex;}
+  .sidebar{position:fixed;left:-240px;top:0;bottom:0;width:220px;z-index:50;transition:left 0.3s ease;overflow-y:auto;}
+  .sidebar.mob-open{left:0;}
+  .sidebar-bottom{margin-top:2rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.1);}
+  .main{margin-left:0;padding:1rem;}
+  .stats{grid-template-columns:1fr 1fr 1fr!important;}
+  .cal-day{min-height:36px;font-size:0.65rem;}
+  .detail-grid{grid-template-columns:1fr;}
+  .block-box .row2{grid-template-columns:1fr;}
+  .tbl-filters{flex-wrap:wrap;}
+}
+@media(max-width:600px){
+  .stats{grid-template-columns:1fr 1fr!important;}
+  .cal-day{min-height:28px;font-size:0.58rem;}
+  .cal-head{font-size:0.55rem;padding:0.3rem;}
+  .block-box{padding:1.5rem 1rem;}
+  .page-title{font-size:1.1rem;}
+}
+@media(max-width:390px){
+  .main{padding:0.8rem;}
+  .stat-num{font-size:1.4rem;}
+}
+
+/* ─── Toast notifications ─── */
+.toast-wrap{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;gap:0.5rem;pointer-events:none;}
+.toast{background:var(--sea);color:white;padding:0.8rem 1.2rem;font-size:0.82rem;border-radius:4px;box-shadow:0 4px 20px rgba(0,0,0,0.2);display:flex;align-items:center;gap:0.6rem;max-width:320px;opacity:0;transform:translateY(8px);transition:all 0.25s;pointer-events:auto;}
+.toast.show{opacity:1;transform:translateY(0);}
+.toast.toast-ok{border-left:3px solid var(--green);}
+.toast.toast-err{border-left:3px solid var(--red);}
+.toast.toast-info{border-left:3px solid var(--gold);}
+
+/* ─── Confirm dialog ─── */
+.confirm-modal{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;}
+.confirm-modal.open{display:flex;}
+.confirm-box{background:var(--white);padding:2rem;width:360px;max-width:95vw;box-shadow:0 10px 40px rgba(0,0,0,0.2);}
+.confirm-box p{font-size:0.95rem;color:var(--text);margin-bottom:1.5rem;line-height:1.5;}
+.confirm-box .row{display:flex;gap:0.5rem;justify-content:flex-end;}
+
+/* ─── Bookings search bar ─── */
+.tbl-search{padding:0.5rem 0.8rem;border:1px solid var(--sand-dark);font-family:inherit;font-size:0.8rem;outline:none;width:220px;}
+.tbl-search:focus{border-color:var(--sea);}
+.tbl-date{padding:0.5rem 0.7rem;border:1px solid var(--sand-dark);font-family:inherit;font-size:0.8rem;outline:none;}
+.tbl-date:focus{border-color:var(--sea);}
+.btn-sm{padding:0.45rem 1rem;font-size:0.72rem;letter-spacing:0.06em;}
+
+/* ─── Revenue chart ─── */
+.chart-wrap{background:var(--white);box-shadow:0 1px 8px rgba(0,0,0,0.04);padding:1.5rem;margin-bottom:2rem;}
+.chart-title{font-size:0.88rem;font-weight:600;color:var(--sea);margin-bottom:1.2rem;display:flex;justify-content:space-between;align-items:center;}
+.chart-title span{font-size:0.72rem;color:var(--text-light);font-weight:400;}
+.chart-svg{width:100%;display:block;overflow:visible;}
+.chart-bar{transition:opacity 0.15s;cursor:default;}
+.chart-bar:hover{opacity:0.8;}
+.chart-occ-line{fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round;}
+.chart-occ-dot{fill:var(--gold);cursor:default;}
+
+/* ─── Users tab ─── */
+.user-row{display:flex;align-items:center;gap:1rem;padding:0.9rem 1.2rem;background:var(--white);border-bottom:1px solid var(--sand);cursor:pointer;transition:background 0.15s;}
+.user-row:hover{background:var(--sand);}
+.user-row:last-child{border-bottom:none;}
+.user-avatar{width:38px;height:38px;border-radius:50%;background:var(--sea-light);color:white;display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:600;flex-shrink:0;text-transform:uppercase;}
+.user-row-body{flex:1;min-width:0;}
+.user-row-name{font-weight:600;font-size:0.88rem;color:var(--sea);}
+.user-row-email{font-size:0.75rem;color:var(--text-light);}
+.user-row-meta{font-size:0.72rem;color:var(--text-light);text-align:right;flex-shrink:0;}
+.user-row-bookings{font-weight:600;color:var(--sea);font-size:0.85rem;}
+
+/* ─── Promo codes ─── */
+.promo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-bottom:2rem;}
+.promo-card{background:var(--white);padding:1.4rem;box-shadow:0 1px 8px rgba(0,0,0,0.04);}
+.promo-card.inactive-card{opacity:0.6;}
+.promo-code-text{font-size:1.15rem;font-weight:700;color:var(--sea);letter-spacing:0.12em;font-family:'Courier New',monospace;}
+.promo-pct{font-size:1rem;color:var(--green);font-weight:600;margin-left:0.5rem;}
+.promo-status{display:inline-block;padding:0.15rem 0.5rem;font-size:0.6rem;letter-spacing:0.06em;text-transform:uppercase;border-radius:2px;vertical-align:middle;}
+.promo-status.on{background:#E8F5E9;color:var(--green);}
+.promo-status.off{background:#F5F5F5;color:var(--text-light);}
+.promo-meta{font-size:0.75rem;color:var(--text-light);margin-top:0.5rem;line-height:1.6;}
+.promo-actions{margin-top:0.8rem;display:flex;gap:0.5rem;}
+.promo-form{background:var(--white);padding:1.5rem;box-shadow:0 1px 8px rgba(0,0,0,0.04);margin-bottom:1.5rem;}
+.promo-form h3{font-size:0.9rem;color:var(--sea);font-weight:600;margin-bottom:1.2rem;}
+.promo-form-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:0.8rem;align-items:end;}
+.promo-form input{width:100%;padding:0.65rem 0.8rem;border:1px solid var(--sand-dark);font-family:inherit;font-size:0.85rem;outline:none;}
+.promo-form input:focus{border-color:var(--sea);}
+.promo-form label{display:block;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);margin-bottom:0.3rem;}
+@media(max-width:700px){.promo-form-row{grid-template-columns:1fr 1fr;}}
+
+/* ─── Tab display ─── */
+.tab{display:none;}.tab.active{display:block;}
+
+/* ─── Today's arrivals/departures widget ─── */
+.today-widget{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.5rem;}
+.today-section{background:var(--white);padding:1.2rem;box-shadow:0 1px 8px rgba(0,0,0,0.04);}
+.today-section h3{font-size:0.88rem;color:var(--sea);font-weight:600;margin-bottom:0.8rem;display:flex;align-items:center;gap:0.4rem;}
+.today-list{font-size:0.8rem;}
+.today-guest{padding:0.5rem 0;border-bottom:1px solid var(--sand);display:flex;justify-content:space-between;align-items:center;}
+.today-guest:last-child{border-bottom:none;}
+.today-name{color:var(--sea);cursor:pointer;font-weight:500;}
+.today-name:hover{text-decoration:underline;}
+.today-room{color:var(--text-light);font-size:0.75rem;}
+.today-empty{color:var(--text-light);padding:0.8rem;text-align:center;}
+
+/* ─── Quick action buttons ─── */
+.quick-btn{border:none;cursor:pointer;font-size:0.7rem;padding:0.25rem 0.5rem;border-radius:3px;font-family:inherit;margin-left:0.3rem;}
+.quick-confirm{background:#E8F5E9;color:#27AE60;}
+.quick-confirm:hover{background:#C8E6C9;}
+.quick-cancel{background:#FFEBEE;color:#C0392B;}
+.quick-cancel:hover{background:#FFCDD2;}
+
+/* ─── Occupancy heatmap ─── */
+.occ-heatmap{background:var(--white);box-shadow:0 1px 8px rgba(0,0,0,0.04);margin-bottom:1rem;padding:0.8rem;}
+.occ-label{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);margin-bottom:0.5rem;}
+.occ-row{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;}
+.occ-cell{min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:500;border-radius:3px;flex-shrink:0;}
+
+/* ─── Room revenue breakdown ─── */
+.room-revenue-wrap{background:var(--white);box-shadow:0 1px 8px rgba(0,0,0,0.04);padding:1.2rem;margin-top:1.5rem;}
+.room-rev-row{display:flex;align-items:center;gap:0.8rem;margin-bottom:0.6rem;}
+.room-rev-name{width:110px;font-size:0.78rem;color:var(--text);flex-shrink:0;}
+.room-rev-bar-bg{flex:1;height:14px;background:var(--sand);border-radius:3px;overflow:hidden;}
+.room-rev-bar{height:100%;background:var(--gold);border-radius:3px;transition:width 0.5s;}
+.room-rev-val{font-size:0.75rem;color:var(--text);white-space:nowrap;min-width:120px;text-align:right;}
+</style>
+</head>
+<body>
+
+<div class="login-wrap" id="loginWrap">
+  <div class="login-box">
+    <h1>Lustforlife</h1>
+    <p>Панель управления отелем</p>
+    <div class="login-error" id="loginError">Неверный логин или пароль</div>
+    <input type="text" id="loginUser" placeholder="Логин">
+    <input type="password" id="loginPass" placeholder="Пароль">
+    <button onclick="doLogin()">Войти</button>
+  </div>
+</div>
+
+<div class="admin" id="adminPanel">
+
+<!-- Mobile sticky header -->
+<div class="mob-header">
+  <span class="mob-brand">Lustforlife</span>
+  <button class="mob-hamburger" onclick="toggleSidebar()" id="mobHamburger" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<div class="sidebar" id="adminSidebar">
+  <div class="sidebar-brand">Lustforlife <span>Панель управления</span></div>
+  <a href="#" class="active" data-tab="dashboard" onclick="showTab(this,'dashboard');closeSidebar()">📊 Главная</a>
+  <a href="#" data-tab="calendar" onclick="showTab(this,'calendar');closeSidebar()">📅 Календарь номеров</a>
+  <a href="#" data-tab="bookings" onclick="showTab(this,'bookings');closeSidebar()">📋 Все бронирования</a>
+  <a href="#" data-tab="users" onclick="showTab(this,'users');closeSidebar()">👥 Пользователи</a>
+  <a href="#" data-tab="promos" onclick="showTab(this,'promos');closeSidebar()">🎟 Промокоды</a>
+  <a href="#" data-tab="messages" onclick="showTab(this,'messages');closeSidebar()">💬 Сообщения <span id="unreadBadge" style="display:none;background:#E53935;color:white;border-radius:10px;padding:1px 7px;font-size:0.7rem;margin-left:4px;font-style:normal;"></span></a>
+  <div class="sidebar-section">Валюта</div>
+  <div class="curr-toggle">
+    <button class="curr-btn active" id="adminBtnUAH" onclick="setAdminCurr('uah')">₴ UAH</button>
+    <button class="curr-btn" id="adminBtnUSD" onclick="setAdminCurr('usd')">$ USD</button>
+    <button class="curr-btn" id="adminBtnEUR" onclick="setAdminCurr('eur')">€ EUR</button>
+  </div>
+  <div class="curr-rate-note" id="adminRateNote">загрузка курса…</div>
+
+  <div class="sidebar-section">Быстрые действия</div>
+  <a href="#" onclick="openBlockModal();closeSidebar()">➕ Заблокировать даты</a>
+  <a href="#" onclick="syncBookingCom();closeSidebar()">🔄 Синхр. Booking.com</a>
+  <div class="sidebar-bottom">
+    <a href="#" onclick="doLogout()">← Выйти</a>
+    <a href="../" style="display:block;margin-top:0.3rem;">← На сайт</a>
+  </div>
+</div>
+
+<div class="main">
+
+<div class="tab active" id="tab-dashboard">
+  <h1 class="page-title">📊 Главная</h1>
+  <div class="stats" style="grid-template-columns:repeat(5,1fr);">
+    <div class="stat"><div class="stat-num" id="sBookings">-</div><div class="stat-lbl">Бронирований</div></div>
+    <div class="stat"><div class="stat-num" id="sUpcoming">-</div><div class="stat-lbl">Предстоящих</div></div>
+    <div class="stat"><div class="stat-num" id="sRevenue">-</div><div class="stat-lbl">Выручка</div></div>
+    <div class="stat"><div class="stat-num" id="sOccupancy">-</div><div class="stat-lbl">Заполняемость (тек. мес.)</div></div>
+    <div class="stat"><div class="stat-num" id="sUsers">-</div><div class="stat-lbl">Пользователей</div></div>
+  </div>
+
+  <div class="today-widget" id="todayWidget">
+    <div class="today-section">
+      <h3>🛬 Заезд сегодня</h3>
+      <div id="arrivingList" class="today-list"></div>
+    </div>
+    <div class="today-section">
+      <h3>🛫 Выезд сегодня</h3>
+      <div id="departingList" class="today-list"></div>
+    </div>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Выручка по месяцам <span id="chartNote">загрузка…</span></div>
+    <svg class="chart-svg" id="revenueChart" height="220" aria-label="Выручка по месяцам"></svg>
+    <div style="display:flex;gap:1.5rem;margin-top:0.8rem;font-size:0.72rem;color:var(--text-light);">
+      <span style="display:flex;align-items:center;gap:0.4rem;"><i style="display:inline-block;width:12px;height:12px;background:var(--sea);border-radius:2px;"></i>Выручка (₴)</span>
+      <span style="display:flex;align-items:center;gap:0.4rem;"><i style="display:inline-block;width:16px;height:3px;background:var(--gold);border-radius:2px;"></i>Заполняемость (%)</span>
+    </div>
+  </div>
+
+  <div id="roomRevenueWrap"></div>
+
+  <div style="background:var(--white);box-shadow:0 1px 8px rgba(0,0,0,0.04);padding:1.2rem;">
+    <h3 style="font-size:0.9rem;color:var(--sea);margin-bottom:1rem;">Ближайшие бронирования</h3>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Гость</th><th>Номер</th><th>Заезд</th><th>Выезд</th><th>Статус</th><th></th></tr></thead>
+    <tbody id="dashNext"></tbody></table></div>
+  </div>
+</div>
+
+<div class="tab" id="tab-calendar">
+  <h1 class="page-title">📅 Календарь номеров</h1>
+  <div class="cal-nav">
+    <button onclick="calNav(-1)">← Назад</button>
+    <span id="calMonth"></span>
+    <button onclick="calNav(1)">Вперёд →</button>
+  </div>
+  <div class="cal-legend">
+    <span><i class="leg-dot" style="background:#2E86AB"></i>Бронь с сайта</span>
+    <span><i class="leg-dot" style="background:#7A7062"></i>Телефонная бронь</span>
+    <span><i class="leg-dot" style="background:#0D6B5E"></i>Booking.com гость</span>
+    <span><i class="leg-dot" style="background:#8B3A3A"></i>Booking.com закрыто</span>
+  </div>
+  <div id="calOccupancy"></div>
+  <div id="calRooms"></div>
+</div>
+
+<div class="tab" id="tab-bookings">
+  <h1 class="page-title">📋 Все бронирования</h1>
+  <div class="cal-legend" style="margin-bottom:1rem;">
+    <span><i class="leg-dot" style="background:#2E86AB"></i>Бронь с сайта</span>
+    <span><i class="leg-dot" style="background:#7A7062"></i>Телефонная бронь</span>
+    <span><i class="leg-dot" style="background:#0D6B5E"></i>Booking.com гость</span>
+    <span><i class="leg-dot" style="background:#8B3A3A"></i>Booking.com закрыто</span>
+  </div>
+  <div class="tbl-filters" style="flex-wrap:wrap;">
+    <select id="fStatus" onchange="loadAllBookings()">
+      <option value="all">Все</option><option value="upcoming">Предстоящие</option><option value="past">Прошедшие</option><option value="cancelled">Отменённые</option>
+    </select>
+    <select id="fRoom" onchange="loadAllBookings()"><option value="">Все номера</option></select>
+    <input type="date" class="tbl-date" id="fDateFrom" title="Заезд от" onchange="loadAllBookings()">
+    <input type="date" class="tbl-date" id="fDateTo" title="Заезд до" onchange="loadAllBookings()">
+    <input type="text" class="tbl-search" id="fSearch" placeholder="Поиск по имени / email..." oninput="filterBookingsLocal()">
+    <button class="btn btn-outline btn-sm" onclick="exportBookingsCSV()" title="Скачать CSV">⬇ CSV</button>
+  </div>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>ID</th><th>Гость</th><th>Номер</th><th>Заезд</th><th>Выезд</th><th>Цена</th><th>Источник</th><th>Статус</th><th></th></tr></thead>
+  <tbody id="bookingsBody"></tbody></table></div>
+</div>
+
+<div class="tab" id="tab-messages">
+  <h1 class="page-title">💬 Сообщения</h1>
+  <div class="msg-group-toggle">
+    <button class="msg-group-btn active" id="msgGrpMain" onclick="switchMsgGroup('main')">📥 Основные</button>
+    <button class="msg-group-btn" id="msgGrpArchive" onclick="switchMsgGroup('archive')">🗄 Архив</button>
+  </div>
+  <div id="msgList" style="box-shadow:0 1px 8px rgba(0,0,0,0.04);background:var(--white);">
+    <p style="text-align:center;padding:2rem;color:var(--text-light);">Загрузка...</p>
+  </div>
+</div>
+
+<!-- ─── Users tab ─── -->
+<div class="tab" id="tab-users">
+  <h1 class="page-title">👥 Пользователи</h1>
+  <div class="tbl-filters" style="margin-bottom:1rem;">
+    <input type="text" class="tbl-search" id="uSearch" placeholder="Поиск по имени / email..." oninput="filterUsersLocal()" style="width:280px;">
+  </div>
+  <div id="usersList" style="background:var(--white);box-shadow:0 1px 8px rgba(0,0,0,0.04);">
+    <p style="text-align:center;padding:2rem;color:var(--text-light);">Загрузка...</p>
+  </div>
+</div>
+
+<!-- ─── Promo codes tab ─── -->
+<div class="tab" id="tab-promos">
+  <h1 class="page-title">🎟 Промокоды</h1>
+
+  <div class="promo-form">
+    <h3>Создать новый промокод</h3>
+    <div id="promoMsg" class="msg"></div>
+    <div class="promo-form-row">
+      <div><label>Код</label><input type="text" id="promoCode" placeholder="SUMMER10" style="text-transform:uppercase;"></div>
+      <div><label>Скидка %</label><input type="number" id="promoPercent" placeholder="10" min="1" max="99"></div>
+      <div><label>Макс. использований (0 = ∞)</label><input type="number" id="promoMaxUses" placeholder="0" min="0"></div>
+      <div><button class="btn btn-sea btn-sm" onclick="createPromo()" style="width:100%;padding:0.67rem 1rem;">Создать</button></div>
+    </div>
+  </div>
+
+  <div id="promoGrid" class="promo-grid">
+    <p style="color:var(--text-light);font-size:0.85rem;padding:1rem;">Загрузка...</p>
+  </div>
+</div>
+
+<div class="detail-page" id="detailPage">
+  <span id="detailBackBtn" style="cursor:pointer;font-size:0.8rem;color:var(--text-light);letter-spacing:0.1em;text-transform:uppercase;" onclick="closeDetail()">← Назад</span>
+  <h1 class="page-title" id="detailTitle" style="margin-top:1rem;">Детали бронирования</h1>
+
+  <div class="detail-card">
+    <h3>Информация о госте</h3>
+    <div class="detail-grid" id="detailGuest"></div>
+  </div>
+
+  <div class="detail-card">
+    <h3>Детали бронирования</h3>
+    <div class="detail-grid" id="detailBooking"></div>
+  </div>
+
+  <div class="detail-card" id="detailRequestsCard" style="display:none;">
+    <h3>Особые пожелания</h3>
+    <div id="detailRequests" style="font-size:0.9rem;line-height:1.7;color:var(--text);padding:0.5rem;background:var(--sand);"></div>
+  </div>
+
+  <div class="detail-card">
+    <h3>💬 Переписка с гостем</h3>
+    <div class="email-thread" id="emailThread">
+      <p style="color:var(--text-light);font-size:0.85rem;text-align:center;padding:1.5rem;">Сообщений пока нет. Напишите первое ниже.</p>
+    </div>
+    <div class="compose">
+      <textarea id="emailBody" placeholder="Напишите сообщение гостю..." rows="4"></textarea>
+      <div style="display:flex;gap:0.5rem;align-items:center;margin-top:0.5rem;">
+        <button class="btn btn-sea" onclick="sendEmail()">Отправить гостю</button>
+        <span id="emailStatus" style="font-size:0.8rem;color:var(--text-light);align-self:center;"></span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+    <button class="btn btn-green" id="detailConfirmWireBtn" onclick="confirmWireFromDetail()" style="display:none;">✅ Подтвердить перевод</button>
+    <button class="btn btn-red" id="detailCancelBtn" onclick="cancelFromDetail()">Отменить бронирование</button>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- Confirm dialog -->
+<div class="confirm-modal" id="confirmModal">
+  <div class="confirm-box">
+    <p id="confirmText"></p>
+    <div class="row">
+      <button class="btn btn-outline" onclick="resolveConfirm(false)">Отмена</button>
+      <button class="btn btn-red" id="confirmOkBtn" onclick="resolveConfirm(true)">Подтвердить</button>
+    </div>
+  </div>
+</div>
+
+<div class="block-modal" id="blockModal">
+  <div class="block-box">
+    <h3>➕ Заблокировать даты / Телефонная бронь</h3>
+    <div id="blockMsg" class="msg"></div>
+    <div class="fg"><label>Номер</label><select id="blkRoom"></select></div>
+    <div class="row2">
+      <div class="fg"><label>Заезд</label><input type="date" id="blkIn"></div>
+      <div class="fg"><label>Выезд</label><input type="date" id="blkOut"></div>
+    </div>
+    <div class="row2">
+      <div class="fg"><label>Имя гостя</label><input type="text" id="blkName" placeholder="Имя гостя"></div>
+      <div class="fg"><label>Телефон</label><input type="text" id="blkPhone" placeholder="+380..."></div>
+    </div>
+    <div class="fg"><label>Заметки</label><textarea id="blkNote" placeholder="Телефонная бронь, особые пожелания..."></textarea></div>
+    <div style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+      <button class="btn btn-sea" onclick="submitBlock()">Заблокировать</button>
+      <button class="btn btn-outline" onclick="closeBlockModal()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var API='../api';
+var calYear=new Date().getFullYear(), calMonth=new Date().getMonth()+1;
+var currentTab='dashboard';
+
+// ─── Toast notifications ───
+function showToast(msg, type) {
+  var wrap = document.getElementById('toastWrap');
+  var t = document.createElement('div');
+  t.className = 'toast toast-' + (type||'info');
+  t.textContent = msg;
+  wrap.appendChild(t);
+  requestAnimationFrame(function(){ t.classList.add('show'); });
+  setTimeout(function(){ t.classList.remove('show'); setTimeout(function(){ t.remove(); }, 300); }, 3500);
+}
+
+// ─── Custom confirm dialog ───
+var _confirmResolve = null;
+function adminConfirm(text, okLabel) {
+  return new Promise(function(resolve) {
+    _confirmResolve = resolve;
+    document.getElementById('confirmText').textContent = text;
+    if (okLabel) document.getElementById('confirmOkBtn').textContent = okLabel;
+    document.getElementById('confirmModal').classList.add('open');
+  });
+}
+function resolveConfirm(val) {
+  document.getElementById('confirmModal').classList.remove('open');
+  if (_confirmResolve) { _confirmResolve(val); _confirmResolve = null; }
+}
+document.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('confirmModal').addEventListener('click', function(e){ if(e.target===this) resolveConfirm(false); });
+});
+
+// Feature 2: Quick action functions
+async function quickConfirmWire(id){
+  var ok=await adminConfirm('Подтвердить получение перевода для #'+id+'?','Да, подтвердить');
+  if(!ok)return;
+  try{
+    var r=await fetch(API+'/admin.php?action=confirm_wire',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({booking_id:id})});
+    var d=await r.json();
+    if(d.success){showToast('✅ #'+id+' подтверждено','ok');}else{showToast('❌ '+(d.error||'Ошибка'),'err');}
+    loadAllBookings();loadCalendar();
+  }catch(e){showToast('❌ Ошибка','err');}
+}
+async function quickCancel(id){
+  var ok=await adminConfirm('Отменить бронирование #'+id+'?','Да, отменить');
+  if(!ok)return;
+  try{
+    var r=await fetch(API+'/admin.php?action=admin_cancel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({booking_id:id})});
+    var d=await r.json();
+    if(d.success){showToast('✅ #'+id+' отменено','ok');}else{showToast('❌ '+(d.error||'Ошибка'),'err');}
+    loadAllBookings();loadCalendar();
+  }catch(e){showToast('❌ Ошибка','err');}
+}
+
+// ─── Bookings client-side search ───
+var _allBookingsRows = [];
+function filterBookingsLocal() {
+  var q = (document.getElementById('fSearch').value || '').toLowerCase().trim();
+  var body = document.getElementById('bookingsBody');
+  if (!q) { body.innerHTML = _allBookingsRows.join(''); return; }
+  body.innerHTML = _allBookingsRows.filter(function(r) { return r.toLowerCase().indexOf(q) !== -1; }).join('') ||
+    '<tr><td colspan="9" style="text-align:center;padding:2rem;color:var(--text-light);">Бронирований не найдено</td></tr>';
+}
+
+// ─── Currency ───
+var adminCurrMode = 'uah';
+var adminFxRates  = { usd: null, eur: null };
+
+async function fetchAdminRates() {
+  try {
+    var r = await fetch('https://api.frankfurter.app/latest?from=UAH&to=USD,EUR');
+    var d = await r.json();
+    adminFxRates.usd = d.rates.USD;
+    adminFxRates.eur = d.rates.EUR;
+    var note = document.getElementById('adminRateNote');
+    if (note) note.textContent = 'курс на ' + (d.date || '');
+  } catch(e) {
+    adminFxRates.usd = 0.0241;
+    adminFxRates.eur = 0.0220;
+    var note = document.getElementById('adminRateNote');
+    if (note) note.textContent = '(приблизительный курс)';
+  }
+}
+
+function fmtPrice(uah) {
+  var n = parseFloat(uah) || 0;
+  if (adminCurrMode === 'usd' && adminFxRates.usd) return '$' + (n * adminFxRates.usd).toFixed(2);
+  if (adminCurrMode === 'eur' && adminFxRates.eur) return '€' + (n * adminFxRates.eur).toFixed(2);
+  return '₴' + n.toLocaleString();
+}
+
+function setAdminCurr(mode) {
+  adminCurrMode = mode;
+  document.getElementById('adminBtnUAH').classList.toggle('active', mode === 'uah');
+  document.getElementById('adminBtnUSD').classList.toggle('active', mode === 'usd');
+  document.getElementById('adminBtnEUR').classList.toggle('active', mode === 'eur');
+  // Refresh all visible price displays
+  var dp = document.getElementById('detailPage');
+  if (dp && dp.classList.contains('active') && currentDetailId) { openDetail(currentDetailId); return; }
+  if (currentTab === 'dashboard') loadDashboard();
+  else if (currentTab === 'bookings') loadAllBookings();
+  else if (currentTab === 'calendar') loadCalendar();
+}
+
+function toggleSidebar(){
+  document.getElementById('adminSidebar').classList.toggle('mob-open');
+  document.getElementById('sidebarOverlay').classList.toggle('open');
+}
+function closeSidebar(){
+  document.getElementById('adminSidebar').classList.remove('mob-open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+}
+var currentDetailId=null;
+var bookingColors={};
+var colorIdx=0;
+var colors=['#2E86AB','#1A6F9A','#1E5F87','#17607D','#1F4F75'];
+
+function getBookingColor(id,status,source){
+  // Booking.com room closure → dark red
+  if(source==='booking_com'&&status==='blocked')return '#8B3A3A';
+  // Admin/phone block → grey-brown
+  if(status==='blocked')return '#7A7062';
+  // Booking.com guest reservation → teal
+  if(source==='booking_com')return '#0D6B5E';
+  // Website booking → blue pool
+  if(!bookingColors[id]){bookingColors[id]=colors[colorIdx%colors.length];colorIdx++;}
+  return bookingColors[id];
+}
+
+// Статусы на русском
+var statusRu={'confirmed':'подтверждено','cancelled':'отменено','blocked':'заблокировано'};
+var sourceRu={'website':'сайт','admin':'телефон','booking_com':'Booking.com'};
+
+async function doLogin(){
+  var u=document.getElementById('loginUser').value,p=document.getElementById('loginPass').value;
+  try{var r=await fetch(API+'/auth.php?action=login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({login:u,password:p})});
+  var d=await r.json();
+  if(d.success&&d.user.role==='admin'){document.getElementById('loginWrap').style.display='none';document.getElementById('adminPanel').style.display='block';initAdmin();}
+  else{document.getElementById('loginError').style.display='block';}}catch(e){document.getElementById('loginError').style.display='block';}
+}
+async function checkAuth(){
+  try{var r=await fetch(API+'/auth.php?action=status');var d=await r.json();
+  if(d.logged_in&&d.user.role==='admin'){document.getElementById('loginWrap').style.display='none';document.getElementById('adminPanel').style.display='block';initAdmin();}}catch(e){}
+}
+checkAuth();
+async function doLogout(){await fetch(API+'/auth.php?action=logout');location.href='/';}
+document.getElementById('loginPass').addEventListener('keyup',function(e){if(e.key==='Enter')doLogin();});
+
+function initAdmin(){
+  loadDashboard();loadCalendar();loadRoomFilters();
+  pollUnread();
+  setInterval(pollUnread, 60000);
+  fetchAdminRates();
+}
+
+async function pollUnread(){
+  try{
+    var r=await fetch(API+'/admin.php?action=unread_count');
+    var d=await r.json();
+    var badge=document.getElementById('unreadBadge');
+    if(d.unread&&d.unread>0){badge.textContent=d.unread;badge.style.display='inline';}
+    else{badge.style.display='none';}
+  }catch(e){}
+}
+
+function showTab(el,name){
+  document.querySelectorAll('.tab,.detail-page').forEach(function(t){t.classList.remove('active');t.style.display='none';});
+  var tab=document.getElementById('tab-'+name);
+  if(tab){tab.classList.add('active');tab.style.display='block';}
+  document.querySelectorAll('.sidebar a[data-tab]').forEach(function(a){a.classList.remove('active');});
+  if(el)el.classList.add('active');
+  currentTab=name;
+  if(name==='calendar')loadCalendar();
+  if(name==='bookings')loadAllBookings();
+  if(name==='dashboard')loadDashboard();
+  if(name==='messages')loadMessagesTab();
+  if(name==='users')loadUsersTab();
+  if(name==='promos')loadPromosTab();
+}
+
+async function loadDashboard(){
+  try{var r=await fetch(API+'/admin.php?action=stats');var d=await r.json();
+  document.getElementById('sBookings').textContent=d.total_bookings;
+  document.getElementById('sUpcoming').textContent=d.upcoming;
+  document.getElementById('sRevenue').textContent=fmtPrice(d.total_revenue);
+  document.getElementById('sUsers').textContent=d.total_users;
+  // Occupancy: percentage of room-nights booked this month
+  if(d.occupancy_this_month!=null){
+    document.getElementById('sOccupancy').textContent=d.occupancy_this_month+'%';
+  } else {
+    document.getElementById('sOccupancy').textContent='—';
+  }
+  document.getElementById('dashNext').innerHTML=(d.next_bookings||[]).map(function(b){
+    var col=getBookingColor(b.id,b.status,b.source);
+    var statusLabel=(b.status==='blocked'&&b.source==='website')?'⏳ перевод':(statusRu[b.status]||b.status);
+    var badgeClass=(b.status==='blocked'&&b.source==='website')?'badge-blocked':'badge-'+b.status;
+    var actions='<span style="cursor:pointer;color:var(--sea);font-size:0.75rem;" onclick="openDetail('+b.id+')">Открыть →</span>';
+    // Feature 2: Add quick action buttons to dashboard too
+    if(b.status==='blocked'&&b.source==='website'){
+      actions='<button class="quick-btn quick-confirm" onclick="event.stopPropagation();quickConfirmWire('+b.id+')" title="Подтвердить получение перевода">✅</button> '+actions;
+    }
+    if(b.status!=='cancelled'){
+      actions='<button class="quick-btn quick-cancel" onclick="event.stopPropagation();quickCancel('+b.id+')" title="Отменить бронирование">✗</button> '+actions;
+    }
+    return '<tr><td style="border-left:3px solid '+col+';padding-left:0.8rem;">'+b.guest_first_name+' '+b.guest_last_name+'</td><td>'+b.name_en+'</td><td>'+b.check_in+'</td><td>'+b.check_out+'</td><td><span class="badge '+badgeClass+'">'+statusLabel+'</span></td><td>'+actions+'</td></tr>';
+  }).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--text-light);">Нет предстоящих бронирований</td></tr>';
+
+  // Feature 1: Populate today's arrivals/departures
+  var arrivingHtml='';
+  if(d.arriving_today&&d.arriving_today.length>0){
+    arrivingHtml=d.arriving_today.map(function(a){
+      return '<div class="today-guest"><span><span class="today-name" onclick="openDetail('+a.id+')">'+a.guest_first_name+' '+a.guest_last_name+'</span><br><span class="today-room">'+a.name_en+'</span></span></div>';
+    }).join('');
+  }else{
+    arrivingHtml='<div class="today-empty">Нет заездов</div>';
+  }
+  document.getElementById('arrivingList').innerHTML=arrivingHtml;
+
+  var departingHtml='';
+  if(d.departing_today&&d.departing_today.length>0){
+    departingHtml=d.departing_today.map(function(a){
+      return '<div class="today-guest"><span><span class="today-name" onclick="openDetail('+a.id+')">'+a.guest_first_name+' '+a.guest_last_name+'</span><br><span class="today-room">'+a.name_en+'</span></span></div>';
+    }).join('');
+  }else{
+    departingHtml='<div class="today-empty">Нет выездов</div>';
+  }
+  document.getElementById('departingList').innerHTML=departingHtml;
+
+  }catch(e){}
+  loadRevenueChart();
+  loadRoomRevenue();
+}
+
+var monthNames=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+function calNav(dir){calMonth+=dir;if(calMonth>12){calMonth=1;calYear++;}if(calMonth<1){calMonth=12;calYear--;}loadCalendar();}
+
+async function loadCalendar(){
+  document.getElementById('calMonth').textContent=monthNames[calMonth-1]+' '+calYear;
+  try{
+    var r=await fetch(API+'/admin.php?action=calendar&year='+calYear+'&month='+calMonth);
+    var d=await r.json();
+    var container=document.getElementById('calRooms');
+    container.innerHTML='';
+    var today=new Date();var todayStr=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+    var daysInMonth=new Date(calYear,calMonth,0).getDate();
+    var firstDay=(new Date(calYear,calMonth-1,1).getDay()+6)%7;
+
+    var roomTypes={'luxe':'люкс','comfort':'комфорт'};
+
+    // Feature 3: Build occupancy heatmap
+    var totalRooms=d.rooms.length;
+    var occHtml='<div class="occ-heatmap"><div class="occ-label">Заполняемость</div><div class="occ-row">';
+    for(var day=1;day<=daysInMonth;day++){
+      var dateStr=calYear+'-'+String(calMonth).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+      var roomsBooked={};
+      d.bookings.forEach(function(b){if(b.status!=='cancelled'&&dateStr>=b.check_in&&dateStr<b.check_out)roomsBooked[b.room_id]=true;});
+      var occ=Object.keys(roomsBooked).length;
+      var pct=totalRooms>0?occ/totalRooms:0;
+      var bg=pct===0?'rgba(200,169,110,0.05)':'rgba(200,169,110,'+(0.15+pct*0.65)+')';
+      var col=pct>0.7?'#1B3A4B':'#3D3529';
+      occHtml+='<div class="occ-cell" style="background:'+bg+';color:'+col+';" title="'+occ+'/'+totalRooms+' номеров занято">'+day+'</div>';
+    }
+    occHtml+='</div></div>';
+    document.getElementById('calOccupancy').innerHTML=occHtml;
+
+    d.rooms.forEach(function(room){
+      var roomBookings=d.bookings.filter(function(b){return b.room_id==room.id;});
+      var html='<div class="room-cal">';
+      html+='<div class="room-cal-header"><span>'+room.name_en+'</span><span class="room-type">'+(roomTypes[room.room_type]||room.room_type)+'</span></div>';
+      html+='<div class="cal-grid">';
+      ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(function(d){html+='<div class="cal-head">'+d+'</div>';});
+
+      for(var e=0;e<firstDay;e++)html+='<div class="cal-day empty"></div>';
+
+      for(var day=1;day<=daysInMonth;day++){
+        var dateStr=calYear+'-'+String(calMonth).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+        var isToday=dateStr===todayStr;
+        var dayBookings=roomBookings.filter(function(b){return dateStr>=b.check_in&&dateStr<b.check_out;});
+
+        html+='<div class="cal-day'+(isToday?' today':'')+(dayBookings.length?' booked':'')+'">';
+        html+='<div class="day-num">'+day+'</div>';
+
+        dayBookings.forEach(function(b){
+          var col=getBookingColor(b.id,b.status,b.source);
+          // Prefix icon by source
+          var icon='';
+          if(b.source==='booking_com'&&b.status==='blocked')icon='🚫 ';
+          else if(b.source==='booking_com')icon='🌐 ';
+          else if(b.source==='admin')icon='📞 ';
+          else if(b.source==='website'&&b.status==='blocked')icon='⏳ ';
+          var name=b.guest_first_name+(b.guest_last_name?' '+b.guest_last_name[0]+'.':'');
+          // Source label for tooltip
+          var srcLabel=sourceRu[b.source]||b.source;
+          if(b.source==='booking_com'&&b.status==='blocked')srcLabel='Booking.com — закрыто';
+          else if(b.source==='booking_com')srcLabel='Booking.com — гость';
+          else if(b.source==='admin')srcLabel='📞 Телефонная бронь';
+          else if(b.source==='website'&&b.status==='blocked')srcLabel='⏳ Ожидает подтверждения перевода';
+          else if(b.source==='website')srcLabel='🌍 Бронь с сайта';
+          html+='<div class="cal-booking" style="background:'+col+';" onclick="openDetail('+b.id+')">';
+          html+=icon+name;
+          html+='<div class="tooltip"><strong>'+b.guest_first_name+' '+b.guest_last_name+'</strong><br>';
+          html+=b.check_in+' → '+b.check_out+'<br>';
+          html+=srcLabel+'<br>';
+          if(b.total_price>0)html+=fmtPrice(b.total_price)+' · ';
+          html+=(statusRu[b.status]||b.status);
+          html+='</div></div>';
+        });
+
+        html+='</div>';
+      }
+      html+='</div></div>';
+      container.innerHTML+=html;
+    });
+  }catch(e){console.error(e);}
+}
+
+async function openDetail(id){
+  currentDetailId=id;
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');t.style.display='none';});
+  var dp=document.getElementById('detailPage');dp.classList.add('active');dp.style.display='block';
+  var backLabels={calendar:'← Назад к календарю',bookings:'← Назад к бронированиям',messages:'← Назад к сообщениям',dashboard:'← Назад'};
+  document.getElementById('detailBackBtn').textContent=backLabels[currentTab]||'← Назад';
+
+  try{
+    var r=await fetch(API+'/admin.php?action=booking_detail&id='+id);
+    var d=await r.json();
+    var b=d.booking;
+
+    document.getElementById('detailTitle').textContent='Бронирование #'+b.id+' — '+b.name_en;
+
+    document.getElementById('detailGuest').innerHTML=
+      '<div class="detail-item"><label>Имя</label><div class="val big">'+b.guest_first_name+' '+b.guest_last_name+'</div></div>'+
+      '<div class="detail-item"><label>Email</label><div class="val">'+(b.guest_email||'—')+'</div></div>'+
+      '<div class="detail-item"><label>Телефон</label><div class="val">'+(b.guest_phone||b.user_phone||'—')+'</div></div>'+
+      '<div class="detail-item"><label>Город / Страна</label><div class="val">'+((b.city||'')+(b.country?' · '+b.country:''))||'—'+'</div></div>';
+
+    var priceHtml=fmtPrice(b.total_price);
+    if(b.discount_percent>0)priceHtml+=' <span style="font-size:0.75rem;color:var(--green);">(-'+b.discount_percent+'% код: '+b.discount_code+')</span>';
+
+    document.getElementById('detailBooking').innerHTML=
+      '<div class="detail-item"><label>Номер</label><div class="val">'+b.name_en+' <span class="badge" style="background:var(--gold);color:var(--sea);font-size:0.6rem;">'+(b.room_type==='luxe'?'люкс':'комфорт')+'</span></div></div>'+
+      '<div class="detail-item"><label>Статус</label><div class="val"><span class="badge badge-'+b.status+'">'+((b.status==='blocked'&&b.source==='website')?'⏳ Ожидает перевода':(statusRu[b.status]||b.status))+'</span> · <span style="font-size:0.8rem;color:var(--text-light);">через '+(sourceRu[b.source]||b.source)+'</span></div></div>'+
+      '<div class="detail-item"><label>Заезд</label><div class="val">'+b.check_in+'</div></div>'+
+      '<div class="detail-item"><label>Выезд</label><div class="val">'+b.check_out+'</div></div>'+
+      '<div class="detail-item"><label>Итого</label><div class="val big">'+priceHtml+'</div></div>'+
+      '<div class="detail-item"><label>Дата бронирования</label><div class="val">'+b.created_at+'</div></div>';
+
+    if(b.special_requests){
+      document.getElementById('detailRequestsCard').style.display='block';
+      document.getElementById('detailRequests').textContent=b.special_requests;
+    }else{document.getElementById('detailRequestsCard').style.display='none';}
+
+    document.getElementById('detailCancelBtn').style.display=b.status==='cancelled'?'none':'inline-block';
+    document.getElementById('detailConfirmWireBtn').style.display=(b.status==='blocked'&&b.source==='website')?'inline-block':'none';
+
+    var thread=document.getElementById('emailThread');
+    if(d.messages&&d.messages.length>0){
+      thread.innerHTML=d.messages.map(function(m){
+        return '<div class="email-msg '+m.direction+'"><div class="email-meta">'+(m.direction==='outgoing'?'📤 Отправлено':'📥 Получено')+' · '+m.sent_at+'</div><div class="email-subject">'+m.subject+'</div><div class="email-body">'+m.body.replace(/\n/g,'<br>')+'</div></div>';
+      }).join('');
+      thread.scrollTop=thread.scrollHeight;
+    }else{
+      thread.innerHTML='<p style="color:var(--text-light);font-size:0.85rem;text-align:center;padding:1.5rem;">Сообщений пока нет. Напишите первое ниже.</p>';
+    }
+
+    document.getElementById('emailBody').value='';
+    document.getElementById('emailStatus').textContent='';
+
+    // Mark all incoming messages for this booking as read
+    fetch(API+'/admin.php?action=mark_read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({booking_id:id})})
+      .then(function(){pollUnread();}).catch(function(){});
+  }catch(e){console.error(e);}
+}
+
+function closeDetail(){
+  document.getElementById('detailPage').classList.remove('active');document.getElementById('detailPage').style.display='none';
+  var prev=currentTab||'calendar';
+  var prevTab=document.getElementById('tab-'+prev);
+  if(prevTab){prevTab.classList.add('active');prevTab.style.display='block';}
+  document.querySelectorAll('.sidebar a[data-tab]').forEach(function(a){a.classList.toggle('active',a.dataset.tab===prev);});
+  if(prev==='messages')loadMessagesTab();
+  else if(prev==='calendar')loadCalendar();
+  else if(prev==='bookings')loadAllBookings();
+  else if(prev==='dashboard')loadDashboard();
+}
+
+async function sendEmail(){
+  var body=document.getElementById('emailBody').value.trim();
+  var status=document.getElementById('emailStatus');
+  if(!body){status.textContent='Введите текст сообщения.';status.style.color='var(--red)';return;}
+  status.textContent='Отправка...';status.style.color='var(--text-light)';
+  try{
+    var r=await fetch(API+'/admin.php?action=send_email',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({booking_id:currentDetailId,body:body})});
+    var d=await r.json();
+    if(d.success){
+      status.textContent=d.sent?'✅ Отправлено и email доставлен!':'✅ Сохранено (email не отправлен)';
+      status.style.color='var(--green)';
+      openDetail(currentDetailId);
+    }else{status.textContent='❌ '+d.error;status.style.color='var(--red)';}
+  }catch(e){status.textContent='Ошибка соединения.';status.style.color='var(--red)';}
+}
+
+async function cancelFromDetail(){
+  var ok = await adminConfirm('Отменить это бронирование? Это действие нельзя отменить.', 'Да, отменить');
+  if(!ok)return;
+  try {
+    var r = await fetch(API+'/admin.php?action=admin_cancel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({booking_id:currentDetailId})});
+    var d = await r.json();
+    if(d.success){showToast('✅ Бронирование отменено','ok');}else{showToast('❌ Ошибка: '+(d.error||'неизвестная ошибка'),'err');}
+    openDetail(currentDetailId);loadCalendar();
+  }catch(e){showToast('❌ Ошибка соединения','err');}
+}
+
+async function confirmWireFromDetail(){
+  var ok = await adminConfirm('Подтвердить получение банковского перевода?\nГость получит письмо с подтверждением бронирования.', 'Да, подтвердить');
+  if(!ok)return;
+  try {
+    var r = await fetch(API+'/admin.php?action=confirm_wire',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({booking_id:currentDetailId})});
+    var d = await r.json();
+    if(d.success){
+      showToast('✅ Бронирование подтверждено'+(d.email_sent?' · Email отправлен гостю':''),'ok');
+    }else{
+      showToast('❌ Ошибка: '+(d.error||'неизвестная ошибка'),'err');
+    }
+    openDetail(currentDetailId);loadCalendar();
+  }catch(e){showToast('❌ Ошибка соединения','err');}
+}
+
+async function openBlockModal(){
+  document.getElementById('blockModal').classList.add('open');
+  var sel=document.getElementById('blkRoom');
+  if(sel.children.length<=1){
+    try{var r=await fetch(API+'/admin.php?action=rooms');var d=await r.json();
+    sel.innerHTML='';d.rooms.forEach(function(rm){var o=document.createElement('option');o.value=rm.id;o.textContent=rm.name_en+' ('+(rm.room_type==='luxe'?'люкс':'комфорт')+')';sel.appendChild(o);});}catch(e){}
+  }
+}
+function closeBlockModal(){document.getElementById('blockModal').classList.remove('open');document.getElementById('blockMsg').className='msg';}
+
+async function submitBlock(){
+  var msg=document.getElementById('blockMsg');
+  try{
+    var r=await fetch(API+'/admin.php?action=block_dates',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      room_id:document.getElementById('blkRoom').value,
+      check_in:document.getElementById('blkIn').value,
+      check_out:document.getElementById('blkOut').value,
+      guest_name:document.getElementById('blkName').value||'Телефонная бронь',
+      guest_phone:document.getElementById('blkPhone').value,
+      note:document.getElementById('blkNote').value
+    })});
+    var d=await r.json();
+    if(d.success){msg.className='msg ok';msg.textContent='✅ Даты заблокированы!';showToast('✅ Даты успешно заблокированы!','ok');loadCalendar();
+      document.getElementById('blkIn').value='';document.getElementById('blkOut').value='';
+      document.getElementById('blkName').value='';document.getElementById('blkPhone').value='';document.getElementById('blkNote').value='';
+    }else{msg.className='msg err';msg.textContent='❌ '+d.error;showToast('❌ '+(d.error||'Ошибка'),'err');}
+  }catch(e){msg.className='msg err';msg.textContent='Ошибка соединения.';}
+}
+document.getElementById('blockModal').addEventListener('click',function(e){if(e.target===this)closeBlockModal();});
+
+async function loadRoomFilters(){
+  try{var r=await fetch(API+'/admin.php?action=rooms');var d=await r.json();
+  var sel=document.getElementById('fRoom');
+  d.rooms.forEach(function(rm){var o=document.createElement('option');o.value=rm.slug;o.textContent=rm.name_en;sel.appendChild(o);});}catch(e){}
+}
+
+var _allBookingsData = []; // raw objects for CSV
+async function loadAllBookings(){
+  var f=document.getElementById('fStatus').value;
+  var rm=document.getElementById('fRoom').value;
+  var df=document.getElementById('fDateFrom').value;
+  var dt=document.getElementById('fDateTo').value;
+  document.getElementById('fSearch').value='';
+  var url=API+'/admin.php?action=all_bookings&filter='+f+'&room='+rm;
+  if(df)url+='&date_from='+df;
+  if(dt)url+='&date_to='+dt;
+  try{var r=await fetch(url);var d=await r.json();
+  _allBookingsData=d.bookings||[];
+  _allBookingsRows=_allBookingsData.map(function(b){
+    var col=getBookingColor(b.id,b.status,b.source);
+    var actions='<span style="cursor:pointer;color:var(--sea);font-size:0.75rem;" onclick="openDetail('+b.id+')">Открыть →</span>';
+    // Feature 2: Add quick action buttons
+    if(b.status==='blocked'&&b.source==='website'){
+      actions='<button class="quick-btn quick-confirm" onclick="event.stopPropagation();quickConfirmWire('+b.id+')" title="Подтвердить получение перевода">✅</button> '+actions;
+    }
+    if(b.status!=='cancelled'){
+      actions='<button class="quick-btn quick-cancel" onclick="event.stopPropagation();quickCancel('+b.id+')" title="Отменить бронирование">✗</button> '+actions;
+    }
+    return '<tr><td style="border-left:3px solid '+col+';padding-left:0.8rem;">#'+b.id+'</td><td>'+b.guest_first_name+' '+b.guest_last_name+'</td><td>'+b.name_en+'</td><td>'+b.check_in+'</td><td>'+b.check_out+'</td><td>'+fmtPrice(b.total_price)+'</td><td><span style="display:inline-flex;align-items:center;gap:0.4rem;"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'+col+';flex-shrink:0;"></i>'+(sourceRu[b.source]||b.source)+'</span></td><td><span class="badge badge-'+b.status+'">'+(statusRu[b.status]||b.status)+'</span></td><td>'+actions+'</td></tr>';
+  });
+  document.getElementById('bookingsBody').innerHTML=_allBookingsRows.join('')||'<tr><td colspan="9" style="text-align:center;padding:2rem;color:var(--text-light);">Бронирований не найдено</td></tr>';
+  }catch(e){}
+}
+
+function exportBookingsCSV(){
+  if(!_allBookingsData.length){showToast('Нет данных для экспорта','info');return;}
+  var rows=[['ID','Имя','Фамилия','Email','Телефон','Номер','Заезд','Выезд','Цена (UAH)','Источник','Статус','Создано']];
+  _allBookingsData.forEach(function(b){
+    rows.push([
+      b.id, b.guest_first_name, b.guest_last_name, b.guest_email||'', b.guest_phone||b.user_phone||'',
+      b.name_en, b.check_in, b.check_out, b.total_price,
+      sourceRu[b.source]||b.source, statusRu[b.status]||b.status, b.created_at||''
+    ]);
+  });
+  var csv=rows.map(function(r){return r.map(function(v){return '"'+(String(v||'').replace(/"/g,'""'))+'"';}).join(',');}).join('\n');
+  var blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='bookings_'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  showToast('✅ CSV скачан ('+_allBookingsData.length+' бронирований)','ok');
+}
+
+var _msgGroup = 'main'; // 'main' or 'archive'
+
+function switchMsgGroup(group) {
+  _msgGroup = group;
+  document.getElementById('msgGrpMain').classList.toggle('active', group === 'main');
+  document.getElementById('msgGrpArchive').classList.toggle('active', group === 'archive');
+  loadMessagesTab();
+}
+
+async function archiveChat(bookingId, archive) {
+  var action = archive ? 'archive_chat' : 'unarchive_chat';
+  try {
+    await fetch(API+'/admin.php?action='+action, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({booking_id: bookingId})
+    });
+    loadMessagesTab(); // refresh list — row disappears from current group
+    pollUnread();
+  } catch(e) {}
+}
+
+async function loadMessagesTab(){
+  var el=document.getElementById('msgList');
+  el.innerHTML='<p style="text-align:center;padding:2rem;color:var(--text-light);">Загрузка...</p>';
+  var isArchive = _msgGroup === 'archive';
+  try{
+    var r=await fetch(API+'/admin.php?action=messages_overview&archived='+(isArchive?1:0));
+    var d=await r.json();
+    if(!d.bookings||!d.bookings.length){
+      var emptyMsg = isArchive ? 'Архив пуст.' : 'Нет бронирований.';
+      el.innerHTML='<p style="text-align:center;padding:2rem;color:var(--text-light);">'+emptyMsg+'</p>';
+      return;
+    }
+    el.innerHTML=d.bookings.map(function(b){
+      var initials=(b.guest_first_name?b.guest_first_name[0].toUpperCase():'?')+(b.guest_last_name?b.guest_last_name[0].toUpperCase():'');
+      var hasUnread=parseInt(b.unread_count)>0;
+      var snippetText=b.last_msg_body||'';
+      var snippetClass=snippetText?'msg-row-snippet':'msg-row-snippet no-msgs';
+      var snippetDisplay=snippetText||'Нет сообщений — начните переписку';
+      var timeStr='';
+      if(b.last_msg_at){
+        var dt=new Date(b.last_msg_at.replace(' ','T'));
+        var now=new Date();
+        var diffDays=Math.floor((now-dt)/86400000);
+        if(diffDays===0)timeStr=dt.toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'});
+        else if(diffDays===1)timeStr='вчера';
+        else timeStr=dt.toLocaleDateString('ru',{day:'numeric',month:'short'});
+      }
+      var archiveBtn = isArchive
+        ? '<button class="msg-row-archive unarchive" onclick="event.stopPropagation();archiveChat('+b.id+',false)">↩ В основные</button>'
+        : '<button class="msg-row-archive" onclick="event.stopPropagation();archiveChat('+b.id+',true)">🗄 Архив</button>';
+      return '<div class="msg-row'+(hasUnread?' has-unread':'')+'" onclick="openDetailFromMessages('+b.id+')">'+
+        '<div class="msg-row-avatar">'+initials+'</div>'+
+        '<div class="msg-row-body">'+
+          '<div class="msg-row-top">'+
+            '<span class="msg-row-name">'+b.guest_first_name+' '+b.guest_last_name+'</span>'+
+            '<span class="msg-row-room">'+b.name_en+'</span>'+
+            '<span class="badge badge-'+b.status+'">'+(statusRu[b.status]||b.status)+'</span>'+
+          '</div>'+
+          '<div class="msg-row-dates">'+b.check_in+' → '+b.check_out+'</div>'+
+          '<div class="'+snippetClass+'">'+snippetDisplay+'</div>'+
+        '</div>'+
+        '<div class="msg-row-meta" style="gap:0.5rem;">'+
+          (hasUnread?'<span class="msg-unread-dot">'+b.unread_count+'</span>':'')+
+          archiveBtn+
+          (timeStr?'<span class="msg-row-time">'+timeStr+'</span>':'')+
+        '</div>'+
+      '</div>';
+    }).join('');
+  }catch(e){el.innerHTML='<p style="text-align:center;padding:2rem;color:var(--red);">Ошибка загрузки.</p>';}
+}
+
+function openDetailFromMessages(id){
+  currentTab='messages';
+  openDetail(id);
+}
+
+// ════════════════════════════════════════════
+// ─── REVENUE CHART ───────────────────────────
+// ════════════════════════════════════════════
+async function loadRevenueChart(){
+  var svg=document.getElementById('revenueChart');
+  var note=document.getElementById('chartNote');
+  if(!svg)return;
+  try{
+    var r=await fetch(API+'/admin.php?action=monthly_revenue');
+    var d=await r.json();
+    var months=d.months||[];
+    if(!months.length){note.textContent='нет данных';svg.innerHTML='<text x="50%" y="50%" text-anchor="middle" fill="#C4B8A5" font-size="13" font-family="Outfit,sans-serif">Нет данных для отображения</text>';return;}
+    note.textContent='последние '+months.length+' мес.';
+    drawRevenueChart(svg, months);
+  }catch(e){
+    note.textContent='ошибка загрузки';
+    svg.innerHTML='<text x="50%" y="50%" text-anchor="middle" fill="#C0392B" font-size="12" font-family="Outfit,sans-serif">Ошибка загрузки данных (нужен API endpoint monthly_revenue)</text>';
+  }
+}
+
+function drawRevenueChart(svg, months){
+  var W=svg.parentElement.offsetWidth||700, H=220;
+  var pad={top:20,right:20,bottom:40,left:62};
+  var innerW=W-pad.left-pad.right, innerH=H-pad.top-pad.bottom;
+  var maxRev=Math.max.apply(null,months.map(function(m){return m.revenue||0;}))||1;
+  var barW=Math.max(8,Math.floor(innerW/months.length*0.55));
+  var step=innerW/months.length;
+
+  var monthLabels=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+  var content='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">';
+
+  // Grid lines + Y labels
+  for(var gi=0;gi<=4;gi++){
+    var gy=pad.top+innerH*(1-gi/4);
+    var gv=Math.round(maxRev*gi/4);
+    content+='<line x1="'+pad.left+'" y1="'+gy+'" x2="'+(pad.left+innerW)+'" y2="'+gy+'" stroke="#E8DFD0" stroke-width="1"/>';
+    content+='<text x="'+(pad.left-8)+'" y="'+(gy+4)+'" text-anchor="end" font-size="9" fill="#9A8C7E" font-family="Outfit,sans-serif">'+fmtK(gv)+'</text>';
+  }
+
+  // Bars + X labels
+  months.forEach(function(m,i){
+    var cx=pad.left+step*i+step/2;
+    var barH=Math.max(2,m.revenue/maxRev*innerH);
+    var by=pad.top+innerH-barH;
+    content+='<rect class="chart-bar" x="'+(cx-barW/2)+'" y="'+by+'" width="'+barW+'" height="'+barH+'" fill="#1B3A4B" rx="2">';
+    content+='<title>'+m.label+': '+fmtPrice(m.revenue)+' · '+m.bookings+' бронирований</title></rect>';
+
+    // Month label
+    var parts=m.label.split('-');
+    var lbl=parts.length===2?monthLabels[parseInt(parts[1])-1]+' '+parts[0].slice(2):m.label;
+    content+='<text x="'+cx+'" y="'+(H-6)+'" text-anchor="middle" font-size="9" fill="#9A8C7E" font-family="Outfit,sans-serif">'+lbl+'</text>';
+
+    // Revenue value above bar
+    if(m.revenue>0){
+      content+='<text x="'+cx+'" y="'+(by-4)+'" text-anchor="middle" font-size="8" fill="#6B5D50" font-family="Outfit,sans-serif">'+fmtK(m.revenue)+'</text>';
+    }
+  });
+
+  // Occupancy line (if present)
+  var hasOcc=months.some(function(m){return m.occupancy!=null;});
+  if(hasOcc){
+    var pts=months.map(function(m,i){
+      var cx=pad.left+step*i+step/2;
+      var oy=pad.top+innerH*(1-(m.occupancy||0)/100);
+      return cx+','+oy;
+    });
+    content+='<polyline class="chart-occ-line" points="'+pts.join(' ')+'"/>';
+    months.forEach(function(m,i){
+      var cx=pad.left+step*i+step/2;
+      var oy=pad.top+innerH*(1-(m.occupancy||0)/100);
+      content+='<circle class="chart-occ-dot" cx="'+cx+'" cy="'+oy+'" r="3"><title>Заполняемость: '+m.occupancy+'%</title></circle>';
+    });
+    // Second Y axis label (right side, %)
+    content+='<text x="'+(W-4)+'" y="'+(pad.top+12)+'" text-anchor="end" font-size="9" fill="#C8A96E" font-family="Outfit,sans-serif">100%</text>';
+    content+='<text x="'+(W-4)+'" y="'+(pad.top+innerH/2)+'" text-anchor="end" font-size="9" fill="#C8A96E" font-family="Outfit,sans-serif">50%</text>';
+  }
+
+  content+='</svg>';
+  svg.outerHTML=content;
+}
+
+function fmtK(n){
+  if(n>=1000000)return (n/1000000).toFixed(1)+'M';
+  if(n>=1000)return (n/1000).toFixed(0)+'K';
+  return String(n);
+}
+
+// Feature 4: Load room revenue breakdown
+async function loadRoomRevenue(){
+  var wrap=document.getElementById('roomRevenueWrap');
+  if(!wrap)return;
+  try{
+    var r=await fetch(API+'/admin.php?action=room_revenue');
+    var d=await r.json();
+    var rooms=d.rooms||[];
+    if(!rooms.length){wrap.innerHTML='';return;}
+    var maxRev=Math.max.apply(null,rooms.map(function(r){return r.revenue||0;}))||1;
+    var html='<div class="room-revenue-wrap"><h3 style="font-size:0.9rem;color:var(--sea);margin-bottom:1rem;">Выручка по номерам</h3>';
+    rooms.forEach(function(rm){
+      var pct=rm.revenue>0?Math.max(5,rm.revenue/maxRev*100):0;
+      html+='<div class="room-rev-row">'+
+        '<span class="room-rev-name">'+rm.name_en+'</span>'+
+        '<div class="room-rev-bar-bg"><div class="room-rev-bar" style="width:'+pct+'%"></div></div>'+
+        '<span class="room-rev-val">'+fmtPrice(rm.revenue)+' <small style="color:var(--text-light);">· '+rm.bookings+' брон.</small></span>'+
+      '</div>';
+    });
+    html+='</div>';
+    wrap.innerHTML=html;
+  }catch(e){}
+}
+
+// ════════════════════════════════════════════
+// ─── USERS TAB ───────────────────────────────
+// ════════════════════════════════════════════
+var _allUsersData=[];
+async function loadUsersTab(){
+  var el=document.getElementById('usersList');
+  el.innerHTML='<p style="text-align:center;padding:2rem;color:var(--text-light);">Загрузка...</p>';
+  document.getElementById('uSearch').value='';
+  try{
+    var r=await fetch(API+'/admin.php?action=users');
+    var d=await r.json();
+    _allUsersData=d.users||[];
+    renderUsersList(_allUsersData);
+  }catch(e){
+    el.innerHTML='<p style="text-align:center;padding:2rem;color:var(--red);">Ошибка загрузки пользователей.</p>';
+  }
+}
+
+function renderUsersList(users){
+  var el=document.getElementById('usersList');
+  if(!users.length){el.innerHTML='<p style="text-align:center;padding:2rem;color:var(--text-light);">Пользователи не найдены.</p>';return;}
+  el.innerHTML=users.map(function(u){
+    var initials=((u.first_name||'?')[0]+(u.last_name||'?')[0]).toUpperCase();
+    var bookings=parseInt(u.booking_count)||0;
+    var spent=parseFloat(u.total_spent)||0;
+    var joined=u.created_at?u.created_at.slice(0,10):'—';
+    return '<div class="user-row" onclick="openUserDetail('+u.id+')">'+
+      '<div class="user-avatar">'+initials+'</div>'+
+      '<div class="user-row-body">'+
+        '<div class="user-row-name">'+(u.first_name||'')+' '+(u.last_name||'')+'</div>'+
+        '<div class="user-row-email">'+(u.email||'')+'</div>'+
+      '</div>'+
+      '<div class="user-row-meta">'+
+        '<div class="user-row-bookings">'+bookings+' <span style="font-weight:400;font-size:0.68rem;">броней</span></div>'+
+        (spent>0?'<div>'+fmtPrice(spent)+'</div>':'')+
+        '<div>с '+joined+'</div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+
+function filterUsersLocal(){
+  var q=(document.getElementById('uSearch').value||'').toLowerCase().trim();
+  if(!q){renderUsersList(_allUsersData);return;}
+  renderUsersList(_allUsersData.filter(function(u){
+    return ((u.first_name||'')+' '+(u.last_name||'')+' '+(u.email||'')).toLowerCase().indexOf(q)!==-1;
+  }));
+}
+
+async function openUserDetail(userId){
+  // Switch to bookings tab pre-filtered — or open a simple overlay
+  try{
+    var r=await fetch(API+'/admin.php?action=user_bookings&user_id='+userId);
+    var d=await r.json();
+    var u=d.user||{};
+    var bookings=d.bookings||[];
+    // Build a simple modal overlay
+    var existing=document.getElementById('userDetailOverlay');if(existing)existing.remove();
+    var overlay=document.createElement('div');
+    overlay.id='userDetailOverlay';
+    overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:250;display:flex;align-items:center;justify-content:center;';
+    var box=document.createElement('div');
+    box.style.cssText='background:var(--white);width:600px;max-width:96vw;max-height:85vh;overflow-y:auto;padding:2rem;box-shadow:0 10px 40px rgba(0,0,0,0.2);';
+    var rows=bookings.map(function(b){
+      var col=getBookingColor(b.id,b.status,b.source);
+      return '<tr><td style="border-left:3px solid '+col+';padding-left:0.7rem;">#'+b.id+'</td><td>'+b.name_en+'</td><td>'+b.check_in+'</td><td>'+b.check_out+'</td><td>'+fmtPrice(b.total_price)+'</td><td><span class="badge badge-'+b.status+'">'+(statusRu[b.status]||b.status)+'</span></td><td><span style="cursor:pointer;color:var(--sea);font-size:0.75rem;" onclick="document.getElementById(\'userDetailOverlay\').remove();openDetail('+b.id+')">→</span></td></tr>';
+    }).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--text-light);">Бронирований нет</td></tr>';
+    box.innerHTML=
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;">'+
+        '<div>'+
+          '<h2 style="font-size:1.2rem;color:var(--sea);">'+(u.first_name||'')+' '+(u.last_name||'')+'</h2>'+
+          '<div style="font-size:0.82rem;color:var(--text-light);margin-top:0.2rem;">'+(u.email||'')+(u.phone?' · '+u.phone:'')+'</div>'+
+          '<div style="font-size:0.75rem;color:var(--text-light);margin-top:0.2rem;">Регистрация: '+(u.created_at||'').slice(0,10)+'</div>'+
+        '</div>'+
+        '<button onclick="document.getElementById(\'userDetailOverlay\').remove()" style="background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text-light);line-height:1;">×</button>'+
+      '</div>'+
+      '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>ID</th><th>Номер</th><th>Заезд</th><th>Выезд</th><th>Цена</th><th>Статус</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click',function(e){if(e.target===overlay)overlay.remove();});
+  }catch(e){showToast('Ошибка загрузки данных пользователя','err');}
+}
+
+// ════════════════════════════════════════════
+// ─── PROMO CODES TAB ─────────────────────────
+// ════════════════════════════════════════════
+async function loadPromosTab(){
+  var grid=document.getElementById('promoGrid');
+  grid.innerHTML='<p style="color:var(--text-light);font-size:0.85rem;padding:1rem;">Загрузка...</p>';
+  document.getElementById('promoMsg').className='msg';
+  try{
+    var r=await fetch(API+'/admin.php?action=promo_list');
+    var d=await r.json();
+    var promos=d.promos||[];
+    var gameCodes=d.game_codes||[];
+    var html='';
+
+    // ── Admin multi-use promo codes ──
+    html+='<h4 style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-light);margin:0 0 0.8rem;">Промокоды (создано вручную)</h4>';
+    if(!promos.length){
+      html+='<p style="color:var(--text-light);font-size:0.85rem;margin-bottom:1.5rem;">Промокодов пока нет.</p>';
+    } else {
+      html+='<div class="promo-grid" style="margin-bottom:1.5rem;">';
+      html+=promos.map(function(p){
+        var isActive=parseInt(p.active)===1;
+        var usesStr=p.max_uses>0?(p.uses+' / '+p.max_uses+' исп.'):(p.uses+' исп. (∞)');
+        return '<div class="promo-card'+(isActive?'':' inactive-card')+'">'+
+          '<div style="display:flex;align-items:center;justify-content:space-between;">'+
+            '<span class="promo-code-text">'+p.code+'</span>'+
+            '<span class="promo-pct">-'+p.percent+'%</span>'+
+          '</div>'+
+          '<div style="margin-top:0.4rem;">'+
+            '<span class="promo-status '+(isActive?'on':'off')+'">'+(isActive?'Активен':'Отключён')+'</span>'+
+          '</div>'+
+          '<div class="promo-meta">'+usesStr+(p.created_at?'<br>Создан: '+p.created_at.slice(0,10):'')+'</div>'+
+          '<div class="promo-actions">'+
+            '<button class="btn '+(isActive?'btn-outline':'btn-sea')+' btn-sm" onclick="togglePromo('+p.id+','+(isActive?0:1)+')">'+(isActive?'Отключить':'Включить')+'</button>'+
+            '<button class="btn btn-red btn-sm" onclick="deletePromo('+p.id+')">Удалить</button>'+
+          '</div>'+
+        '</div>';
+      }).join('');
+      html+='</div>';
+    }
+
+    // ── Game-generated single-use discount codes ──
+    html+='<h4 style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-light);margin:0 0 0.8rem;padding-top:1rem;border-top:1px solid var(--border);">🎮 Коды из игр (выданы гостям)</h4>';
+    if(!gameCodes.length){
+      html+='<p style="color:var(--text-light);font-size:0.85rem;">Игровых кодов пока нет.</p>';
+    } else {
+      html+='<div style="overflow-x:auto;"><table style="width:100%;font-size:0.8rem;border-collapse:collapse;">'+
+        '<thead><tr style="border-bottom:1px solid var(--border);text-align:left;">'+
+          '<th style="padding:0.4rem 0.6rem;color:var(--text-light);font-weight:400;letter-spacing:0.05em;">Код</th>'+
+          '<th style="padding:0.4rem 0.6rem;color:var(--text-light);font-weight:400;">%</th>'+
+          '<th style="padding:0.4rem 0.6rem;color:var(--text-light);font-weight:400;">Статус</th>'+
+          '<th style="padding:0.4rem 0.6rem;color:var(--text-light);font-weight:400;">Истекает</th>'+
+          '<th style="padding:0.4rem 0.6rem;color:var(--text-light);font-weight:400;">Создан</th>'+
+        '</tr></thead><tbody>'+
+        gameCodes.map(function(g){
+          var used=parseInt(g.used)===1;
+          var expired=g.expires_at && new Date(g.expires_at)<new Date();
+          var status=used?'<span style="color:#C0392B;">Использован</span>':(expired?'<span style="color:#888;">Истёк</span>':'<span style="color:#27AE60;">Активен</span>');
+          return '<tr style="border-bottom:1px solid rgba(0,0,0,0.04);">'+
+            '<td style="padding:0.4rem 0.6rem;font-family:monospace;font-weight:600;">'+g.code+'</td>'+
+            '<td style="padding:0.4rem 0.6rem;color:var(--gold);">-'+g.percent+'%</td>'+
+            '<td style="padding:0.4rem 0.6rem;">'+status+'</td>'+
+            '<td style="padding:0.4rem 0.6rem;color:var(--text-light);">'+(g.expires_at?g.expires_at.slice(0,10):'—')+'</td>'+
+            '<td style="padding:0.4rem 0.6rem;color:var(--text-light);">'+(g.created_at?g.created_at.slice(0,10):'—')+'</td>'+
+          '</tr>';
+        }).join('')+
+        '</tbody></table></div>';
+    }
+
+    grid.innerHTML=html;
+  }catch(e){
+    grid.innerHTML='<p style="color:var(--red);font-size:0.85rem;padding:1rem;">Ошибка загрузки промокодов.</p>';
+  }
+}
+
+async function createPromo(){
+  var code=(document.getElementById('promoCode').value||'').toUpperCase().trim();
+  var pct=parseInt(document.getElementById('promoPercent').value)||0;
+  var maxUses=parseInt(document.getElementById('promoMaxUses').value)||0;
+  var msg=document.getElementById('promoMsg');
+  if(!code){msg.className='msg err';msg.textContent='Введите код.';return;}
+  if(pct<1||pct>99){msg.className='msg err';msg.textContent='Скидка должна быть от 1 до 99%.';return;}
+  try{
+    var r=await fetch(API+'/admin.php?action=create_promo',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({code:code,percent:pct,max_uses:maxUses})});
+    var d=await r.json();
+    if(d.success){
+      msg.className='msg ok';msg.textContent='✅ Промокод '+code+' создан!';
+      document.getElementById('promoCode').value='';
+      document.getElementById('promoPercent').value='';
+      document.getElementById('promoMaxUses').value='';
+      showToast('✅ Промокод '+code+' создан','ok');
+      loadPromosTab();
+    }else{msg.className='msg err';msg.textContent='❌ '+(d.error||'Ошибка');}
+  }catch(e){msg.className='msg err';msg.textContent='Ошибка соединения.';}
+}
+
+async function togglePromo(id, active){
+  try{
+    var r=await fetch(API+'/admin.php?action=toggle_promo',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({promo_id:id,active:active})});
+    var d=await r.json();
+    if(d.success){showToast(active?'✅ Промокод включён':'✅ Промокод отключён','ok');loadPromosTab();}
+    else{showToast('❌ '+(d.error||'Ошибка'),'err');}
+  }catch(e){showToast('Ошибка соединения','err');}
+}
+
+async function deletePromo(id){
+  var ok=await adminConfirm('Удалить этот промокод? Он перестанет работать на сайте.','Удалить');
+  if(!ok)return;
+  try{
+    var r=await fetch(API+'/admin.php?action=delete_promo',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({promo_id:id})});
+    var d=await r.json();
+    if(d.success){showToast('✅ Промокод удалён','ok');loadPromosTab();}
+    else{showToast('❌ '+(d.error||'Ошибка'),'err');}
+  }catch(e){showToast('Ошибка соединения','err');}
+}
+
+async function syncBookingCom(){
+  var ok = await adminConfirm('Синхронизировать бронирования с Booking.com?', '🔄 Синхронизировать');
+  if(!ok)return;
+  showToast('Синхронизация…','info');
+  try{
+    var r=await fetch(API+'/ical.php?action=import&format=json');
+    var d=await r.json();
+    if(d.success){
+      var msg='✅ Готово! Импортировано: '+d.imported+(d.cancelled?' · Отменено: '+d.cancelled:'');
+      if(d.errors&&d.errors.length)msg+=' · Ошибки: '+d.errors.length;
+      showToast(msg,'ok');
+      loadCalendar();loadDashboard();
+    }else{showToast('❌ Ошибка синхронизации','err');}
+  }catch(e){showToast('❌ Ошибка соединения','err');}
+}
+</script>
+</body>
+</html>

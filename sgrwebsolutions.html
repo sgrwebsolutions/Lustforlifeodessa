@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SGRWebSolutions — Digital Craftsmanship</title>
+<meta name="description" content="SGRWebSolutions builds stunning, high-performance websites. Contact us to create something extraordinary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black:   #636B2F;
+    --deep:    #4d5224;
+    --dark:    #3a3f1a;
+    --gold:    #c9a96e;
+    --gold-lt: #e8d0a0;
+    --gold-dim:#8a6f42;
+    --white:   #fefcf9;
+    --muted:   rgba(254,252,249,0.45);
+    --serif:   'Cormorant Garamond', serif;
+    --sans:    'Space Grotesk', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── Custom cursor ── */
+  #cur, #cur-ring {
+    position: fixed; border-radius: 50%;
+    pointer-events: none; z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.12s ease, width 0.25s ease, height 0.25s ease, opacity 0.25s;
+  }
+  #cur       { width: 8px;  height: 8px;  background: var(--gold); }
+  #cur-ring  { width: 36px; height: 36px; border: 1.5px solid rgba(201,169,110,0.55); transition-duration: 0.35s; }
+  body.hovering #cur-ring { width: 56px; height: 56px; border-color: rgba(201,169,110,0.9); }
+
+  /* ── Canvas bg ── */
+  #bg-canvas {
+    position: fixed; inset: 0; z-index: 0; opacity: 0.7;
+  }
+
+  /* ── Noise overlay ── */
+  body::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.028; pointer-events: none;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem clamp(1.5rem, 6vw, 5rem);
+    mix-blend-mode: normal;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.4rem; font-weight: 300; letter-spacing: 0.18em;
+    color: var(--white); text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-cta {
+    font-family: var(--sans); font-size: 0.72rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); text-decoration: none;
+    border: 1px solid rgba(201,169,110,0.4);
+    padding: 0.55rem 1.4rem; border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--black); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; z-index: 2;
+    min-height: 100svh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 6rem clamp(1.5rem, 6vw, 5rem) 4rem;
+    text-align: center;
+  }
+  .hero-label {
+    font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); opacity: 0;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 10vw, 9rem);
+    font-weight: 300; line-height: 1.02;
+    letter-spacing: -0.01em;
+    max-width: 900px;
+  }
+  .hero-title .line {
+    display: block; overflow: hidden;
+  }
+  .hero-title .line span {
+    display: block; opacity: 0;
+    transform: translateY(100%);
+    animation: lineUp 1s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .hero-title .line:nth-child(1) span { animation-delay: 0.5s; }
+  .hero-title .line:nth-child(2) span { animation-delay: 0.7s; }
+  .hero-title .line:nth-child(3) span { animation-delay: 0.9s; color: var(--gold); font-style: italic; }
+
+  .hero-sub {
+    margin-top: 2.5rem;
+    font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+    font-weight: 300; line-height: 1.75;
+    color: var(--muted); max-width: 520px;
+    opacity: 0; animation: fadeUp 0.8s ease 1.3s both;
+  }
+  .hero-scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0; animation: fadeUp 0.8s ease 1.8s both;
+  }
+  .hero-scroll-hint span {
+    font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted);
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    position: relative; z-index: 2;
+    display: flex; align-items: center;
+    padding: 0 clamp(1.5rem, 6vw, 5rem);
+    gap: 1.5rem; margin-bottom: 0;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,169,110,0.3), transparent);
+  }
+  .divider-diamond {
+    width: 6px; height: 6px; border: 1px solid var(--gold);
+    transform: rotate(45deg); flex-shrink: 0;
+  }
+
+  /* ── FEATURED WORK ── */
+  .work {
+    position: relative; z-index: 2;
+    padding: clamp(5rem,10vw,9rem) clamp(1.5rem, 6vw, 5rem);
+  }
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 300; line-height: 1.1;
+    margin-bottom: 3.5rem; max-width: 600px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .work-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.015) 100%);
+    border: 1px solid rgba(201,169,110,0.18);
+    border-radius: 4px;
+    overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; max-width: 1100px;
+    transition: border-color 0.4s, box-shadow 0.4s;
+    backdrop-filter: blur(6px);
+  }
+  .work-card:hover {
+    border-color: rgba(201,169,110,0.4);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+  }
+  .work-visual {
+    position: relative; overflow: hidden;
+    aspect-ratio: 4/3; background: var(--deep);
+  }
+  .work-visual-inner {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(160deg, #0d1a22 0%, #0c1b2a 40%, #14233a 70%, #0a1520 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .work-mockup {
+    width: 72%; aspect-ratio: 9/16;
+    background: rgba(254,252,249,0.03);
+    border: 1px solid rgba(201,169,110,0.25);
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+    overflow: hidden;
+    transform: perspective(800px) rotateY(-8deg) rotateX(3deg);
+    transition: transform 0.5s ease;
+  }
+  .work-card:hover .work-mockup {
+    transform: perspective(800px) rotateY(-4deg) rotateX(1deg);
+  }
+  .mockup-bar {
+    height: 28px; background: rgba(201,169,110,0.12);
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+    display: flex; align-items: center; padding: 0 0.75rem; gap: 5px;
+  }
+  .mockup-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+  }
+  .mockup-content {
+    padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .mockup-img-block {
+    width: 100%; aspect-ratio: 4/3;
+    background: linear-gradient(135deg, rgba(201,169,110,0.15), rgba(201,169,110,0.04));
+    border-radius: 4px;
+  }
+  .mockup-line { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.08); }
+  .mockup-line.short { width: 60%; }
+  .mockup-line.xshort { width: 40%; }
+  .mockup-btn-mock {
+    margin-top: 0.5rem; height: 28px; border-radius: 2px;
+    background: rgba(201,169,110,0.25); width: 70%;
+  }
+  .work-shine {
+    position: absolute; inset: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(201,169,110,0.05) 50%, transparent 70%);
+    transform: translateX(-100%); transition: transform 0.6s ease;
+  }
+  .work-card:hover .work-shine { transform: translateX(100%); }
+
+  .work-info {
+    padding: 3rem 3rem 3rem 3.5rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .work-tag {
+    display: inline-block;
+    font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid rgba(201,169,110,0.35);
+    padding: 0.3rem 0.9rem; border-radius: 1px;
+    margin-bottom: 1.5rem; align-self: flex-start;
+  }
+  .work-name {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 300; line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .work-desc {
+    font-size: 0.88rem; font-weight: 300; line-height: 1.75;
+    color: var(--muted); margin-bottom: 2rem;
+  }
+  .work-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem;
+  }
+  .work-chip {
+    font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(201,169,110,0.7);
+    background: rgba(201,169,110,0.08);
+    padding: 0.3rem 0.75rem; border-radius: 1px;
+  }
+  .work-link {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--white); text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 0.25rem; align-self: flex-start;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .work-link:hover { color: var(--gold); border-color: var(--gold); }
+  .work-link-arrow { transition: transform 0.3s; }
+  .work-link:hover .work-link-arrow { transform: translateX(4px); }
+
+  /* ── SERVICES ── */
+  .services {
+    position: relative; z-index: 2;
+    padding: clamp(4rem,8vw,7rem) clamp(1.5rem, 6vw, 5rem);
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: rgba(201,169,110,0.12);
+    border: 1px solid rgba(201,169,110,0.12);
+    margin-top: 3.5rem;
+  }
+  .service-item {
+    background: var(--black);
+    padding: 2.5rem 2rem;
+    transition: background 0.35s;
+  }
+  .service-item:hover { background: rgba(201,169,110,0.05); }
+  .service-num {
+    font-family: var(--serif);
+    font-size: 3rem; font-weight: 300;
+    color: rgba(201,169,110,0.18); line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .service-title {
+    font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--white); margin-bottom: 0.75rem; font-weight: 500;
+  }
+  .service-desc {
+    font-size: 0.82rem; font-weight: 300; line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* ── STATEMENT ── */
+  .statement {
+    position: relative; z-index: 2;
+    padding: clamp(4rem,9vw,8rem) clamp(1.5rem, 6vw, 5rem);
+    text-align: center;
+    background: linear-gradient(to bottom, transparent, rgba(201,169,110,0.04), transparent);
+  }
+  .statement-quote {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4.5vw, 3.8rem);
+    font-weight: 300; font-style: italic;
+    line-height: 1.25; max-width: 800px; margin: 0 auto;
+    color: rgba(254,252,249,0.88);
+  }
+  .statement-quote strong {
+    font-weight: 400; color: var(--gold); font-style: normal;
+  }
+
+  /* ── CTA ── */
+  .cta {
+    position: relative; z-index: 2;
+    padding: clamp(5rem,10vw,9rem) clamp(1.5rem, 6vw, 5rem);
+    text-align: center;
+  }
+  .cta-label {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .cta-title {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+  .cta-title em { font-style: italic; color: var(--gold); }
+  .cta-sub {
+    font-size: 0.92rem; font-weight: 300; line-height: 1.8;
+    color: var(--muted); max-width: 480px; margin: 0 auto 3rem;
+  }
+  .email-btn {
+    display: inline-flex; align-items: center; gap: 0.9rem;
+    font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--black);
+    background: linear-gradient(135deg, var(--gold-lt), var(--gold));
+    padding: 1.1rem 2.8rem; border-radius: 2px; text-decoration: none;
+    transition: transform 0.25s, box-shadow 0.25s;
+    font-weight: 500;
+    border: none; cursor: none;
+  }
+  .email-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 50px rgba(201,169,110,0.3);
+  }
+  .email-btn-icon { font-size: 1rem; }
+  .email-copy {
+    display: block; margin-top: 1.5rem;
+    font-size: 0.75rem; letter-spacing: 0.12em; color: var(--muted);
+    text-transform: uppercase; cursor: none;
+    transition: color 0.3s;
+  }
+  .email-copy:hover { color: var(--gold); }
+  .email-copy span { border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative; z-index: 2;
+    padding: 2rem clamp(1.5rem, 6vw, 5rem);
+    border-top: 1px solid rgba(201,169,110,0.1);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-copy {
+    font-size: 0.72rem; letter-spacing: 0.08em;
+    color: rgba(254,252,249,0.25);
+  }
+  .footer-back {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-back:hover { color: var(--gold); }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.22s; }
+  .reveal-delay-3 { transition-delay: 0.36s; }
+
+  /* ── KEYFRAMES ── */
+  @keyframes lineUp {
+    from { opacity: 0; transform: translateY(100%); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%,100% { transform: scaleY(1); opacity: 1; }
+    50%      { transform: scaleY(0.4); opacity: 0.3; }
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-20px) scale(1.02); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .work-card { grid-template-columns: 1fr; }
+    .work-visual { aspect-ratio: 16/9; }
+    .work-info { padding: 2rem 1.5rem; }
+    .work-mockup {
+      width: 40%; aspect-ratio: 9/16;
+      transform: perspective(600px) rotateY(-6deg) rotateX(2deg);
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- Particle canvas -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><span>SGR</span>WebSolutions</a>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-label">Digital Design &amp; Development Studio</div>
+  <h1 class="hero-title">
+    <span class="line"><span>We craft digital</span></span>
+    <span class="line"><span>experiences that</span></span>
+    <span class="line"><span>leave a mark.</span></span>
+  </h1>
+  <p class="hero-sub">
+    Beautiful, fast, and unforgettable websites — built with obsessive attention to detail
+    for brands that refuse to be ordinary.
+  </p>
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-diamond"></div></div>
+
+<!-- FEATURED WORK -->
+<section class="work" id="work">
+  <div class="section-label reveal">Featured Work</div>
+  <h2 class="section-title reveal reveal-delay-1">One of our <em>latest<br>creations</em></h2>
+
+  <div class="work-card reveal reveal-delay-2">
+    <div class="work-visual">
+      <div class="work-visual-inner">
+        <div class="work-mockup">
+          <div class="mockup-bar">
+            <div class="mockup-dot" style="background:#ff5f56"></div>
+            <div class="mockup-dot" style="background:#ffbd2e"></div>
+            <div class="mockup-dot" style="background:#27c93f"></div>
+          </div>
+          <div class="mockup-content">
+            <div class="mockup-img-block"></div>
+            <div class="mockup-line" style="margin-top:0.5rem"></div>
+            <div class="mockup-line short"></div>
+            <div class="mockup-line xshort"></div>
+            <div class="mockup-btn-mock"></div>
+          </div>
+        </div>
+      </div>
+      <div class="work-shine"></div>
+    </div>
+    <div class="work-info">
+      <span class="work-tag">Hospitality · Odessa · 2024</span>
+      <h3 class="work-name">Lustforlife<br>Hotel &amp; Suites</h3>
+      <p class="work-desc">
+        A full-stack luxury hotel website with multilingual support (5 languages),
+        real-time booking engine, Monobank payment integration, guest account portal,
+        and an admin dashboard — all in a single hand-crafted codebase.
+      </p>
+      <div class="work-tags">
+        <span class="work-chip">HTML / CSS / JS</span>
+        <span class="work-chip">PHP Backend</span>
+        <span class="work-chip">Payment API</span>
+        <span class="work-chip">Multilingual</span>
+        <span class="work-chip">Mobile First</span>
+      </div>
+      <a href="https://www.lustforlifeodessa.com" target="_blank" rel="noopener" class="work-link">
+        Visit the site <span class="work-link-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-diamond"></div></div>
+
+<!-- STATEMENT -->
+<section class="statement">
+  <p class="statement-quote reveal">
+    "We don't build websites.<br>
+    We build <strong>digital presences</strong> that<br>make people stop scrolling."
+  </p>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="section-label reveal">What We Do</div>
+  <h2 class="section-title reveal reveal-delay-1">Every pixel, <em>intentional.</em><br>Every line, <em>purposeful.</em></h2>
+  <div class="services-grid">
+    <div class="service-item reveal">
+      <div class="service-num">01</div>
+      <div class="service-title">Web Design</div>
+      <p class="service-desc">Visually stunning interfaces that feel premium. We design for emotion first, function second — because feeling it is what makes people stay.</p>
+    </div>
+    <div class="service-item reveal reveal-delay-1">
+      <div class="service-num">02</div>
+      <div class="service-title">Development</div>
+      <p class="service-desc">Clean, hand-written code. No bloated frameworks. No templates. Just fast, maintainable, production-grade sites built from scratch.</p>
+    </div>
+    <div class="service-item reveal reveal-delay-2">
+      <div class="service-num">03</div>
+      <div class="service-title">Booking &amp; Payments</div>
+      <p class="service-desc">Custom booking systems, payment gateway integrations (Monobank, Stripe, and more), and admin dashboards tailored to your workflow.</p>
+    </div>
+    <div class="service-item reveal reveal-delay-3">
+      <div class="service-num">04</div>
+      <div class="service-title">Performance &amp; SEO</div>
+      <p class="service-desc">Blazing fast load times, perfect Lighthouse scores, and technical SEO that puts you where your clients are already looking.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-diamond"></div></div>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="cta-label reveal">Ready to Start?</div>
+  <h2 class="cta-title reveal reveal-delay-1">Let's build something<br><em>extraordinary</em> together.</h2>
+  <p class="cta-sub reveal reveal-delay-2">
+    Tell us your idea. We'll make it real — more beautiful than you imagined,
+    and more powerful than you expected.
+  </p>
+  <div class="reveal reveal-delay-3">
+    <a href="mailto:sgrwebsolutions@gmail.com" class="email-btn">
+      <span class="email-btn-icon">✉</span>
+      sgrwebsolutions@gmail.com
+    </a>
+    <button class="email-copy" onclick="copyEmail(this)">
+      <span>Click to copy address</span>
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2024 SGRWebSolutions. All rights reserved.</span>
+  <a href="https://www.lustforlifeodessa.com" class="footer-back">← Back to Lustforlife Hotel</a>
+</footer>
+
+<script>
+/* ── Custom cursor ── */
+var cur = document.getElementById('cur');
+var ring = document.getElementById('cur-ring');
+var rx = 0, ry = 0;
+document.addEventListener('mousemove', function(e) {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top  = e.clientY + 'px';
+  rx += (e.clientX - rx) * 0.12;
+  ry += (e.clientY - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+});
+(function lagRing() {
+  requestAnimationFrame(lagRing);
+  var cursor = { x: parseFloat(cur.style.left)||0, y: parseFloat(cur.style.top)||0 };
+  rx += (cursor.x - rx) * 0.12;
+  ry += (cursor.y - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+})();
+document.querySelectorAll('a, button, .email-copy').forEach(function(el) {
+  el.addEventListener('mouseenter', function() { document.body.classList.add('hovering'); });
+  el.addEventListener('mouseleave', function() { document.body.classList.remove('hovering'); });
+});
+
+/* ── Particle canvas background ── */
+(function() {
+  var canvas = document.getElementById('bg-canvas');
+  var ctx = canvas.getContext('2d');
+  var W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Create orb-shaped blobs
+  var orbs = [];
+  for (var i = 0; i < 5; i++) {
+    orbs.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: 180 + Math.random() * 250,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      hue: [210, 200, 220, 195, 215][i],
+      sat: 40 + Math.random() * 20,
+      lum: 8 + Math.random() * 6
+    });
+  }
+  // Gold accent orbs
+  orbs.push({ x: W*0.7, y: H*0.3, r: 120, vx: 0.15, vy: 0.1,  hue: 42, sat: 55, lum: 12 });
+  orbs.push({ x: W*0.2, y: H*0.7, r: 90,  vx: -0.1, vy: -0.15, hue: 38, sat: 50, lum: 10 });
+
+  // Tiny stars
+  for (var j = 0; j < 120; j++) {
+    particles.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.1,
+      a: Math.random() * 0.5 + 0.1,
+      flicker: Math.random() * Math.PI * 2
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#06060d';
+    ctx.fillRect(0, 0, W, H);
+
+    // Orbs
+    orbs.forEach(function(o) {
+      o.x += o.vx; o.y += o.vy;
+      if (o.x < -o.r) o.x = W + o.r;
+      if (o.x > W + o.r) o.x = -o.r;
+      if (o.y < -o.r) o.y = H + o.r;
+      if (o.y > H + o.r) o.y = -o.r;
+      var g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+      g.addColorStop(0,   'hsla(' + o.hue + ',' + o.sat + '%,' + o.lum + '%,0.55)');
+      g.addColorStop(0.5, 'hsla(' + o.hue + ',' + o.sat + '%,' + o.lum + '%,0.12)');
+      g.addColorStop(1,   'hsla(' + o.hue + ',' + o.sat + '%,' + o.lum + '%,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Stars
+    var t = Date.now() * 0.0008;
+    particles.forEach(function(p) {
+      var a = p.a * (0.5 + 0.5 * Math.sin(t + p.flicker));
+      ctx.fillStyle = 'rgba(232,208,160,' + a + ')';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ── Scroll reveal ── */
+var revealEls = document.querySelectorAll('.reveal');
+var revealObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(function(el) { revealObs.observe(el); });
+
+/* ── Copy email ── */
+function copyEmail(btn) {
+  var email = 'sgrwebsolutions@gmail.com';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(email).then(function() {
+      btn.querySelector('span').textContent = 'Copied to clipboard ✓';
+      btn.style.color = '#c9a96e';
+      setTimeout(function() {
+        btn.querySelector('span').textContent = 'Click to copy address';
+        btn.style.color = '';
+      }, 2500);
+    });
+  }
+}
+
+/* ── Smooth scroll for nav ── */
+document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    var target = document.querySelector(this.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>

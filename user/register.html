@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T3KSWL1WJD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T3KSWL1WJD');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ==================== FULL FAVICON BLOCK ==================== -->
+<link rel="apple-touch-icon" sizes="180x180" href="/my-favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/my-favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/my-favicon/favicon-16x16.png">
+<link rel="shortcut icon" href="/my-favicon/favicon.ico">
+<link rel="manifest" href="/my-favicon/site.webmanifest">
+<meta name="theme-color" content="#1B3A4B">
+<!-- ==================== END FAVICON BLOCK ==================== -->
+<title>Create Account — Lustforlife</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#1B3A4B;--sea-light:#2E5A6E;--gold:#C8A96E;--sand:#F5F1EB;--sand-dark:#C4B8A5;--white:#FEFCF9;--text:#3D3529;--text-light:#7A7062;--red:#C0392B;--green:#27AE60;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--sand);color:var(--text);min-height:100vh;}
+.topbar{background:var(--sea);padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;}
+.topbar a{color:var(--sand);text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:1.4rem;}
+.topbar-links{display:flex;align-items:center;gap:0.2rem;}
+.topbar-links a{font-family:'Outfit',sans-serif;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-left:1.5rem;}
+.topbar-links a:hover{color:white;}
+.nav-hamburger{display:none;background:none;border:none;cursor:pointer;padding:0.3rem;flex-direction:column;gap:5px;margin-left:auto;}
+.nav-hamburger span{display:block;width:22px;height:2px;background:rgba(255,255,255,0.85);transition:all 0.3s;}
+@media(max-width:680px){
+  .topbar{padding:0.9rem 1.2rem;position:relative;}
+  .nav-hamburger{display:flex;}
+  .topbar-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--sea);flex-direction:column;padding:1rem 1.2rem 1.5rem;z-index:100;align-items:flex-start;gap:0.2rem;border-top:1px solid rgba(255,255,255,0.08);}
+  .topbar-links.nav-open{display:flex;}
+  .topbar-links a{margin-left:0;padding:0.4rem 0;font-size:0.78rem;color:rgba(255,255,255,0.7);width:100%;}
+  .topbar-links a:hover{color:white;}
+  .topbar-links>div{margin-left:0;margin-top:0.5rem;padding-top:0.5rem;border-top:1px solid rgba(255,255,255,0.08);width:100%;}
+  .row2{grid-template-columns:1fr;}
+  .container{padding:0 1rem;margin:1.5rem auto;}
+}
+@media(max-width:390px){
+  .card{padding:1.5rem 1rem;}
+  .page-title{font-size:1.8rem;}
+}
+.container{max-width:520px;margin:3rem auto;padding:0 1.5rem;}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--sea);text-align:center;}
+.page-sub{color:var(--text-light);font-size:0.9rem;text-align:center;margin:0.5rem 0 2.5rem;}
+.card{background:var(--white);padding:2.5rem;box-shadow:0 2px 15px rgba(0,0,0,0.05);}
+.fg{margin-bottom:1.3rem;}
+.fg label{display:block;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-light);margin-bottom:0.4rem;}
+.fg input,.fg select{width:100%;padding:0.75rem 0.9rem;border:1px solid var(--sand-dark);background:var(--white);font-family:inherit;font-size:0.85rem;color:var(--text);outline:none;}
+.fg input:focus,.fg select:focus{border-color:var(--sea);}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.btn{width:100%;padding:1rem;background:var(--sea);color:white;border:none;font-family:inherit;font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;margin-top:0.5rem;}
+.btn:hover{background:var(--sea-light);}
+.msg{padding:0.8rem 1rem;font-size:0.85rem;margin-bottom:1.2rem;display:none;border-left:3px solid;}
+.msg.ok{background:#E8F5E9;color:var(--green);border-color:var(--green);display:block;}
+.msg.err{background:#FFEBEE;color:var(--red);border-color:var(--red);display:block;}
+.link{display:inline-block;font-size:0.85rem;color:var(--sea);text-decoration:none;margin-top:1.2rem;border-bottom:1px solid var(--gold);}
+.note{font-size:0.75rem;color:var(--text-light);margin-top:0.3rem;}
+.pw-match{font-size:0.75rem;margin-top:0.3rem;}
+.pw-match.ok{color:var(--green);}
+.pw-match.no{color:var(--red);}
+.success-screen{display:none;text-align:center;padding:3rem 2rem;}
+.success-screen .icon{font-size:4rem;margin-bottom:1rem;}
+.success-screen h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--sea);margin-bottom:0.5rem;}
+.success-screen p{color:var(--text-light);font-size:0.9rem;line-height:1.7;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../">Lustforlife</a>
+  <button class="nav-hamburger" onclick="toggleRegNav()" id="regHamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="topbar-links" id="regNavLinks"><a href="../" data-i18n="nav_home">Home</a><a href="../#rooms" data-i18n="nav_rooms">Rooms</a><div style="display:flex;gap:0.75rem;align-items:center;margin-left:0.75rem;">
+    <a href="https://www.instagram.com/lustforlife_hotel/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="display:flex;align-items:center;opacity:0.6;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.6"><img src="/my-favicon/instagram.png" style="width:16px;height:16px;object-fit:contain;display:block;" alt="Instagram"></a>
+    <a href="https://t.me/lustforlifeodessa" target="_blank" rel="noopener noreferrer" aria-label="Telegram" style="display:flex;align-items:center;opacity:0.6;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.6"><img src="/my-favicon/telegram.png" style="width:16px;height:16px;object-fit:contain;display:block;" alt="Telegram"></a>
+    <a href="https://wa.me/380637189188" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style="display:flex;align-items:center;opacity:0.6;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.6"><img src="/my-favicon/whatsapp.png" style="width:16px;height:16px;object-fit:contain;display:block;" alt="WhatsApp"></a>
+    <a href="javascript:void(0)" aria-label="Viber" style="display:flex;align-items:center;opacity:0.6;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.6"><img src="/my-favicon/viber.png" style="width:16px;height:16px;object-fit:contain;display:block;" alt="Viber"></a>
+  </div><div style="display:flex;gap:0.6rem;margin-left:1.5rem;align-items:center;">
+      <a onclick="setPageLang('en')" style="font-size:0.65rem;letter-spacing:0.1em;color:rgba(255,255,255,0.4);cursor:pointer;text-decoration:none;" class="plang" id="pl-en">EN</a>
+      <a onclick="setPageLang('ua')" style="font-size:0.65rem;letter-spacing:0.1em;color:rgba(255,255,255,0.4);cursor:pointer;text-decoration:none;" class="plang" id="pl-ua">UA</a>
+      <a onclick="setPageLang('od')" style="font-size:0.65rem;letter-spacing:0.1em;color:rgba(255,255,255,0.4);cursor:pointer;text-decoration:none;" class="plang" id="pl-od">ОД</a>
+      <a onclick="setPageLang('fr')" style="font-size:0.65rem;letter-spacing:0.1em;color:rgba(255,255,255,0.4);cursor:pointer;text-decoration:none;" class="plang" id="pl-fr">FR</a>
+      <a onclick="setPageLang('nl')" style="font-size:0.65rem;letter-spacing:0.1em;color:rgba(255,255,255,0.4);cursor:pointer;text-decoration:none;" class="plang" id="pl-nl">NL</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <h1 class="page-title" data-i18n="reg_title">Create Your Account</h1>
+  <p class="page-sub" data-i18n="reg_sub">Join the Lustforlife family — book rooms, manage stays, and more.</p>
+
+  <!-- REGISTRATION FORM -->
+  <div class="card" id="regForm">
+    <div id="regMsg" class="msg"></div>
+
+    <div class="row2">
+      <div class="fg"><label data-i18n="lbl_last">Last Name *</label><input type="text" id="regLast" data-i18n-ph="ph_last" placeholder="Family name"></div>
+      <div class="fg"><label data-i18n="lbl_first">First Name *</label><input type="text" id="regFirst" data-i18n-ph="ph_first" placeholder="Given name"></div>
+    </div>
+
+    <div class="row2">
+      <div class="fg"><label data-i18n="lbl_birth">Date of Birth</label><input type="date" id="regBirth"></div>
+      <div class="fg"><label data-i18n="lbl_gender">Gender</label>
+        <select id="regGender">
+          <option value="prefer_not_to_say" data-i18n="gender_prefer">Prefer not to say</option>
+          <option value="male" data-i18n="gender_male">Male</option>
+          <option value="female" data-i18n="gender_female">Female</option>
+          <option value="other" data-i18n="gender_other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="fg"><label data-i18n="lbl_city">City</label><input type="text" id="regCity" data-i18n-ph="ph_city" placeholder="Your city"></div>
+      <div class="fg"><label data-i18n="lbl_country">Country</label><input type="text" id="regCountry" data-i18n-ph="ph_country" placeholder="Your country"></div>
+    </div>
+
+    <div class="fg"><label data-i18n="lbl_email">Email Address *</label><input type="email" id="regEmail" placeholder="your@email.com"></div>
+
+    <div class="fg"><label data-i18n="lbl_phone">Phone (optional)</label><input type="tel" id="regPhone" placeholder="+380 XX XXX XXXX"></div>
+
+    <div class="fg">
+      <label data-i18n="lbl_lang_pref">Preferred language for communication</label>
+      <select id="regLangPref" onchange="this._userChosen=true">
+        <option value="en">English</option>
+        <option value="ua">Українська</option>
+        <option value="od">Одеська</option>
+        <option value="fr">Français</option>
+        <option value="nl">Nederlands</option>
+      </select>
+    </div>
+
+    <div class="fg">
+      <label data-i18n="lbl_pass">Password *</label> <span class="note" data-i18n="lbl_pass_note">(min. 6 characters)</span>
+      <input type="password" id="regPass1" data-i18n-ph="ph_pass1" placeholder="Create a password" oninput="checkPwMatch()">
+    </div>
+
+    <div class="fg">
+      <label data-i18n="lbl_pass2">Confirm Password *</label>
+      <input type="password" id="regPass2" data-i18n-ph="ph_pass2" placeholder="Re-enter your password" oninput="checkPwMatch()">
+      <div id="pwMatch" class="pw-match"></div>
+    </div>
+
+    <button class="btn" onclick="doRegister()" data-i18n="btn_register">Create My Account</button>
+    <a href="../" class="link" onclick="history.back();return false;" data-i18n="btn_back">← Back to website</a>
+  </div>
+
+  <!-- SUCCESS SCREEN -->
+  <div class="card success-screen" id="successScreen">
+    <div class="icon">✉️</div>
+    <h2 data-i18n="suc_title">Check Your Email!</h2>
+    <p id="sucSentPara">We've sent a verification link to <strong id="sentEmail"></strong>.</p>
+    <p style="margin-top:1rem;" data-i18n="suc_p2">Click the link in the email to activate your account. Once verified, you can log in and start booking.</p>
+    <p style="margin-top:1.5rem;font-size:0.8rem;color:var(--text-light);" id="sucSpamPara">Didn't receive it? Check your spam folder, or <span class="link" onclick="doRegister()" style="margin:0;" data-i18n="suc_resend">resend verification email</span>.</p>
+    <div style="margin-top:2rem;padding:1.5rem;background:rgba(200,169,110,0.08);border:1px solid var(--gold);">
+      <p style="font-size:0.95rem;color:var(--sea);margin-bottom:0.8rem;" data-i18n="suc_game_title">🎰 While you wait... play a game and win a discount!</p>
+      <a href="games.html" style="display:inline-block;padding:0.7rem 1.8rem;background:var(--sea);color:white;text-decoration:none;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;" data-i18n="suc_game_btn">Play & Win up to 15% OFF →</a>
+    </div>
+    <a href="../" class="link" style="margin-top:1.5rem;" data-i18n="btn_back">← Back to website</a>
+  </div>
+</div>
+
+<script>
+function toggleRegNav() {
+  var nav = document.getElementById('regNavLinks');
+  nav.classList.toggle('nav-open');
+}
+document.addEventListener('click', function(e) {
+  var nav = document.getElementById('regNavLinks');
+  var btn = document.getElementById('regHamburger');
+  if (nav && btn && !nav.contains(e.target) && !btn.contains(e.target)) {
+    nav.classList.remove('nav-open');
+  }
+});
+
+function checkPwMatch() {
+  const p1 = document.getElementById('regPass1').value;
+  const p2 = document.getElementById('regPass2').value;
+  const el = document.getElementById('pwMatch');
+  if (!p2) { el.textContent = ''; return; }
+  if (p1 === p2) { el.className = 'pw-match ok'; el.textContent = t('pw_match'); }
+  else { el.className = 'pw-match no'; el.textContent = t('pw_no_match'); }
+}
+
+async function doRegister() {
+  const data = {
+    first_name: document.getElementById('regFirst').value,
+    last_name: document.getElementById('regLast').value,
+    email: document.getElementById('regEmail').value,
+    birthdate: document.getElementById('regBirth').value || null,
+    gender: document.getElementById('regGender').value,
+    city: document.getElementById('regCity').value,
+    country: document.getElementById('regCountry').value,
+    phone: document.getElementById('regPhone').value,
+    preferred_language: document.getElementById('regLangPref').value || _regLang,
+    password: document.getElementById('regPass1').value,
+    password_confirm: document.getElementById('regPass2').value
+  };
+
+  const msg = document.getElementById('regMsg');
+
+  if (!data.first_name || !data.last_name || !data.email || !data.password) {
+    msg.className = 'msg err'; msg.textContent = t('err_required');
+    return;
+  }
+  if (data.password.length < 6) {
+    msg.className = 'msg err'; msg.textContent = t('err_pass_len');
+    return;
+  }
+  if (data.password !== data.password_confirm) {
+    msg.className = 'msg err'; msg.textContent = t('err_pass_match');
+    return;
+  }
+
+  try {
+    const r = await fetch('../api/auth.php?action=register', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
+    });
+    const d = await r.json();
+
+    if (d.success) {
+      document.getElementById('regForm').style.display = 'none';
+      document.getElementById('successScreen').style.display = 'block';
+      document.getElementById('sentEmail').textContent = data.email;
+      // GA4: track new registration
+      if (typeof gtag === 'function') {
+        gtag('event', 'sign_up', { method: 'email' });
+      }
+    } else {
+      msg.className = 'msg err'; msg.textContent = d.error;
+    }
+  } catch(e) { msg.className = 'msg err'; msg.textContent = t('err_conn'); }
+}
+
+document.getElementById('regPass2').addEventListener('keyup', e => { if(e.key==='Enter') doRegister(); });
+
+var _regLang = 'en';
+var T_REG = {
+  en: {
+    nav_home:'Home', nav_rooms:'Rooms',
+    reg_title:'Create Your Account',
+    reg_sub:'Join the Lustforlife family — book rooms, manage stays, and more.',
+    lbl_last:'Last Name *', ph_last:'Family name',
+    lbl_first:'First Name *', ph_first:'Given name',
+    lbl_birth:'Date of Birth', lbl_gender:'Gender',
+    gender_prefer:'Prefer not to say', gender_male:'Male', gender_female:'Female', gender_other:'Other',
+    lbl_city:'City', ph_city:'Your city',
+    lbl_country:'Country', ph_country:'Your country',
+    lbl_email:'Email Address *',
+    lbl_phone:'Phone (optional)',
+    lbl_lang_pref:'Preferred language for communication',
+    lbl_pass:'Password *', lbl_pass_note:'(min. 6 characters)', ph_pass1:'Create a password',
+    lbl_pass2:'Confirm Password *', ph_pass2:'Re-enter your password',
+    btn_register:'Create My Account', btn_back:'← Back to website',
+    suc_title:'Check Your Email!',
+    suc_p2:'Click the link in the email to activate your account. Once verified, you can log in and start booking.',
+    suc_resend:'resend verification email',
+    suc_game_title:'🎰 While you wait... play a game and win a discount!',
+    suc_game_btn:'Play & Win up to 15% OFF →',
+    pw_match:'✓ Passwords match', pw_no_match:'✗ Passwords do not match',
+    err_required:'Please fill in all required fields (*).',
+    err_pass_len:'Password must be at least 6 characters.',
+    err_pass_match:'Passwords do not match.',
+    err_conn:'Connection error. Please try again.'
+  },
+  ua: {
+    nav_home:'Головна', nav_rooms:'Кімнати',
+    reg_title:'Створіть акаунт',
+    reg_sub:'Приєднуйтесь до сім\'ї Lustforlife — бронюйте кімнати, керуйте перебуванням та більше.',
+    lbl_last:'Прізвище *', ph_last:'Ваше прізвище',
+    lbl_first:'Ім\'я *', ph_first:'Ваше ім\'я',
+    lbl_birth:'Дата народження', lbl_gender:'Стать',
+    gender_prefer:'Не вказувати', gender_male:'Чоловік', gender_female:'Жінка', gender_other:'Інше',
+    lbl_city:'Місто', ph_city:'Ваше місто',
+    lbl_country:'Країна', ph_country:'Ваша країна',
+    lbl_email:'Email *',
+    lbl_phone:'Телефон (необов\'язково)',
+    lbl_lang_pref:'Мова спілкування',
+    lbl_pass:'Пароль *', lbl_pass_note:'(мін. 6 символів)', ph_pass1:'Придумайте пароль',
+    lbl_pass2:'Підтвердіть пароль *', ph_pass2:'Повторіть пароль',
+    btn_register:'Створити акаунт', btn_back:'← Назад на сайт',
+    suc_title:'Перевірте пошту!',
+    suc_p2:'Натисніть посилання в листі, щоб активувати акаунт. Після підтвердження можна увійти та бронювати.',
+    suc_resend:'надіслати лист ще раз',
+    suc_game_title:'🎰 Поки чекаєте... зіграйте та виграйте знижку!',
+    suc_game_btn:'Грайте та виграйте до 15% знижки →',
+    pw_match:'✓ Паролі співпадають', pw_no_match:'✗ Паролі не співпадають',
+    err_required:'Будь ласка, заповніть усі обов\'язкові поля (*).',
+    err_pass_len:'Пароль повинен містити мінімум 6 символів.',
+    err_pass_match:'Паролі не співпадають.',
+    err_conn:'Помилка з\'єднання. Спробуйте ще раз.'
+  },
+  od: {
+    nav_home:'Додому', nav_rooms:'Кімнати',
+    reg_title:'Зробіть акаунт',
+    reg_sub:'Ставайте своїми у Lustforlife — бронюйте, керуйте, насолоджуйтесь.',
+    lbl_last:'Прізвище *', ph_last:'Ваше прізвище',
+    lbl_first:'Ім\'я *', ph_first:'Ваше ім\'я',
+    lbl_birth:'Дата народження', lbl_gender:'Стать',
+    gender_prefer:'Не казати', gender_male:'Чоловік', gender_female:'Жінка', gender_other:'Інше',
+    lbl_city:'Місто', ph_city:'Ваше місто',
+    lbl_country:'Країна', ph_country:'Ваша країна',
+    lbl_email:'Email *',
+    lbl_phone:'Телефон (не обов\'язково)',
+    lbl_lang_pref:'Мова для листування',
+    lbl_pass:'Пароль *', lbl_pass_note:'(від 6 символів)', ph_pass1:'Вигадайте пароль',
+    lbl_pass2:'Повторіть пароль *', ph_pass2:'Ще раз пароль',
+    btn_register:'Вперед!', btn_back:'← Назад на сайт',
+    suc_title:'Гляньте пошту!',
+    suc_p2:'Клікніть на посилання в листі щоб активуватись. Потім можна входити та бронювати.',
+    suc_resend:'надіслати ще раз',
+    suc_game_title:'🎰 Поки чекаєте... пограйте та виграйте знижку!',
+    suc_game_btn:'Грайте та виграйте до 15% →',
+    pw_match:'✓ Паролі однакові', pw_no_match:'✗ Паролі різні',
+    err_required:'Заповніть усі обов\'язкові поля (*).',
+    err_pass_len:'Пароль від 6 символів.',
+    err_pass_match:'Паролі не однакові.',
+    err_conn:'Помилка з\'єднання. Спробуйте ще.'
+  },
+  fr: {
+    nav_home:'Accueil', nav_rooms:'Chambres',
+    reg_title:'Créer un compte',
+    reg_sub:'Rejoignez la famille Lustforlife — réservez des chambres, gérez vos séjours et plus encore.',
+    lbl_last:'Nom *', ph_last:'Nom de famille',
+    lbl_first:'Prénom *', ph_first:'Prénom',
+    lbl_birth:'Date de naissance', lbl_gender:'Genre',
+    gender_prefer:'Préfère ne pas dire', gender_male:'Homme', gender_female:'Femme', gender_other:'Autre',
+    lbl_city:'Ville', ph_city:'Votre ville',
+    lbl_country:'Pays', ph_country:'Votre pays',
+    lbl_email:'Adresse e-mail *',
+    lbl_phone:'Téléphone (optionnel)',
+    lbl_lang_pref:'Langue préférée pour la communication',
+    lbl_pass:'Mot de passe *', lbl_pass_note:'(min. 6 caractères)', ph_pass1:'Créer un mot de passe',
+    lbl_pass2:'Confirmer le mot de passe *', ph_pass2:'Resaisissez votre mot de passe',
+    btn_register:'Créer mon compte', btn_back:'← Retour au site',
+    suc_title:'Vérifiez vos e-mails !',
+    suc_p2:'Cliquez sur le lien dans l\'e-mail pour activer votre compte. Une fois vérifié, vous pouvez vous connecter.',
+    suc_resend:'renvoyer l\'e-mail de vérification',
+    suc_game_title:'🎰 En attendant... jouez et gagnez une remise !',
+    suc_game_btn:'Jouez et gagnez jusqu\'à 15% →',
+    pw_match:'✓ Les mots de passe correspondent', pw_no_match:'✗ Les mots de passe ne correspondent pas',
+    err_required:'Veuillez remplir tous les champs obligatoires (*).',
+    err_pass_len:'Le mot de passe doit contenir au moins 6 caractères.',
+    err_pass_match:'Les mots de passe ne correspondent pas.',
+    err_conn:'Erreur de connexion. Veuillez réessayer.'
+  },
+  nl: {
+    nav_home:'Home', nav_rooms:'Kamers',
+    reg_title:'Account aanmaken',
+    reg_sub:'Word lid van de Lustforlife-familie — boek kamers, beheer verblijven en meer.',
+    lbl_last:'Achternaam *', ph_last:'Familienaam',
+    lbl_first:'Voornaam *', ph_first:'Voornaam',
+    lbl_birth:'Geboortedatum', lbl_gender:'Geslacht',
+    gender_prefer:'Zeg ik liever niet', gender_male:'Man', gender_female:'Vrouw', gender_other:'Anders',
+    lbl_city:'Stad', ph_city:'Uw stad',
+    lbl_country:'Land', ph_country:'Uw land',
+    lbl_email:'E-mailadres *',
+    lbl_phone:'Telefoon (optioneel)',
+    lbl_lang_pref:'Voorkeurstaal voor communicatie',
+    lbl_pass:'Wachtwoord *', lbl_pass_note:'(min. 6 tekens)', ph_pass1:'Maak een wachtwoord',
+    lbl_pass2:'Bevestig wachtwoord *', ph_pass2:'Herhaal uw wachtwoord',
+    btn_register:'Account aanmaken', btn_back:'← Terug naar website',
+    suc_title:'Controleer uw e-mail!',
+    suc_p2:'Klik op de link in de e-mail om uw account te activeren. Na verificatie kunt u inloggen en boeken.',
+    suc_resend:'verificatie-e-mail opnieuw verzenden',
+    suc_game_title:'🎰 Terwijl u wacht... speel en win korting!',
+    suc_game_btn:'Speel en win tot 15% korting →',
+    pw_match:'✓ Wachtwoorden komen overeen', pw_no_match:'✗ Wachtwoorden komen niet overeen',
+    err_required:'Vul alle verplichte velden in (*).',
+    err_pass_len:'Wachtwoord moet minimaal 6 tekens bevatten.',
+    err_pass_match:'Wachtwoorden komen niet overeen.',
+    err_conn:'Verbindingsfout. Probeer het opnieuw.'
+  }
+};
+function t(key) {
+  return (T_REG[_regLang] && T_REG[_regLang][key]) || (T_REG['en'] && T_REG['en'][key]) || key;
+}
+function setPageLang(lang) {
+  if (!T_REG[lang]) lang = 'en';
+  _regLang = lang;
+  try { localStorage.setItem('lfl_lang', lang); localStorage.setItem('lustforlife_lang', lang); } catch(e) {}
+  document.querySelectorAll('.plang').forEach(function(a) { a.style.color = 'rgba(255,255,255,0.4)'; });
+  var hl = document.getElementById('pl-' + lang);
+  if (hl) hl.style.color = '#C8A96E';
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var k = el.getAttribute('data-i18n'); if (t(k) !== k) el.textContent = t(k);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el) {
+    var k = el.getAttribute('data-i18n-ph'); if (t(k) !== k) el.placeholder = t(k);
+  });
+  // Sync language pref dropdown if user hasn't manually chosen it
+  var lpSel = document.getElementById('regLangPref');
+  if (lpSel && !lpSel._userChosen) lpSel.value = lang;
+  // Rebuild "sent to" paragraph preserving the sentEmail span
+  var sp = document.getElementById('sucSentPara');
+  if (sp) {
+    var emailVal = document.getElementById('sentEmail') ? document.getElementById('sentEmail').textContent : '';
+    var pre = {'en':"We've sent a verification link to",'ua':'Ми надіслали посилання для підтвердження на','od':'Ми надіслали посилання на','fr':'Nous avons envoyé un lien de vérification à','nl':'We hebben een verificatielink gestuurd naar'};
+    sp.innerHTML = (pre[lang]||pre['en']) + ' <strong id="sentEmail">' + emailVal + '</strong>.';
+  }
+}
+function initPageLang() {
+  var lang = 'en';
+  try { lang = localStorage.getItem('lfl_lang') || localStorage.getItem('lustforlife_lang') || 'en'; } catch(e) {}
+  if (!T_REG[lang]) lang = 'en';
+  setPageLang(lang);
+}
+initPageLang();
+
+</script>
+<div style="text-align:center;padding:1.5rem;font-size:0.75rem;letter-spacing:0.06em;color:#C4B8A5;font-weight:500;">Web Design &amp; Development by <a href="mailto:sgrwebsolutions@gmail.com" style="color:#D4BE8E;text-decoration:underline;text-underline-offset:3px;transition:color 0.2s;" onmouseover="this.style.color='#FEFCF9'" onmouseout="this.style.color='#D4BE8E'">SGRWebSolutions</a></div>
+</body>
+</html>

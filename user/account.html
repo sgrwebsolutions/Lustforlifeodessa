@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T3KSWL1WJD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T3KSWL1WJD');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ==================== FULL FAVICON BLOCK ==================== -->
+<link rel="apple-touch-icon" sizes="180x180" href="/my-favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/my-favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/my-favicon/favicon-16x16.png">
+<link rel="shortcut icon" href="/my-favicon/favicon.ico">
+<link rel="manifest" href="/my-favicon/site.webmanifest">
+<meta name="theme-color" content="#1B3A4B">
+<!-- ==================== END FAVICON BLOCK ==================== -->
+<title>My Account — Lustforlife</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#1B3A4B;--sea-light:#2E5A6E;--gold:#C8A96E;--gold-light:#D4BE8E;--sand:#F5F1EB;--sand-dark:#C4B8A5;--white:#FEFCF9;--text:#3D3529;--text-light:#7A7062;--red:#C0392B;--green:#27AE60;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--sand);color:var(--text);min-height:100vh;}
+
+.topbar{background:var(--sea);padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;}
+.topbar-brand{color:var(--sand);text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:1.4rem;}
+.topbar-links{display:flex;align-items:center;gap:1.5rem;}
+.topbar-links a{font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.6);text-decoration:none;}
+.topbar-links a:hover{color:white;}
+.topbar-user{color:var(--gold);font-size:0.85rem;font-weight:500;}
+.nav-hamburger{display:none;background:none;border:none;cursor:pointer;padding:0.3rem;flex-direction:column;gap:5px;margin-left:auto;}
+.nav-hamburger span{display:block;width:22px;height:2px;background:rgba(255,255,255,0.85);transition:all 0.3s;}
+
+.container{max-width:1000px;margin:0 auto;padding:2rem 1.5rem;}
+.welcome{margin-bottom:2.5rem;}
+.welcome h1{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--sea);}
+.welcome p{color:var(--text-light);font-size:0.9rem;margin-top:0.3rem;}
+
+/* Tabs */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--sand-dark);margin-bottom:2rem;}
+.tab-btn{padding:0.8rem 1.5rem;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--text-light);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.3s;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;}
+.tab-btn.active{color:var(--sea);border-bottom-color:var(--gold);}
+.tab-btn:hover{color:var(--sea);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* Cards */
+.card{background:var(--white);padding:2rem;box-shadow:0 2px 10px rgba(0,0,0,0.04);margin-bottom:1.5rem;}
+.card h2{font-size:1.1rem;font-weight:500;color:var(--sea);margin-bottom:1.5rem;}
+
+/* Profile */
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.profile-item label{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);display:block;margin-bottom:0.3rem;}
+.profile-item .val{font-size:0.95rem;color:var(--text);padding:0.5rem 0;}
+.profile-item input,.profile-item select{width:100%;padding:0.7rem;border:1px solid var(--sand-dark);font-family:inherit;font-size:0.85rem;outline:none;}
+.profile-item input:focus{border-color:var(--sea);}
+
+/* Currency toggle */
+.curr-toggle{display:flex;align-items:center;gap:0.5rem;margin-bottom:1.25rem;}
+.curr-toggle label{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);}
+.curr-btn{padding:0.28rem 0.75rem;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;border:1px solid var(--sand-dark);background:transparent;color:var(--text-light);cursor:pointer;font-family:inherit;transition:all 0.2s;}
+.curr-btn.active{background:var(--sea);color:white;border-color:var(--sea);}
+.curr-btn:hover:not(.active){border-color:var(--sea);color:var(--sea);}
+
+/* Booking form */
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.book-grid .fg{margin-bottom:0.5rem;}
+.book-grid label{display:block;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);margin-bottom:0.3rem;}
+.book-grid input,.book-grid select,.book-grid textarea{width:100%;padding:0.7rem;border:1px solid var(--sand-dark);font-family:inherit;font-size:0.85rem;outline:none;}
+.book-grid input:focus,.book-grid select:focus{border-color:var(--sea);}
+.book-grid textarea{resize:vertical;min-height:70px;}
+.book-full{grid-column:span 2;}
+
+/* Buttons */
+.btn{padding:0.8rem 2rem;background:var(--sea);color:white;border:none;font-family:inherit;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;margin-top:0.5rem;}
+.btn:hover{background:var(--sea-light);}
+.btn-outline{background:transparent;color:var(--sea);border:1px solid var(--sea);}
+.btn-outline:hover{background:var(--sea);color:white;}
+.btn-danger{padding:0.4rem 1rem;font-size:0.7rem;letter-spacing:0.05em;text-transform:uppercase;border:1px solid var(--red);color:var(--red);background:transparent;cursor:pointer;font-family:inherit;}
+.btn-danger:hover{background:var(--red);color:white;}
+.btn-danger:disabled{opacity:0.3;cursor:not-allowed;}
+
+/* Booking cards */
+.booking-item{border-bottom:1px solid var(--sand);}
+.booking-item:last-child{border-bottom:none;}
+.booking-card{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:1.5rem 0;}
+
+/* Message thread */
+.btn-msg{margin-top:0.5rem;padding:0.35rem 0.9rem;font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;border:1px solid var(--sea);color:var(--sea);background:transparent;cursor:pointer;font-family:inherit;display:block;width:100%;}
+.btn-msg:hover{background:var(--sea);color:white;}
+.msg-thread{padding:0 0 1rem;}
+.msg-thread-inner{max-height:280px;overflow-y:auto;padding:0.75rem;background:var(--sand);border:1px solid var(--sand-dark);margin-bottom:0.6rem;display:flex;flex-direction:column;gap:0.6rem;}
+.msg-bubble{max-width:82%;padding:0.6rem 0.85rem;font-size:0.83rem;line-height:1.5;}
+.msg-hotel{align-self:flex-start;background:var(--white);border-left:3px solid var(--sea);}
+.msg-guest{align-self:flex-end;background:var(--white);border-left:3px solid var(--gold);text-align:right;}
+.msg-meta{font-size:0.65rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);margin-bottom:0.25rem;}
+.msg-text{color:var(--text);}
+.msg-compose{display:flex;gap:0.5rem;align-items:flex-end;}
+.msg-compose textarea{flex:1;padding:0.65rem 0.75rem;border:1px solid var(--sand-dark);font-family:inherit;font-size:0.83rem;resize:none;outline:none;line-height:1.4;}
+.msg-compose textarea:focus{border-color:var(--sea);}
+.msg-send-btn{padding:0.65rem 1.1rem;background:var(--sea);color:white;border:none;font-family:inherit;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap;}
+.msg-send-btn:hover{background:var(--sea-light);}
+.msg-send-btn:disabled{opacity:0.4;cursor:not-allowed;}
+.msg-empty{text-align:center;color:var(--text-light);font-size:0.8rem;padding:1rem 0;}
+.bk-room{font-size:1.05rem;font-weight:500;color:var(--sea);}
+.bk-type{font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);margin-left:0.5rem;}
+.bk-dates{font-size:0.85rem;color:var(--text-light);margin-top:0.3rem;}
+.bk-price{font-size:0.85rem;color:var(--text-light);margin-top:0.15rem;}
+.bk-right{text-align:right;}
+.badge{display:inline-block;padding:0.25rem 0.8rem;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.5rem;}
+.badge-confirmed{background:#E8F5E9;color:var(--green);}
+.badge-cancelled{background:#FFEBEE;color:var(--red);}
+.badge-blocked{background:#FFF3E0;color:#E65100;}
+.no-data{text-align:center;padding:2rem;color:var(--text-light);font-size:0.9rem;}
+.no-data a{color:var(--sea);}
+
+/* Avail info */
+.avail-info{padding:0.7rem 1rem;font-size:0.8rem;margin:1rem 0;display:none;}
+
+/* Booking price preview */
+.bpp{padding:1.1rem 1.4rem;margin:.6rem 0 .4rem;background:var(--sand);border:1px solid var(--sand-dark);border-left:3px solid var(--sea);font-size:.85rem;display:none;}
+.bpp-hd{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sea);font-weight:500;margin-bottom:.75rem;}
+.bpp-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.3rem;}
+.bpp-lbl{color:var(--text-light);font-size:.8rem;}
+.bpp-total{display:flex;justify-content:space-between;align-items:center;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--sand-dark);}
+.bpp-tlbl{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-light);}
+.bpp-tv{font-size:1.1rem;font-weight:600;color:var(--sea);}
+.bpp-orig{font-size:.8rem;text-decoration:line-through;color:var(--text-light);margin-right:.4rem;}
+.bpp-cur{color:var(--sea);font-weight:600;}
+.bpp-disc{display:inline-block;background:var(--sea);color:white;font-size:.6rem;padding:.12rem .35rem;border-radius:2px;margin-left:.3rem;vertical-align:middle;}
+
+.msg{padding:0.7rem 1rem;font-size:0.8rem;margin-bottom:1rem;display:none;border-left:3px solid;}
+.msg.ok{background:#E8F5E9;color:var(--green);border-color:var(--green);display:block;}
+.msg.err{background:#FFEBEE;color:var(--red);border-color:var(--red);display:block;}
+
+/* Booking group toggle (Main / Archive) */
+.bk-group-toggle{display:flex;gap:0;border:1px solid var(--sand-dark);width:fit-content;}
+.bk-group-btn{padding:0.5rem 1.3rem;font-family:inherit;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;border:none;background:var(--white);color:var(--text-light);cursor:pointer;transition:all 0.2s;}
+.bk-group-btn.active{background:var(--sea);color:white;}
+.bk-group-btn:hover:not(.active){background:var(--sand);color:var(--text);}
+.bk-tab-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.5rem;}
+.bk-tab-header h2{margin-bottom:0;}
+/* Archive button on individual booking cards */
+.btn-archive{background:none;border:1px solid rgba(196,184,165,0.5);color:var(--text-light);font-family:inherit;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.25rem 0.65rem;cursor:pointer;transition:all 0.2s;white-space:nowrap;display:inline-block;margin-top:0.35rem;}
+.btn-archive:hover{border-color:var(--sea);color:var(--sea);}
+
+/* Quick stats */
+.quick-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem;}
+.qs{background:var(--white);padding:1.5rem;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.04);}
+.qs-num{font-size:2rem;font-weight:600;color:var(--sea);}
+.qs-label{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);margin-top:0.3rem;}
+
+@media(max-width:680px){
+  .topbar{padding:0.9rem 1.2rem;position:relative;}
+  .nav-hamburger{display:flex;}
+  .topbar-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--sea);flex-direction:column;padding:1rem 1.2rem 1.5rem;z-index:100;align-items:flex-start;gap:0.3rem;border-top:1px solid rgba(255,255,255,0.08);}
+  .topbar-links.nav-open{display:flex;}
+  .topbar-links a,.topbar-links span.topbar-user{padding:0.4rem 0;font-size:0.8rem;color:rgba(255,255,255,0.7);width:100%;}
+  .topbar-links a:hover{color:white;}
+  .topbar-links>div{margin-left:0;margin-top:0.5rem;padding-top:0.5rem;border-top:1px solid rgba(255,255,255,0.08);width:100%;}
+  .profile-grid,.book-grid{grid-template-columns:1fr;}
+  .book-full{grid-column:span 1;}
+  .quick-stats{grid-template-columns:1fr 1fr;}
+  .tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tab-btn{padding:0.7rem 1rem;font-size:0.7rem;}
+  .booking-card{grid-template-columns:1fr;gap:0.5rem;}
+  .bk-right{text-align:left;}
+  .btn-msg{width:auto;display:inline-block;}
+  .msg-guest{align-self:flex-end;text-align:right;}
+  .container{padding:1.5rem 1rem;}
+}
+@media(max-width:480px){
+  .quick-stats{grid-template-columns:1fr;}
+}
+@media(max-width:390px){
+  .tab-btn{padding:0.6rem 0.7rem;font-size:0.65rem;}
+  .card{padding:1.5rem 1rem;}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PAYMENT OVERLAY (mirrors index.html, paths adjusted for /user/)
+═══════════════════════════════════════════════════════════ */
+.payment-overlay{display:none;position:fixed;inset:0;background:rgba(10,10,10,0.82);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:9000;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;}
+.payment-overlay.is-open{display:flex;animation:pm-fade-in 0.3s ease both;}
+@keyframes pm-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes pm-slide-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.payment-modal{background:#faf8f4;border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,0.55);width:100%;max-width:520px;max-height:92vh;overflow-y:auto;animation:pm-slide-up 0.35s cubic-bezier(.25,.8,.25,1) both;position:relative;}
+.pm-close{position:absolute;top:14px;right:16px;background:none;border:none;cursor:pointer;color:#aaa;font-size:1.4rem;line-height:1;padding:4px;transition:color 0.2s;}
+.pm-close:hover{color:#555;}
+.pm-header{padding:28px 28px 18px;border-bottom:1px solid #ede8de;}
+.pm-hotel-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--gold);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 4px;}
+.pm-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:#2c2c2c;margin:0;}
+.pm-summary{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:0.82rem;color:#888;}
+.pm-summary b{color:#2c2c2c;}
+.pm-body{padding:22px 28px 28px;}
+.pm-step{display:none;}
+.pm-step.is-active{display:block;}
+.pm-methods-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:#888;margin:0 0 14px;font-weight:400;letter-spacing:0.03em;}
+.pm-method-card{border:1.5px solid #e0d8cc;border-radius:10px;padding:16px 18px;margin-bottom:12px;cursor:pointer;transition:border-color 0.2s,box-shadow 0.2s,transform 0.15s;background:#fff;position:relative;}
+.pm-method-card:hover{border-color:var(--gold);box-shadow:0 4px 18px rgba(200,169,110,0.13);transform:translateY(-1px);}
+.pm-method-card:last-child{margin-bottom:0;}
+.pm-method-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.pm-method-icon{font-size:1.4rem;line-height:1;}
+.pm-method-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:#2c2c2c;flex:1;}
+.pm-method-badge{font-size:0.72rem;background:#f0f7ef;color:#4a8c45;border:1px solid #c2dec0;border-radius:20px;padding:2px 9px;white-space:nowrap;}
+.pm-method-desc{font-size:0.83rem;color:#888;line-height:1.5;}
+.pm-method-price-row{display:flex;align-items:baseline;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #f0e8dc;}
+.pm-price-total{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:#2c2c2c;}
+.pm-price-fx{font-size:0.8rem;color:#aaa;}
+.pm-price-fee-note{font-size:0.76rem;color:var(--gold);margin-left:auto;}
+#pm-card-mono{border-color:#1D1D1D;border-width:2px;}
+#pm-card-mono:hover{border-color:#1D1D1D;box-shadow:0 4px 20px rgba(29,29,29,0.13);}
+.pm-mono-logo-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px;}
+.pm-mono-brand-logo{height:22px;width:auto;display:block;}
+.pm-mono-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.pm-mono-badge-icon{height:16px;width:auto;display:block;opacity:0.9;}
+.pm-mono-pay-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#1D1D1D;color:#fff;border:none;border-radius:8px;padding:12px 18px;font-size:0.88rem;font-family:'Outfit',sans-serif;font-weight:600;cursor:pointer;margin-top:12px;transition:background 0.15s,transform 0.1s;min-height:44px;}
+.pm-mono-pay-btn:hover{background:#333;transform:translateY(-1px);}
+.pm-back-btn{background:none;border:none;color:#aaa;font-size:0.82rem;cursor:pointer;padding:0;margin-bottom:14px;display:flex;align-items:center;gap:5px;transition:color 0.2s;}
+.pm-back-btn:hover{color:#2c2c2c;}
+.pm-wire-block{background:#f7f3ec;border:1px solid #e8dcc8;border-radius:10px;padding:18px 20px;margin-bottom:16px;}
+.pm-wire-block h4{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:#2c2c2c;margin:0 0 12px;}
+.pm-wire-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid #ede8de;font-size:0.85rem;}
+.pm-wire-row:last-child{border-bottom:none;}
+.pm-wire-label{color:#999;flex-shrink:0;width:110px;}
+.pm-wire-value{color:#2c2c2c;font-weight:500;text-align:right;flex:1;word-break:break-all;}
+.pm-wire-ref{font-family:monospace;font-size:0.95rem;background:#fff;border:1.5px dashed var(--gold);border-radius:6px;padding:2px 8px;color:var(--gold);font-weight:700;}
+.pm-copy-btn{background:none;border:1px solid #e0d8cc;border-radius:6px;padding:2px 8px;font-size:0.75rem;cursor:pointer;color:#888;margin-left:6px;transition:all 0.2s;white-space:nowrap;}
+.pm-copy-btn:hover{background:#e8dcc8;color:#2c2c2c;}
+.pm-copy-btn.copied{color:#4a8c45;border-color:#c2dec0;}
+.pm-wire-notice{font-size:0.8rem;color:#aaa;line-height:1.55;margin-top:12px;}
+.pm-wire-sent-btn{display:block;width:100%;margin-top:16px;padding:13px 0;border:2px solid var(--gold);border-radius:8px;background:transparent;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;letter-spacing:0.04em;cursor:pointer;transition:background 0.2s,color 0.2s;}
+.pm-wire-sent-btn:hover{background:var(--gold);color:#fff;}
+.pm-spinner-wrap{text-align:center;padding:40px 0 30px;}
+.pm-spinner{width:44px;height:44px;border:3px solid #ede8de;border-top-color:var(--gold);border-radius:50%;animation:pm-spin 0.9s linear infinite;margin:0 auto 18px;}
+@keyframes pm-spin{to{transform:rotate(360deg)}}
+.pm-spinner-text{font-family:'Cormorant Garamond',serif;font-size:1rem;color:#888;letter-spacing:0.04em;}
+.pm-success-wrap,.pm-wire-pending-wrap,.pm-error-wrap{text-align:center;padding:32px 0 24px;}
+.pm-success-icon,.pm-wire-pending-icon{font-size:3rem;line-height:1;margin-bottom:14px;}
+.pm-error-icon{font-size:2.6rem;margin-bottom:12px;}
+.pm-success-title{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;color:#2c2c2c;margin:0 0 8px;}
+.pm-wire-pending-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:#2c2c2c;margin:0 0 8px;}
+.pm-error-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:#c0392b;margin:0 0 8px;}
+.pm-success-ref{font-family:monospace;color:var(--gold);background:#f7f3ec;border-radius:6px;padding:4px 12px;font-size:1rem;display:inline-block;margin:8px 0 12px;}
+.pm-success-sub,.pm-wire-pending-sub,.pm-error-sub{font-size:0.87rem;color:#999;line-height:1.6;max-width:340px;margin:0 auto;}
+.pm-error-sub{margin-bottom:20px;}
+.pm-success-close,.pm-error-retry{margin-top:24px;padding:11px 36px;border:none;border-radius:8px;font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;cursor:pointer;letter-spacing:0.04em;transition:background 0.2s;}
+.pm-success-close{background:var(--gold);color:#fff;}
+.pm-success-close:hover{background:var(--gold-light);}
+.pm-error-retry{background:none;border:2px solid #c0392b;color:#c0392b;}
+.pm-error-retry:hover{background:#c0392b;color:#fff;}
+@media(max-width:580px){
+  .payment-overlay{padding:0.5rem;align-items:flex-end;}
+  .payment-modal{max-height:96vh;border-radius:12px 12px 0 0;}
+  .pm-header{padding:20px 18px 0 18px;padding-bottom:14px;}
+  .pm-body{padding:16px 18px 24px;}
+  .pm-wire-block{padding:14px;}
+  .pm-wire-value{word-break:break-all;max-width:55vw;}
+  .pm-wire-label{width:90px;font-size:0.78rem;}
+  .pm-wire-ref{word-break:break-all;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../" class="topbar-brand">Lustforlife</a>
+  <button class="nav-hamburger" onclick="toggleAccNav()" id="accHamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="topbar-links" id="accNavLinks">
+    <a href="../" data-i18n="nav_home">Home</a>
+    <a href="../#rooms" data-i18n="nav_rooms">Rooms</a>
+    <a href="../#contact" data-i18n="nav_book">Book</a>
+    <span class="topbar-user" id="topUser">Guest</span>
+    <a href="#" onclick="doLogout()" data-i18n="nav_logout">Log out</a>
+  <div style="display:flex;gap:0.75rem;align-items:center;margin-left:0.5rem;">
+    <a href="https://www.instagram.com/lustforlife_hotel/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="display:flex;align-items:center;opacity:0.6;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.6"><img src="/my-favicon/instagram.png" style="width:16px;height:16px;object-fit:contain;display:block;" alt="Instagram"></a>
+    <a href="https://t.me/lustforlifeodessa" target="_blank" rel="noopener noreferrer" aria-label="Telegram" style="display:flex;align-items:center;opacity:0.6;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.6"><img src="/my-favicon/telegram.png" style="width:16px;height:16px;object-fit:contain;display:block;" alt="Telegram"></a>
+    <a href="https://wa.me/380637189188" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style="display:flex;align-items:center;opacity:0.6;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.6"><img src="/my-favicon/whatsapp.png" style="width:16px;height:16px;object-fit:contain;display:block;" alt="WhatsApp"></a>
+    <a href="javascript:void(0)" aria-label="Viber" style="display:flex;align-items:center;opacity:0.6;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.6"><img src="/my-favicon/viber.png" style="width:16px;height:16px;object-fit:contain;display:block;" alt="Viber"></a>
+  </div>
+  <div style="display:flex;gap:0.6rem;margin-left:1.5rem;align-items:center;">
+      <a onclick="setPageLang('en')" style="font-size:0.65rem;letter-spacing:0.1em;color:rgba(255,255,255,0.4);cursor:pointer;text-decoration:none;" class="plang" id="pl-en">EN</a>
+      <a onclick="setPageLang('ua')" style="font-size:0.65rem;letter-spacing:0.1em;color:rgba(255,255,255,0.4);cursor:pointer;text-decoration:none;" class="plang" id="pl-ua">UA</a>
+      <a onclick="setPageLang('od')" style="font-size:0.65rem;letter-spacing:0.1em;color:rgba(255,255,255,0.4);cursor:pointer;text-decoration:none;" class="plang" id="pl-od">ОД</a>
+      <a onclick="setPageLang('fr')" style="font-size:0.65rem;letter-spacing:0.1em;color:rgba(255,255,255,0.4);cursor:pointer;text-decoration:none;" class="plang" id="pl-fr">FR</a>
+      <a onclick="setPageLang('nl')" style="font-size:0.65rem;letter-spacing:0.1em;color:rgba(255,255,255,0.4);cursor:pointer;text-decoration:none;" class="plang" id="pl-nl">NL</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="welcome">
+    <h1 id="welcomeTitle">Welcome</h1>
+    <p data-i18n="manage_sub">Manage your reservations and profile at Lustforlife</p>
+  </div>
+
+  <div class="quick-stats">
+    <div class="qs"><div class="qs-num" id="qsTotal">0</div><div class="qs-label" data-i18n="qs_total">Total Bookings</div></div>
+    <div class="qs"><div class="qs-num" id="qsUpcoming">0</div><div class="qs-label" data-i18n="qs_upcoming">Upcoming Stays</div></div>
+    <div class="qs"><div class="qs-num" id="qsNights">0</div><div class="qs-label" data-i18n="qs_nights">Total Nights</div></div>
+  </div>
+
+  <!-- Admin entry button — only shown when role === 'admin' -->
+  <div id="adminEntryBtn" style="display:none;justify-content:center;margin:0 0 1.5rem 0;">
+    <a href="../lfl-hq/" style="display:inline-flex;align-items:center;gap:0.6rem;padding:0.75rem 2rem;background:#C8A96E;color:#1B3A4B;font-size:0.9rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;border-radius:4px;box-shadow:0 2px 12px rgba(200,169,110,0.35);transition:background 0.2s,transform 0.15s;" onmouseover="this.style.background='#D4BE8E';this.style.transform='translateY(-1px)'" onmouseout="this.style.background='#C8A96E';this.style.transform='translateY(0)'">⚙ Admin Panel</a>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('bookings')" data-i18n="tab_bookings">My Bookings</button>
+    <button class="tab-btn" onclick="showTab('newbook')" data-i18n="tab_newbook">Book a Room</button>
+    <button class="tab-btn" onclick="showTab('profile')" data-i18n="tab_profile">My Profile</button>
+  </div>
+
+  <!-- MY BOOKINGS TAB -->
+  <div class="tab-content active" id="tab-bookings">
+    <div class="card">
+      <div class="bk-tab-header">
+        <h2 data-i18n="your_reservations">Your Reservations</h2>
+        <div class="bk-group-toggle">
+          <button class="bk-group-btn active" id="bkGrpMain"    onclick="switchBkGroup('main')" data-i18n="bk_main">📋 Main</button>
+          <button class="bk-group-btn"         id="bkGrpArchive" onclick="switchBkGroup('archive')" data-i18n="bk_archive">📁 Archive</button>
+        </div>
+      </div>
+      <div id="bookingsList"></div>
+    </div>
+  </div>
+
+  <!-- BOOK A ROOM TAB -->
+  <div class="tab-content" id="tab-newbook">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.5rem;">
+        <h2 style="margin-bottom:0;" data-i18n="book_stay">Book Your Stay</h2>
+        <div class="curr-toggle">
+          <label data-i18n="curr_label">Currency:</label>
+          <button class="curr-btn active" id="btnUAH" onclick="setCurrency('uah')">₴ UAH</button>
+          <button class="curr-btn" id="btnUSD" onclick="setCurrency('usd')">$ USD</button>
+          <button class="curr-btn" id="btnEUR" onclick="setCurrency('eur')">€ EUR</button>
+          <span id="rateNote" style="font-size:0.62rem;color:var(--text-light);letter-spacing:0;text-transform:none;margin-left:0.25rem;"></span>
+        </div>
+      </div>
+      <div id="bookMsg" class="msg"></div>
+      <div class="book-grid">
+        <div class="fg"><label data-i18n="ci_label">Check-in</label><input type="date" id="bCheckIn" onchange="onCheckInChange()"></div>
+        <div class="fg"><label data-i18n="co_label">Check-out</label><input type="date" id="bCheckOut" onchange="checkAvail()"></div>
+        <div class="fg book-full"><label data-i18n="room_label">Room</label><select id="bRoom" onchange="updatePricePreview()"><option value="" data-i18n="room_ph">Select dates first...</option></select></div>
+        <div class="fg book-full" id="bppWrap"><div class="bpp" id="bpp"></div></div>
+        <div class="fg book-full" id="availWrap"><div id="availInfo" class="avail-info"></div></div>
+        <div class="fg book-full" style="display:flex;gap:1rem;align-items:flex-end;">
+          <div style="flex:1;"><label data-i18n="disc_label">Discount Code <span style="font-size:0.65rem;color:var(--text-light);text-transform:none;letter-spacing:0;">(optional)</span></label><input type="text" id="bDiscountCode" placeholder="e.g. LUST15ABCD" style="text-transform:uppercase;letter-spacing:0.1em;font-family:monospace;"></div>
+          <button class="btn btn-outline" style="padding:0.7rem 1.2rem;font-size:0.7rem;margin-bottom:0;" onclick="validateDiscount()" data-i18n="btn_apply">Apply</button>
+        </div>
+        <div class="fg book-full" id="discountInfo" style="display:none;"></div>
+        <div class="fg book-full"><label data-i18n="req_label">Special Requests</label><textarea id="bRequests" placeholder="Any special wishes for your stay?" data-i18n-ph="req_ph"></textarea></div>
+      </div>
+      <button class="btn" onclick="submitBook()" data-i18n="btn_confirm">Confirm Booking</button>
+    </div>
+  </div>
+
+  <!-- PROFILE TAB -->
+  <div class="tab-content" id="tab-profile">
+    <div class="card">
+      <h2 data-i18n="profile_title">Personal Information</h2>
+      <div id="profileMsg" class="msg"></div>
+      <div class="profile-grid">
+        <div class="profile-item"><label data-i18n="lbl_first">First Name</label><input type="text" id="pFirst"></div>
+        <div class="profile-item"><label data-i18n="lbl_last">Last Name</label><input type="text" id="pLast"></div>
+        <div class="profile-item"><label data-i18n="lbl_email">Email</label><div class="val" id="pEmail"></div></div>
+        <div class="profile-item"><label data-i18n="lbl_phone">Phone</label><input type="tel" id="pPhone"></div>
+        <div class="profile-item"><label data-i18n="lbl_city">City</label><input type="text" id="pCity"></div>
+        <div class="profile-item"><label data-i18n="lbl_country">Country</label><input type="text" id="pCountry"></div>
+        <div class="profile-item"><label data-i18n="lbl_gender">Gender</label><div class="val" id="pGender"></div></div>
+        <div class="profile-item"><label data-i18n="lbl_since">Member Since</label><div class="val" id="pSince"></div></div>
+      </div>
+      <button class="btn" style="margin-top:1.5rem;" onclick="saveProfile()" data-i18n="btn_save">Save Changes</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const API = '../api';
+
+// Auth check
+async function init() {
+  try {
+    const r = await fetch(API+'/auth.php?action=status');
+    const d = await r.json();
+    if (!d.logged_in) { window.location.href = '../'; return; }
+
+    const u = d.user;
+    if (u.role === 'admin') {
+      document.getElementById('adminEntryBtn').style.display = 'flex';
+    }
+    _userName = u.first_name || '';
+    document.getElementById('topUser').textContent = _userName;
+    document.getElementById('welcomeTitle').textContent = t('welcome').replace('{name}', _userName);
+    document.getElementById('pFirst').value = u.first_name || '';
+    document.getElementById('pLast').value = u.last_name || '';
+    document.getElementById('pEmail').textContent = u.email;
+    document.getElementById('pPhone').value = u.phone || '';
+    document.getElementById('pCity').value = u.city || '';
+    document.getElementById('pCountry').value = u.country || '';
+    document.getElementById('pGender').textContent = (u.gender || '').replace('_',' ');
+    document.getElementById('pSince').textContent = u.created_at ? u.created_at.split(' ')[0] : '-';
+
+    // Prevent picking past dates for check-in
+    var today = new Date().toISOString().split('T')[0];
+    document.getElementById('bCheckIn').min = today;
+
+    // Re-apply current language now that name is known
+    setPageLang(_currentLang);
+
+    fetchRates();   // load live USD/EUR rates in background
+    loadBookings();
+  } catch(e) { window.location.href = '../'; }
+}
+init();
+
+async function doLogout() {
+  await fetch(API+'/auth.php?action=logout');
+  window.location.href = '../';
+}
+
+// Tabs
+function showTab(name) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ─── Booking group (Main / Archive) ─────────────────────────────────────────
+var _bkGroup    = 'main';
+var _allBookings = [];
+
+function loadArchivedIds() {
+  try { return JSON.parse(localStorage.getItem('lfl_archived_bk') || '[]'); } catch(e) { return []; }
+}
+function saveArchivedIds(ids) {
+  try { localStorage.setItem('lfl_archived_bk', JSON.stringify(ids)); } catch(e) {}
+}
+
+function switchBkGroup(group) {
+  _bkGroup = group;
+  document.getElementById('bkGrpMain').classList.toggle('active', group === 'main');
+  document.getElementById('bkGrpArchive').classList.toggle('active', group === 'archive');
+  renderBookings();
+}
+
+function archiveBooking(id, archive) {
+  var ids = loadArchivedIds();
+  if (archive) { if (!ids.includes(id)) ids.push(id); }
+  else          { ids = ids.filter(i => i !== id); }
+  saveArchivedIds(ids);
+  renderBookings();
+}
+
+// Load bookings from server, then render
+async function loadBookings() {
+  try {
+    const r = await fetch(API+'/bookings.php?action=my_bookings');
+    const d = await r.json();
+    _allBookings = d.bookings || [];
+
+    // Stats (always based on ALL bookings, unaffected by archive filter)
+    const confirmed = _allBookings.filter(b => b.status === 'confirmed');
+    const upcoming  = confirmed.filter(b => new Date(b.check_in) >= new Date());
+    let totalNights = 0;
+    confirmed.forEach(b => { totalNights += (new Date(b.check_out) - new Date(b.check_in)) / 86400000; });
+    document.getElementById('qsTotal').textContent    = confirmed.length;
+    document.getElementById('qsUpcoming').textContent = upcoming.length;
+    document.getElementById('qsNights').textContent   = totalNights;
+
+    renderBookings();
+  } catch(e) { console.error(e); }
+}
+
+// Render bookings filtered by current group
+function renderBookings() {
+  const list       = document.getElementById('bookingsList');
+  const archivedIds = loadArchivedIds();
+  const isArchive  = _bkGroup === 'archive';
+
+  const filtered = _allBookings.filter(b => {
+    const archived = archivedIds.includes(b.id);
+    return isArchive ? archived : !archived;
+  });
+
+  if (filtered.length === 0) {
+    list.innerHTML = isArchive
+      ? '<div class="no-data">' + t('no_archived') + '</div>'
+      : '<div class="no-data">' + t('no_bookings') + '</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(b => {
+    const canCancel  = b.status === 'confirmed' && (new Date(b.check_in) - new Date()) > 72*3600*1000;
+    const isPast     = new Date(b.check_out) < new Date();
+    const isArchived = archivedIds.includes(b.id);
+    // Only past-completed or cancelled bookings get the archive button
+    const canArchive = isPast || b.status === 'cancelled';
+    const archiveBtn = canArchive
+      ? `<button class="btn-archive" onclick="archiveBooking(${b.id}, ${!isArchived})">
+           ${isArchived ? t('btn_unarchive') : t('btn_archive')}
+         </button>`
+      : '';
+
+    var displayStatus = isPast && b.status==='confirmed' ? t('status_completed') : t('status_' + b.status) || b.status;
+
+    return `
+      <div class="booking-item">
+        <div class="booking-card">
+          <div>
+            <div><span class="bk-room">${b.name_en}</span><span class="bk-type">${b.room_type}</span></div>
+            <div class="bk-dates">${b.check_in} → ${b.check_out}</div>
+            <div class="bk-price">${fmtUAH(parseFloat(b.total_price))} ${t('total_suffix')}</div>
+          </div>
+          <div class="bk-right">
+            <div><span class="badge badge-${b.status}">${displayStatus}</span></div>
+            ${b.status === 'confirmed' && !isPast
+              ? `<button class="btn-danger" ${canCancel ? `onclick="cancelBooking(${b.id})"` : 'disabled title="' + t('btn_too_late') + '"'}>
+                   ${canCancel ? t('btn_cancel') : t('btn_too_late')}
+                 </button>`
+              : ''}
+            ${archiveBtn}
+            <button class="btn-msg" onclick="toggleMessages(${b.id})">&#9993; Messages</button>
+          </div>
+        </div>
+        <div class="msg-thread" id="thread-${b.id}" style="display:none;">
+          <div class="msg-thread-inner" id="msgList-${b.id}">
+            <div class="msg-empty">Loading…</div>
+          </div>
+          <div class="msg-compose">
+            <textarea id="msgInput-${b.id}" placeholder="Write a message to the hotel…" rows="2"></textarea>
+            <button id="msgBtn-${b.id}" class="msg-send-btn" onclick="sendMessage(${b.id})">Send</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function cancelBooking(id) {
+  if (!confirm(t('cancel_confirm'))) return;
+  try {
+    const r = await fetch(API+'/bookings.php?action=cancel', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({booking_id:id})
+    });
+    const d = await r.json();
+    if (d.success) loadBookings();
+    else alert(d.error);
+  } catch(e) { alert('Connection error.'); }
+}
+
+// ─── SEASONAL PRICING (mirrors index.html logic) ───
+const ROOM_BASE_PRICES = { violet:4299, beige:3999, white:3999, grey:3499 };
+const ROOM_ID_TO_KEY   = { 1:'beige', 2:'violet', 3:'white', 4:'grey' };
+
+function getDiscountPercent(date) {
+  var d = date || new Date(), m = d.getMonth(), day = d.getDate();
+  if (m===4)               return 30;
+  if (m===5 && day<=15)    return 15;
+  if (m===5 && day>15)     return 10;
+  if (m===8 && day<=15)    return 15;
+  if (m===8 && day>15)     return 30;
+  if (m===9 || m===10)     return 30;
+  return 0;
+}
+
+// ─── CURRENCY (live rates via Frankfurter API) ────────────────────────────────
+var currMode = 'uah';
+var fxRates  = { usd: null, eur: null };   // filled by fetchRates()
+var fxDate   = '';
+
+async function fetchRates() {
+  try {
+    const r = await fetch('https://api.frankfurter.app/latest?from=UAH&to=USD,EUR');
+    const d = await r.json();
+    fxRates.usd = d.rates.USD;
+    fxRates.eur = d.rates.EUR;
+    fxDate = d.date || '';
+    // Show the date so user knows the rate is fresh
+    var note = document.getElementById('rateNote');
+    if (note) note.textContent = 'rates ' + fxDate;
+  } catch(e) {
+    // Fallback to approximate rates if API fails
+    fxRates.usd = 0.0241;
+    fxRates.eur = 0.0220;
+    var note = document.getElementById('rateNote');
+    if (note) note.textContent = '(approx. rate)';
+  }
+}
+
+function setCurrency(mode) {
+  currMode = mode;
+  document.getElementById('btnUAH').classList.toggle('active', mode === 'uah');
+  document.getElementById('btnUSD').classList.toggle('active', mode === 'usd');
+  document.getElementById('btnEUR').classList.toggle('active', mode === 'eur');
+  updatePricePreview();
+}
+
+function fmtUAH(uah) {
+  return uah.toLocaleString() + '\u202F\u20B4';
+}
+
+// Returns price in active currency with 2 decimal places for USD/EUR
+function fmtPrice(uah) {
+  if (currMode === 'usd' && fxRates.usd) {
+    return '$' + (uah * fxRates.usd).toFixed(2);
+  }
+  if (currMode === 'eur' && fxRates.eur) {
+    return '€' + (uah * fxRates.eur).toFixed(2);
+  }
+  return fmtUAH(uah);
+}
+
+function calcStay(ci, co, roomKey) {
+  var base = ROOM_BASE_PRICES[roomKey];
+  if (!base) return null;
+  var s = new Date(ci+'T12:00:00'), e = new Date(co+'T12:00:00');
+  var nights = Math.round((e-s)/86400000);
+  if (nights<=0) return null;
+  var orig=base*nights, disc=0;
+  for (var i=0;i<nights;i++) {
+    var d=new Date(s); d.setDate(d.getDate()+i);
+    disc += Math.round(base*(1-getDiscountPercent(d)/100));
+  }
+  return { nights:nights, orig:orig, disc:disc, hasDisc:disc<orig,
+    overallDisc:Math.round((1-disc/orig)*100), base:base,
+    avgDisc:Math.round(disc/nights) };
+}
+
+function onCheckInChange() {
+  var ci = document.getElementById('bCheckIn').value;
+  var co = document.getElementById('bCheckOut');
+  if (ci) {
+    var next = new Date(ci+'T12:00:00');
+    next.setDate(next.getDate()+1);
+    var nxt = next.toISOString().split('T')[0];
+    co.min = nxt;
+    // Always jump checkout to next day after check-in changes
+    co.value = nxt;
+  }
+  checkAvail();
+}
+
+function updatePricePreview() {
+  var bpp = document.getElementById('bpp');
+  if (!bpp) return;
+  var ci  = document.getElementById('bCheckIn').value;
+  var co  = document.getElementById('bCheckOut').value;
+  var rid = parseInt(document.getElementById('bRoom').value);
+  var rk  = ROOM_ID_TO_KEY[rid];
+  if (!ci||!co||ci>=co||!rk) { bpp.style.display='none'; return; }
+  var p = calcStay(ci,co,rk);
+  if (!p) { bpp.style.display='none'; return; }
+  var names={1:'Beige Suite',2:'Violet Suite',3:'White Room',4:'Grey Room'};
+  var rname = names[rid]||rk;
+
+  var perNightHTML, totalHTML, discLabel;
+  if (p.hasDisc) {
+    // Seasonal discount — already built into dates
+    perNightHTML = '<span class="bpp-orig">'+fmtPrice(p.base)+'</span>'+
+      '<span class="bpp-cur">'+fmtPrice(p.avgDisc)+'</span>'+
+      '<span class="bpp-disc">-'+p.overallDisc+'%</span>';
+    totalHTML = '<span class="bpp-orig">'+fmtPrice(p.orig)+'</span>'+
+      '<span class="bpp-tv">'+fmtPrice(p.disc)+'</span>';
+    discLabel = ' &nbsp;<span style="color:var(--green);font-size:0.65rem;font-weight:500;">'+p.overallDisc+t('seasonal_disc')+'</span>';
+  } else if (appliedDiscount && appliedDiscount.percent > 0) {
+    // Promo code discount applied to full-price dates
+    var promoTotal    = Math.round(p.orig * (1 - appliedDiscount.percent / 100));
+    var promoPerNight = Math.round(p.base * (1 - appliedDiscount.percent / 100));
+    perNightHTML = '<span class="bpp-orig">'+fmtPrice(p.base)+'</span>'+
+      '<span class="bpp-cur">'+fmtPrice(promoPerNight)+'</span>'+
+      '<span class="bpp-disc" style="background:#27AE60;">-'+appliedDiscount.percent+'%</span>';
+    totalHTML = '<span class="bpp-orig">'+fmtPrice(p.orig)+'</span>'+
+      '<span class="bpp-tv">'+fmtPrice(promoTotal)+'</span>';
+    discLabel = ' &nbsp;<span style="color:var(--green);font-size:0.65rem;font-weight:500;">'+appliedDiscount.percent+t('promo_disc')+'</span>';
+  } else {
+    // No discount
+    perNightHTML = '<span class="bpp-cur">'+fmtPrice(p.base)+'</span>';
+    totalHTML    = '<span class="bpp-tv">'+fmtPrice(p.orig)+'</span>';
+    discLabel    = '';
+  }
+
+  bpp.style.display='block';
+  bpp.innerHTML =
+    '<div class="bpp-hd">'+rname+' &nbsp;&middot;&nbsp; '+p.nights+' '+(p.nights!==1?t('nights_many'):t('nights_1'))+discLabel+'</div>'+
+    '<div class="bpp-row"><span class="bpp-lbl">'+t('per_night')+'</span><span>'+perNightHTML+'</span></div>'+
+    '<div class="bpp-total"><span class="bpp-tlbl">'+t('total_lbl')+'</span><span>'+totalHTML+'</span></div>';
+}
+
+// ─── Booking
+async function checkAvail() {
+  const ci = document.getElementById('bCheckIn').value;
+  const co = document.getElementById('bCheckOut').value;
+  const info = document.getElementById('availInfo');
+  const sel = document.getElementById('bRoom');
+  if (!ci || !co || ci >= co) { info.style.display='none'; return; }
+
+  try {
+    const r = await fetch(API+'/bookings.php?action=availability&check_in='+ci+'&check_out='+co);
+    const d = await r.json();
+    sel.innerHTML = '';
+    d.rooms.forEach(room => {
+      const opt = document.createElement('option');
+      opt.value = room.id;
+      opt.textContent = room.available ? room.name_en : room.name_en + ' — ' + t('room_unavail');
+      opt.disabled = !room.available;
+      sel.appendChild(opt);
+    });
+    const avail = d.rooms.filter(r=>r.available).length;
+    info.style.display = 'block';
+    if (avail > 0) { info.style.background='#E8F5E9'; info.style.color='#27AE60'; info.textContent=t('avail_rooms').replace('{n}', avail); }
+    else { info.style.background='#FFEBEE'; info.style.color='#C0392B'; info.textContent=t('no_rooms'); }
+    updatePricePreview();
+  } catch(e) { console.log('Availability error'); }
+}
+
+var appliedDiscount = null;
+
+async function validateDiscount() {
+  var code = document.getElementById('bDiscountCode').value.trim().toUpperCase();
+  var info = document.getElementById('discountInfo');
+  appliedDiscount = null;
+
+  if (!code) { info.style.display='none'; return; }
+
+  try {
+    var r = await fetch(API+'/discount.php?action=validate', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({code: code})
+    });
+    var d = await r.json();
+    if (d.valid) {
+      // Block if selected dates already have a seasonal discount
+      var _ci = document.getElementById('bCheckIn').value;
+      var _co = document.getElementById('bCheckOut').value;
+      var _rid = parseInt(document.getElementById('bRoom').value);
+      var _rk = ROOM_ID_TO_KEY[_rid];
+      if (_ci && _co && _ci < _co && _rk) {
+        var _p = calcStay(_ci, _co, _rk);
+        if (_p && _p.hasDisc) {
+          info.style.display = 'block';
+          info.innerHTML = '<div style="padding:0.7rem 1rem;background:#FFF8E1;color:#7A5A00;font-size:0.85rem;border-left:3px solid #FFC107;">⚠️ Promo code cannot be combined with the <strong>' + _p.overallDisc + '% seasonal discount</strong> already applied to these dates. Use your code for July or August dates instead.</div>';
+          return;
+        }
+      }
+      appliedDiscount = {code: d.code, percent: d.percent};
+      info.style.display = 'block';
+      info.innerHTML = '<div style="padding:0.7rem 1rem;background:#E8F5E9;color:#27AE60;font-size:0.85rem;border-left:3px solid #27AE60;">✅ Code applied! <strong>' + d.percent + '% discount</strong> will be applied to your booking. (Valid until ' + d.expires + ')</div>';
+      updatePricePreview(); // Refresh price to show crossed-out original
+    } else {
+      info.style.display = 'block';
+      info.innerHTML = '<div style="padding:0.7rem 1rem;background:#FFEBEE;color:#C0392B;font-size:0.85rem;border-left:3px solid #C0392B;">❌ ' + (d.error || 'Invalid code') + '</div>';
+    }
+  } catch(e) {
+    info.style.display = 'block';
+    info.innerHTML = '<div style="padding:0.7rem 1rem;background:#FFEBEE;color:#C0392B;font-size:0.85rem;">Connection error.</div>';
+  }
+}
+
+// ─── Payment modal state ─────────────────────────────────────────────────────
+var _pmData    = {};
+var _pmRef     = '';
+var _pmPolling = null;
+var _pmAttempts = 0;
+
+async function submitBook() {
+  const msg = document.getElementById('bookMsg');
+  const payload = {
+    room_id:    parseInt(document.getElementById('bRoom').value || '0'),
+    check_in:   document.getElementById('bCheckIn').value,
+    check_out:  document.getElementById('bCheckOut').value,
+    first_name: document.getElementById('pFirst').value,
+    last_name:  document.getElementById('pLast').value,
+    email:      document.getElementById('pEmail').textContent,
+    requests:   document.getElementById('bRequests').value,
+    discount_code: appliedDiscount ? appliedDiscount.code : ''
+  };
+
+  if (!payload.room_id || !payload.check_in || !payload.check_out) {
+    msg.className='msg err'; msg.textContent=t('err_dates_room'); return;
+  }
+  if (!payload.first_name || !payload.last_name || !payload.email) {
+    msg.className='msg err'; msg.textContent=t('err_profile'); return;
+  }
+
+  msg.style.display = 'none';
+  openPaymentModal();
+  pmShowStep('processing');
+  document.getElementById('pm-title').textContent = t('err_preparing');
+  document.getElementById('pm-summary').innerHTML = '';
+
+  try {
+    const r = await fetch(API+'/payment/initiate.php', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+    });
+    const d = await r.json();
+
+    if (!d.ok) {
+      const errMap = {
+        room_not_available: t('room_not_available'),
+        email_invalid:      t('email_invalid'),
+        dates_invalid:      t('dates_invalid'),
+        check_in_past:      t('check_in_past'),
+        check_out_before_check_in: t('check_out_before'),
+      };
+      const code = (d.error || (d.errors && d.errors[0]) || 'unknown');
+      pmShowError(errMap[code] || 'Could not initiate booking (' + code + '). Please try again.');
+      return;
+    }
+
+    _pmData = d;
+    _pmRef  = d.ref;
+    pmPopulateModal(d, payload);
+    pmShowMethods();
+
+  } catch(e) {
+    pmShowError('Network error. Please check your connection and try again.');
+  }
+}
+
+// ─── Open / Close ─────────────────────────────────────────────────────────────
+function openPaymentModal() {
+  document.getElementById('paymentOverlay').classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+}
+function closePaymentModal() {
+  stopPolling();
+  document.getElementById('paymentOverlay').classList.remove('is-open');
+  document.body.style.overflow = '';
+  _pmData = {}; _pmRef = ''; _pmAttempts = 0;
+}
+
+// Re-run the full booking flow from within the modal (keeps modal open,
+// shows processing spinner, then either methods or error step).
+function pmRetry() {
+  _pmData = {}; _pmRef = ''; _pmAttempts = 0;
+  stopPolling();
+  submitBook();
+}
+
+// Close on backdrop click
+document.addEventListener('DOMContentLoaded', function() {
+  var overlay = document.getElementById('paymentOverlay');
+  if (overlay) overlay.addEventListener('click', function(e) {
+    if (e.target === this) closePaymentModal();
+  });
+});
+
+// ─── Step visibility ──────────────────────────────────────────────────────────
+function pmShowStep(name) {
+  document.querySelectorAll('.pm-step').forEach(function(el) { el.classList.remove('is-active'); });
+  var el = document.getElementById('pm-step-' + name);
+  if (el) el.classList.add('is-active');
+}
+
+// ─── Populate header ──────────────────────────────────────────────────────────
+function pmPopulateModal(d, payload) {
+  document.getElementById('pm-title').textContent = t('pm_title');
+  var nights_str = d.nights + ' ' + (d.nights !== 1 ? t('nights_many') : t('nights_1'));
+  document.getElementById('pm-summary').innerHTML =
+    '<span><b>' + d.room_name + '</b></span>' +
+    '<span>' + payload.check_in + ' → ' + payload.check_out + '</span>' +
+    '<span>' + nights_str + '</span>';
+
+  // Monobank: 1.3% acquiring fee shown to guest
+  var mono_total = d.mono_total || Math.ceil(d.base_uah * 1.013);
+  var mono_fee   = d.mono_fee   || (mono_total - d.base_uah);
+  document.getElementById('pm-mono-total-label').textContent = mono_total.toLocaleString() + ' ₴';
+  document.getElementById('pm-mono-fee-label').textContent   = 'incl. ' + mono_fee.toLocaleString() + ' ₴ (1.3% fee)';
+
+  var wire_uah = d.wire_total.toLocaleString() + ' ₴';
+  document.getElementById('pm-wire-total-label').textContent = wire_uah;
+  document.getElementById('pm-wire-fx-label').textContent    = '≈ $' + d.wire_usd.toFixed(2) + ' · €' + d.wire_eur.toFixed(2);
+
+  var w = d.wire;
+  document.getElementById('pw-beneficiary').textContent = w.beneficiary;
+  document.getElementById('pw-iban').textContent        = w.iban;
+  document.getElementById('pw-bank').textContent        = w.bank_name;
+  // Hide SWIFT row if not needed (UAH domestic transfers don't require SWIFT)
+  var swiftRow = document.getElementById('pw-swift-row');
+  if (swiftRow) swiftRow.style.display = (w.swift && w.swift.trim()) ? '' : 'none';
+  document.getElementById('pw-swift').textContent       = w.swift || '—';
+  document.getElementById('pw-currency').textContent    = w.currency;
+  document.getElementById('pw-amount').textContent      = wire_uah;
+  document.getElementById('pw-ref').textContent         = w.reference;
+  document.getElementById('pw-note').textContent        = w.note;
+}
+
+function pmShowMethods() { pmShowStep('methods'); }
+
+function pmSelectMono() {
+  if (!_pmData || !_pmData.page_url) { pmShowError('Payment link not ready. Please try again.'); return; }
+  window.location.href = _pmData.page_url;
+}
+
+function pmSelectWire() { pmShowStep('wire'); }
+
+async function pmWireConfirm() {
+  var btn = document.querySelector('.pm-wire-sent-btn');
+  if (btn) { btn.disabled = true; btn.textContent = t('wire_sending'); }
+  try {
+    const r = await fetch(API+'/payment/wire_confirm.php', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ ref: _pmRef })
+    });
+    const d = await r.json();
+    if (d.ok) {
+      pmShowWirePending(_pmRef);
+    } else {
+      if (btn) { btn.disabled = false; btn.textContent = t('pm_wire_sent'); }
+      pmShowError(d.error === 'already_processed'
+        ? 'This booking has already been processed.'
+        : 'Could not record your transfer. Please contact us directly.');
+    }
+  } catch(e) {
+    if (btn) { btn.disabled = false; btn.textContent = t('pm_wire_sent'); }
+    pmShowError('Network error. Please try again or contact us.');
+  }
+}
+
+// ─── Polling ──────────────────────────────────────────────────────────────────
+function startPolling(ref) {
+  stopPolling();
+  _pmAttempts = 0;
+  _pmPolling = setInterval(async function() {
+    _pmAttempts++;
+    if (_pmAttempts > 150) { stopPolling(); pmShowError('Confirmation is taking too long. If charged, contact us with reference: ' + ref); return; }
+    try {
+      const r = await fetch(API+'/payment/status.php?ref=' + encodeURIComponent(ref));
+      const d = await r.json();
+      if (!d.ok) return;
+      if (d.status === 'paid') { stopPolling(); pmShowSuccess(ref); }
+      else if (d.status === 'payment_failed' || d.status === 'expired') { stopPolling(); pmShowError('Payment was not completed. Please try again.'); }
+    } catch(e) { /* keep trying */ }
+  }, 2000);
+}
+function stopPolling() { if (_pmPolling) { clearInterval(_pmPolling); _pmPolling = null; } }
+
+// ─── Screen transitions ───────────────────────────────────────────────────────
+function pmShowProcessing() { stopPolling(); pmShowStep('processing'); startPolling(_pmRef); }
+
+function pmShowSuccess(ref) {
+  pmShowStep('success');
+  // Save booking data then redirect to thank-you.html
+  try {
+    var rid = parseInt(document.getElementById('bRoom').value || '0');
+    var rk  = ROOM_ID_TO_KEY[rid] || '';
+    sessionStorage.setItem('lfl_booking', JSON.stringify({
+      ref:      ref || _pmRef,
+      roomKey:  rk,
+      roomName: (_pmData && _pmData.room_name) ? _pmData.room_name : '',
+      nights:   (_pmData && _pmData.nights)    ? _pmData.nights    : 0,
+      totalUAH: (_pmData && _pmData.base_uah)  ? _pmData.base_uah  : 0,
+      checkIn:  document.getElementById('bCheckIn').value,
+      checkOut: document.getElementById('bCheckOut').value,
+      payMethod: 'monobank'
+    }));
+  } catch(e) {}
+  setTimeout(function() { window.location.href = '../thank-you.html'; }, 600);
+}
+
+function pmShowWirePending(ref) {
+  pmShowStep('wire-pending');
+  document.getElementById('pm-wire-pending-ref').textContent = ref || _pmRef;
+  // Save booking data then redirect to thank-you.html
+  try {
+    var rid = parseInt(document.getElementById('bRoom').value || '0');
+    var rk  = ROOM_ID_TO_KEY[rid] || '';
+    sessionStorage.setItem('lfl_booking', JSON.stringify({
+      ref:      ref || _pmRef,
+      roomKey:  rk,
+      roomName: (_pmData && _pmData.room_name)  ? _pmData.room_name  : '',
+      nights:   (_pmData && _pmData.nights)     ? _pmData.nights     : 0,
+      totalUAH: (_pmData && _pmData.wire_total) ? _pmData.wire_total : 0,
+      checkIn:  document.getElementById('bCheckIn').value,
+      checkOut: document.getElementById('bCheckOut').value,
+      payMethod: 'wire'
+    }));
+  } catch(e) {}
+  setTimeout(function() { window.location.href = '../thank-you.html'; }, 800);
+}
+
+function pmShowError(msg) {
+  pmShowStep('error');
+  document.getElementById('pm-error-msg').textContent = msg || 'Something went wrong. Please try again.';
+}
+
+function pmCopy(elemId, btn) {
+  var text = (document.getElementById(elemId) || {}).textContent || '';
+  if (!text) return;
+  navigator.clipboard.writeText(text).then(function() {
+    btn.textContent = t('pm_copied'); btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = t('pm_copy'); btn.classList.remove('copied'); }, 2000);
+  }).catch(function() {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    btn.textContent = t('pm_copied'); btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = t('pm_copy'); btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// Profile
+async function saveProfile() {
+  const msg = document.getElementById('profileMsg');
+  try {
+    const r = await fetch(API+'/auth.php?action=update_profile', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        first_name: document.getElementById('pFirst').value,
+        last_name: document.getElementById('pLast').value,
+        phone: document.getElementById('pPhone').value,
+        city: document.getElementById('pCity').value,
+        country: document.getElementById('pCountry').value
+      })
+    });
+    const d = await r.json();
+    if (d.success) { msg.className='msg ok'; msg.textContent=t('profile_saved'); }
+    else { msg.className='msg err'; msg.textContent=d.error; }
+  } catch(e) { msg.className='msg err'; msg.textContent=t('profile_err'); }
+}
+
+function toggleAccNav() {
+  var nav = document.getElementById('accNavLinks');
+  nav.classList.toggle('nav-open');
+}
+document.addEventListener('click', function(e) {
+  var nav = document.getElementById('accNavLinks');
+  var btn = document.getElementById('accHamburger');
+  if (nav && btn && !nav.contains(e.target) && !btn.contains(e.target)) {
+    nav.classList.remove('nav-open');
+  }
+});
+
+// ─── i18n ────────────────────────────────────────────────────────────────────
+var _currentLang = 'en';
+var _userName = '';
+
+var T_ACC = {
+  en: {
+    nav_home:'Home', nav_rooms:'Rooms', nav_book:'Book', nav_logout:'Log out',
+    manage_sub:'Manage your reservations and profile at Lustforlife',
+    qs_total:'Total Bookings', qs_upcoming:'Upcoming Stays', qs_nights:'Total Nights',
+    tab_bookings:'My Bookings', tab_newbook:'Book a Room', tab_profile:'My Profile',
+    your_reservations:'Your Reservations',
+    bk_main:'📋 Main', bk_archive:'📁 Archive',
+    book_stay:'Book Your Stay', curr_label:'Currency:',
+    ci_label:'Check-in', co_label:'Check-out', room_label:'Room',
+    room_ph:'Select dates first…',
+    disc_label:'Discount Code', req_label:'Special Requests',
+    req_ph:'Any special wishes for your stay?',
+    btn_apply:'Apply', btn_confirm:'Confirm Booking',
+    profile_title:'Personal Information',
+    lbl_first:'First Name', lbl_last:'Last Name', lbl_email:'Email',
+    lbl_phone:'Phone', lbl_city:'City', lbl_country:'Country',
+    lbl_gender:'Gender', lbl_since:'Member Since',
+    btn_save:'Save Changes',
+    pm_title:'Complete Your Booking',
+    pm_choose:'Choose how to pay',
+    pm_mono_desc:'Online card payment — Google Pay, Apple Pay or any card. Instant confirmation.',
+    pm_mono_btn:'Pay by card online',
+    pm_wire_name:'Bank Wire Transfer',
+    pm_wire_desc:'Transfer directly to our Monobank account. No processing fee. Your room is held for <strong style="color:#2c2c2c">48 hours</strong> — send us your payment screenshot on WhatsApp or Telegram and we\'ll confirm the same day.',
+    pm_other_name:'Other Payment Methods',
+    pm_other_desc:'For other kinds of payment — message us on <a href="https://wa.me/380637189188" target="_blank" rel="noopener" style="color:var(--gold,#b89c6e);text-decoration:underline;">WhatsApp</a> or <a href="https://t.me/lustforlifeodessa" target="_blank" rel="noopener" style="color:var(--gold,#b89c6e);text-decoration:underline;">Telegram</a> and we\'ll arrange it for you.',
+    pm_redirecting:'Redirecting to Monobank secure checkout…',
+    pm_back:'← Back',
+    pw_details_title:'Bank Transfer Details',
+    pw_beneficiary:'Beneficiary', pw_iban_lbl:'IBAN', pw_bank_lbl:'Bank',
+    pw_swift_lbl:'SWIFT', pw_currency_lbl:'Currency', pw_amount_lbl:'Amount',
+    pw_ref_lbl:'Reference', pw_note_lbl:'Payment note',
+    pm_copy:'Copy', pm_copied:'Copied!',
+    pm_wire_notice:'⚠️ Include the booking reference exactly as shown in the payment description. Transfers without a reference cannot be matched to your booking.<br><br>📸 Once sent, please share your payment screenshot with us via <a href="https://wa.me/380637189188" target="_blank" rel="noopener" style="color:var(--gold)">WhatsApp</a> or <a href="https://t.me/lustforlifeodessa" target="_blank" rel="noopener" style="color:var(--gold)">Telegram</a> — this helps us confirm your booking much faster.<br><br>🔒 Your room is held for <strong>48 hours</strong> while we verify the transfer. Click below once you have sent it.',
+    pm_wire_sent:'✓ \u00a0I\'ve sent the transfer',
+    pm_confirming:'Confirming payment…',
+    pm_success_title:'Booking Confirmed!',
+    pm_redirecting_short:'Redirecting…',
+    pm_wire_pending_title:'Transfer Noted',
+    pm_close:'Close',
+    pm_error_title:'Payment Failed',
+    pm_retry:'Try Again',
+    welcome:'Welcome, {name}!',
+    no_bookings:'No bookings yet. <a href="#" onclick="showTab(\'newbook\');document.querySelector(\'[onclick*=newbook]\').classList.add(\'active\');">Book your first stay →</a>',
+    no_archived:'No archived bookings yet. Completed or cancelled stays can be archived to keep things tidy.',
+    avail_rooms:'{n} room(s) available for your dates.',
+    no_rooms:'No rooms available for these dates.',
+    err_dates_room:'Please select dates and a room.',
+    err_profile:'Please complete your profile (first name, last name) before booking.',
+    err_preparing:'Preparing your booking…',
+    profile_saved:'Profile updated!',
+    profile_err:'Connection error.',
+    cancel_confirm:'Are you sure you want to cancel this booking?',
+    btn_cancel:'Cancel', btn_too_late:'Too late to cancel',
+    btn_archive:'🗂 Archive', btn_unarchive:'↩ Unarchive',
+    status_confirmed:'confirmed', status_cancelled:'cancelled', status_completed:'completed', status_blocked:'pending',
+    per_night:'Per night', total_lbl:'Total',
+    nights_1:'night', nights_many:'nights',
+    seasonal_disc:'% seasonal discount', promo_disc:'% promo discount',
+    wire_sending:'Sending…', total_suffix:'total',
+    room_unavail:'Not available',
+    room_not_available:'Sorry, this room is already booked for those dates. Please choose different dates.',
+    email_invalid:'Please enter a valid email address.',
+    dates_invalid:'Please enter valid check-in and check-out dates.',
+    check_in_past:'Check-in date cannot be in the past.',
+    check_out_before:'Check-out must be after check-in.',
+  },
+  ua: {
+    nav_home:'Головна', nav_rooms:'Номери', nav_book:'Бронювання', nav_logout:'Вийти',
+    manage_sub:'Управляйте своїми бронюваннями та профілем у Lustforlife',
+    qs_total:'Всього бронювань', qs_upcoming:'Майбутні перебування', qs_nights:'Всього ночей',
+    tab_bookings:'Мої бронювання', tab_newbook:'Забронювати номер', tab_profile:'Мій профіль',
+    your_reservations:'Ваші бронювання',
+    bk_main:'📋 Активні', bk_archive:'📁 Архів',
+    book_stay:'Забронювати проживання', curr_label:'Валюта:',
+    ci_label:'Заїзд', co_label:'Виїзд', room_label:'Номер',
+    room_ph:'Спочатку виберіть дати…',
+    disc_label:'Промокод', req_label:'Особливі побажання',
+    req_ph:'Будь-які особливі побажання щодо вашого перебування?',
+    btn_apply:'Застосувати', btn_confirm:'Підтвердити бронювання',
+    profile_title:'Особиста інформація',
+    lbl_first:'Ім\'я', lbl_last:'Прізвище', lbl_email:'Електронна пошта',
+    lbl_phone:'Телефон', lbl_city:'Місто', lbl_country:'Країна',
+    lbl_gender:'Стать', lbl_since:'Учасник з',
+    btn_save:'Зберегти зміни',
+    pm_title:'Завершіть бронювання',
+    pm_choose:'Виберіть спосіб оплати',
+    pm_mono_desc:'Онлайн-оплата карткою — Google Pay, Apple Pay або будь-яка картка. Миттєве підтвердження.',
+    pm_mono_btn:'Сплатити карткою онлайн',
+    pm_wire_name:'Банківський переказ',
+    pm_wire_desc:'Переказ безпосередньо на наш рахунок Monobank. Без комісії. Ваш номер заброньовано на <strong style="color:#2c2c2c">48 годин</strong> — надішліть скріншот оплати у WhatsApp або Telegram, і ми підтвердимо того ж дня.',
+    pm_other_name:'Інші способи оплати',
+    pm_other_desc:'Для інших видів оплати — напишіть нам у <a href="https://wa.me/380637189188" target="_blank" rel="noopener" style="color:var(--gold,#b89c6e);text-decoration:underline;">WhatsApp</a> або <a href="https://t.me/lustforlifeodessa" target="_blank" rel="noopener" style="color:var(--gold,#b89c6e);text-decoration:underline;">Telegram</a>, і ми все організуємо.',
+    pm_redirecting:'Перенаправлення на Monobank…',
+    pm_back:'← Назад',
+    pw_details_title:'Реквізити для переказу',
+    pw_beneficiary:'Отримувач', pw_iban_lbl:'IBAN', pw_bank_lbl:'Банк',
+    pw_swift_lbl:'SWIFT', pw_currency_lbl:'Валюта', pw_amount_lbl:'Сума',
+    pw_ref_lbl:'Призначення', pw_note_lbl:'Примітка до платежу',
+    pm_copy:'Копіювати', pm_copied:'Скопійовано!',
+    pm_wire_notice:'⚠️ Вкажіть номер бронювання у призначенні платежу точно так, як зазначено. Перекази без призначення не можуть бути прив\'язані до вашого бронювання.<br><br>📸 Після відправлення надішліть скріншот оплати через <a href="https://wa.me/380637189188" target="_blank" rel="noopener" style="color:var(--gold)">WhatsApp</a> або <a href="https://t.me/lustforlifeodessa" target="_blank" rel="noopener" style="color:var(--gold)">Telegram</a> — це допоможе нам значно швидше підтвердити ваше бронювання.<br><br>🔒 Ваш номер заброньовано на <strong>48 годин</strong>, поки ми перевіряємо переказ. Натисніть нижче, щойно відправите.',
+    pm_wire_sent:'✓ \u00a0Я відправив(ла) переказ',
+    pm_confirming:'Підтвердження оплати…',
+    pm_success_title:'Бронювання підтверджено!',
+    pm_redirecting_short:'Перенаправлення…',
+    pm_wire_pending_title:'Переказ відмічено',
+    pm_close:'Закрити',
+    pm_error_title:'Помилка оплати',
+    pm_retry:'Спробувати знову',
+    welcome:'Ласкаво просимо, {name}!',
+    no_bookings:'Бронювань ще немає. <a href="#" onclick="showTab(\'newbook\');document.querySelector(\'[onclick*=newbook]\').classList.add(\'active\');">Забронюйте перший номер →</a>',
+    no_archived:'Архівних бронювань ще немає. Завершені або скасовані бронювання можна архівувати.',
+    avail_rooms:'{n} номер(ів) доступний для ваших дат.',
+    no_rooms:'Немає доступних номерів для цих дат.',
+    err_dates_room:'Будь ласка, виберіть дати та номер.',
+    err_profile:'Будь ласка, заповніть профіль (ім\'я, прізвище) перед бронюванням.',
+    err_preparing:'Підготовка вашого бронювання…',
+    profile_saved:'Профіль оновлено!',
+    profile_err:'Помилка з\'єднання.',
+    cancel_confirm:'Ви впевнені, що хочете скасувати це бронювання?',
+    btn_cancel:'Скасувати', btn_too_late:'Скасування неможливе',
+    btn_archive:'🗂 Архівувати', btn_unarchive:'↩ Відновити',
+    status_confirmed:'підтверджено', status_cancelled:'скасовано', status_completed:'завершено', status_blocked:'очікує',
+    per_night:'За ніч', total_lbl:'Разом',
+    nights_1:'ніч', nights_many:'ночей',
+    seasonal_disc:'% сезонна знижка', promo_disc:'% промо знижка',
+    wire_sending:'Відправлення…', total_suffix:'загалом',
+    room_unavail:'Недоступно',
+    room_not_available:'На жаль, цей номер вже заброньований на ці дати. Будь ласка, виберіть інші дати.',
+    email_invalid:'Будь ласка, введіть коректну адресу електронної пошти.',
+    dates_invalid:'Будь ласка, введіть коректні дати заїзду та виїзду.',
+    check_in_past:'Дата заїзду не може бути в минулому.',
+    check_out_before:'Дата виїзду має бути після дати заїзду.',
+  },
+  od: {
+    nav_home:'Головна', nav_rooms:'Номери', nav_book:'Бронювання', nav_logout:'Вийти',
+    manage_sub:'Керуй своїми бронюваннями та профілем у Lustforlife',
+    qs_total:'Всього бронювань', qs_upcoming:'Майбутні перебування', qs_nights:'Всього ночей',
+    tab_bookings:'Мої бронювання', tab_newbook:'Забронювати номер', tab_profile:'Мій профіль',
+    your_reservations:'Ваші бронювання',
+    bk_main:'📋 Активні', bk_archive:'📁 Архів',
+    book_stay:'Забронювати проживання', curr_label:'Валюта:',
+    ci_label:'Заїзд', co_label:'Виїзд', room_label:'Номер',
+    room_ph:'Спочатку виберіть дати…',
+    disc_label:'Промокод', req_label:'Побажання',
+    req_ph:'Будь-які особливі побажання?',
+    btn_apply:'Застосувати', btn_confirm:'Підтвердити бронювання',
+    profile_title:'Особиста інформація',
+    lbl_first:'Ім\'я', lbl_last:'Прізвище', lbl_email:'Пошта',
+    lbl_phone:'Телефон', lbl_city:'Місто', lbl_country:'Країна',
+    lbl_gender:'Стать', lbl_since:'З нами з',
+    btn_save:'Зберегти',
+    pm_title:'Завершіть бронювання',
+    pm_choose:'Виберіть спосіб оплати',
+    pm_mono_desc:'Онлайн-оплата карткою — Google Pay, Apple Pay або будь-яка картка. Миттєве підтвердження.',
+    pm_mono_btn:'Сплатити карткою',
+    pm_wire_name:'Банківський переказ',
+    pm_wire_desc:'Переказ на наш рахунок Monobank. Без комісії. Номер заброньовано на <strong style="color:#2c2c2c">48 годин</strong> — надішліть скріншот у WhatsApp або Telegram, і ми підтвердимо того ж дня.',
+    pm_other_name:'Інші способи оплати',
+    pm_other_desc:'Для інших видів оплати — напишіть нам у <a href="https://wa.me/380637189188" target="_blank" rel="noopener" style="color:var(--gold,#b89c6e);text-decoration:underline;">WhatsApp</a> або <a href="https://t.me/lustforlifeodessa" target="_blank" rel="noopener" style="color:var(--gold,#b89c6e);text-decoration:underline;">Telegram</a> — домовимось!',
+    pm_redirecting:'Перенаправлення на Monobank…',
+    pm_back:'← Назад',
+    pw_details_title:'Реквізити для переказу',
+    pw_beneficiary:'Отримувач', pw_iban_lbl:'IBAN', pw_bank_lbl:'Банк',
+    pw_swift_lbl:'SWIFT', pw_currency_lbl:'Валюта', pw_amount_lbl:'Сума',
+    pw_ref_lbl:'Призначення', pw_note_lbl:'Примітка',
+    pm_copy:'Копіювати', pm_copied:'Скопійовано!',
+    pm_wire_notice:'⚠️ Вкажіть номер бронювання у призначенні платежу. Перекази без призначення неможливо прив\'язати до бронювання.<br><br>📸 Після відправки надішліть скріншот через <a href="https://wa.me/380637189188" target="_blank" rel="noopener" style="color:var(--gold)">WhatsApp</a> або <a href="https://t.me/lustforlifeodessa" target="_blank" rel="noopener" style="color:var(--gold)">Telegram</a>.<br><br>🔒 Номер заброньовано на <strong>48 годин</strong>, поки ми перевіряємо переказ. Натисніть нижче після відправки.',
+    pm_wire_sent:'✓ \u00a0Я відправив(ла) переказ',
+    pm_confirming:'Підтвердження оплати…',
+    pm_success_title:'Бронювання підтверджено!',
+    pm_redirecting_short:'Перенаправлення…',
+    pm_wire_pending_title:'Переказ відмічено',
+    pm_close:'Закрити',
+    pm_error_title:'Помилка оплати',
+    pm_retry:'Спробувати знову',
+    welcome:'Ласкаво просимо, {name}!',
+    no_bookings:'Бронювань ще немає. <a href="#" onclick="showTab(\'newbook\');document.querySelector(\'[onclick*=newbook]\').classList.add(\'active\');">Забронюйте перший номер →</a>',
+    no_archived:'Архівних бронювань ще немає.',
+    avail_rooms:'{n} номер(ів) вільний для ваших дат.',
+    no_rooms:'Вільних номерів немає.',
+    err_dates_room:'Виберіть дати та номер.',
+    err_profile:'Заповніть профіль (ім\'я, прізвище) перед бронюванням.',
+    err_preparing:'Підготовка бронювання…',
+    profile_saved:'Профіль збережено!',
+    profile_err:'Помилка з\'єднання.',
+    cancel_confirm:'Скасувати це бронювання?',
+    btn_cancel:'Скасувати', btn_too_late:'Скасування неможливе',
+    btn_archive:'🗂 Архівувати', btn_unarchive:'↩ Відновити',
+    status_confirmed:'підтверджено', status_cancelled:'скасовано', status_completed:'завершено', status_blocked:'очікує',
+    per_night:'За ніч', total_lbl:'Разом',
+    nights_1:'ніч', nights_many:'ночей',
+    seasonal_disc:'% сезонна знижка', promo_disc:'% промо знижка',
+    wire_sending:'Відправлення…', total_suffix:'загалом',
+    room_unavail:'Недоступно',
+    room_not_available:'На жаль, цей номер вже заброньований. Виберіть інші дати.',
+    email_invalid:'Введіть коректну адресу електронної пошти.',
+    dates_invalid:'Введіть коректні дати заїзду та виїзду.',
+    check_in_past:'Дата заїзду не може бути в минулому.',
+    check_out_before:'Дата виїзду має бути після дати заїзду.',
+  },
+  fr: {
+    nav_home:'Accueil', nav_rooms:'Chambres', nav_book:'Réserver', nav_logout:'Déconnexion',
+    manage_sub:'Gérez vos réservations et votre profil chez Lustforlife',
+    qs_total:'Réservations totales', qs_upcoming:'Séjours à venir', qs_nights:'Nuits totales',
+    tab_bookings:'Mes réservations', tab_newbook:'Réserver une chambre', tab_profile:'Mon profil',
+    your_reservations:'Vos réservations',
+    bk_main:'📋 Principal', bk_archive:'📁 Archives',
+    book_stay:'Réserver votre séjour', curr_label:'Devise:',
+    ci_label:'Arrivée', co_label:'Départ', room_label:'Chambre',
+    room_ph:'Sélectionnez d\'abord les dates…',
+    disc_label:'Code de réduction', req_label:'Demandes spéciales',
+    req_ph:'Des souhaits particuliers pour votre séjour?',
+    btn_apply:'Appliquer', btn_confirm:'Confirmer la réservation',
+    profile_title:'Informations personnelles',
+    lbl_first:'Prénom', lbl_last:'Nom', lbl_email:'E-mail',
+    lbl_phone:'Téléphone', lbl_city:'Ville', lbl_country:'Pays',
+    lbl_gender:'Genre', lbl_since:'Membre depuis',
+    btn_save:'Enregistrer',
+    pm_title:'Finalisez votre réservation',
+    pm_choose:'Choisissez votre mode de paiement',
+    pm_mono_desc:'Paiement en ligne par carte — Google Pay, Apple Pay ou toute carte. Confirmation instantanée.',
+    pm_mono_btn:'Payer par carte en ligne',
+    pm_wire_name:'Virement bancaire',
+    pm_wire_desc:'Virement direct sur notre compte Monobank. Sans frais. Votre chambre est réservée pendant <strong style="color:#2c2c2c">48 heures</strong> — envoyez-nous votre capture d\'écran de paiement sur WhatsApp ou Telegram et nous confirmerons le même jour.',
+    pm_other_name:'Autres moyens de paiement',
+    pm_other_desc:'Pour d\'autres modes de paiement — contactez-nous sur <a href="https://wa.me/380637189188" target="_blank" rel="noopener" style="color:var(--gold,#b89c6e);text-decoration:underline;">WhatsApp</a> ou <a href="https://t.me/lustforlifeodessa" target="_blank" rel="noopener" style="color:var(--gold,#b89c6e);text-decoration:underline;">Telegram</a> et nous organiserons tout.',
+    pm_redirecting:'Redirection vers Monobank…',
+    pm_back:'← Retour',
+    pw_details_title:'Détails du virement bancaire',
+    pw_beneficiary:'Bénéficiaire', pw_iban_lbl:'IBAN', pw_bank_lbl:'Banque',
+    pw_swift_lbl:'SWIFT', pw_currency_lbl:'Devise', pw_amount_lbl:'Montant',
+    pw_ref_lbl:'Référence', pw_note_lbl:'Note de paiement',
+    pm_copy:'Copier', pm_copied:'Copié!',
+    pm_wire_notice:'⚠️ Incluez la référence de réservation exactement telle qu\'indiquée dans la description du paiement.<br><br>📸 Une fois envoyé, partagez votre capture d\'écran via <a href="https://wa.me/380637189188" target="_blank" rel="noopener" style="color:var(--gold)">WhatsApp</a> ou <a href="https://t.me/lustforlifeodessa" target="_blank" rel="noopener" style="color:var(--gold)">Telegram</a>.<br><br>🔒 Votre chambre est réservée pendant <strong>48 heures</strong> pendant la vérification. Cliquez ci-dessous une fois le virement effectué.',
+    pm_wire_sent:'✓ \u00a0J\'ai effectué le virement',
+    pm_confirming:'Confirmation du paiement…',
+    pm_success_title:'Réservation confirmée!',
+    pm_redirecting_short:'Redirection…',
+    pm_wire_pending_title:'Virement enregistré',
+    pm_close:'Fermer',
+    pm_error_title:'Paiement échoué',
+    pm_retry:'Réessayer',
+    welcome:'Bienvenue, {name}!',
+    no_bookings:'Pas encore de réservations. <a href="#" onclick="showTab(\'newbook\');document.querySelector(\'[onclick*=newbook]\').classList.add(\'active\');">Réservez votre premier séjour →</a>',
+    no_archived:'Pas encore de réservations archivées.',
+    avail_rooms:'{n} chambre(s) disponible(s) pour vos dates.',
+    no_rooms:'Aucune chambre disponible pour ces dates.',
+    err_dates_room:'Veuillez sélectionner les dates et une chambre.',
+    err_profile:'Veuillez compléter votre profil (prénom, nom) avant de réserver.',
+    err_preparing:'Préparation de votre réservation…',
+    profile_saved:'Profil mis à jour!',
+    profile_err:'Erreur de connexion.',
+    cancel_confirm:'Êtes-vous sûr de vouloir annuler cette réservation?',
+    btn_cancel:'Annuler', btn_too_late:'Annulation impossible',
+    btn_archive:'🗂 Archiver', btn_unarchive:'↩ Désarchiver',
+    status_confirmed:'confirmée', status_cancelled:'annulée', status_completed:'terminée', status_blocked:'en attente',
+    per_night:'Par nuit', total_lbl:'Total',
+    nights_1:'nuit', nights_many:'nuits',
+    seasonal_disc:'% réduction saisonnière', promo_disc:'% réduction promo',
+    wire_sending:'Envoi…', total_suffix:'total',
+    room_unavail:'Non disponible',
+    room_not_available:'Désolé, cette chambre est déjà réservée pour ces dates. Veuillez choisir d\'autres dates.',
+    email_invalid:'Veuillez entrer une adresse e-mail valide.',
+    dates_invalid:'Veuillez entrer des dates d\'arrivée et de départ valides.',
+    check_in_past:'La date d\'arrivée ne peut pas être dans le passé.',
+    check_out_before:'La date de départ doit être après la date d\'arrivée.',
+  },
+  nl: {
+    nav_home:'Home', nav_rooms:'Kamers', nav_book:'Boeken', nav_logout:'Uitloggen',
+    manage_sub:'Beheer uw reserveringen en profiel bij Lustforlife',
+    qs_total:'Totaal boekingen', qs_upcoming:'Aankomende verblijven', qs_nights:'Totaal nachten',
+    tab_bookings:'Mijn boekingen', tab_newbook:'Kamer boeken', tab_profile:'Mijn profiel',
+    your_reservations:'Uw reserveringen',
+    bk_main:'📋 Actief', bk_archive:'📁 Archief',
+    book_stay:'Uw verblijf boeken', curr_label:'Valuta:',
+    ci_label:'Incheck', co_label:'Uitcheck', room_label:'Kamer',
+    room_ph:'Selecteer eerst datums…',
+    disc_label:'Kortingscode', req_label:'Speciale verzoeken',
+    req_ph:'Speciale wensen voor uw verblijf?',
+    btn_apply:'Toepassen', btn_confirm:'Boeking bevestigen',
+    profile_title:'Persoonlijke informatie',
+    lbl_first:'Voornaam', lbl_last:'Achternaam', lbl_email:'E-mail',
+    lbl_phone:'Telefoon', lbl_city:'Stad', lbl_country:'Land',
+    lbl_gender:'Geslacht', lbl_since:'Lid sinds',
+    btn_save:'Wijzigingen opslaan',
+    pm_title:'Voltooi uw boeking',
+    pm_choose:'Kies uw betaalmethode',
+    pm_mono_desc:'Online betaling — Google Pay, Apple Pay of elke kaart. Directe bevestiging.',
+    pm_mono_btn:'Online betalen met kaart',
+    pm_wire_name:'Bankoverschrijving',
+    pm_wire_desc:'Overschrijving naar onze Monobank rekening. Geen kosten. Uw kamer is <strong style="color:#2c2c2c">48 uur</strong> geblokkeerd — stuur ons uw betalingsbewijs via WhatsApp of Telegram en we bevestigen dezelfde dag.',
+    pm_other_name:'Andere betaalmethoden',
+    pm_other_desc:'Voor andere soorten betaling — stuur ons een bericht via <a href="https://wa.me/380637189188" target="_blank" rel="noopener" style="color:var(--gold,#b89c6e);text-decoration:underline;">WhatsApp</a> of <a href="https://t.me/lustforlifeodessa" target="_blank" rel="noopener" style="color:var(--gold,#b89c6e);text-decoration:underline;">Telegram</a> en we regelen het.',
+    pm_redirecting:'Doorverwijzen naar Monobank…',
+    pm_back:'← Terug',
+    pw_details_title:'Bankoverschrijvingsgegevens',
+    pw_beneficiary:'Begunstigde', pw_iban_lbl:'IBAN', pw_bank_lbl:'Bank',
+    pw_swift_lbl:'SWIFT', pw_currency_lbl:'Valuta', pw_amount_lbl:'Bedrag',
+    pw_ref_lbl:'Referentie', pw_note_lbl:'Betalingsnoot',
+    pm_copy:'Kopiëren', pm_copied:'Gekopieerd!',
+    pm_wire_notice:'⚠️ Vermeld de boekingsreferentie exact zoals aangegeven in de betalingsbeschrijving.<br><br>📸 Na verzending, deel uw betalingsbewijs via <a href="https://wa.me/380637189188" target="_blank" rel="noopener" style="color:var(--gold)">WhatsApp</a> of <a href="https://t.me/lustforlifeodessa" target="_blank" rel="noopener" style="color:var(--gold)">Telegram</a>.<br><br>🔒 Uw kamer is <strong>48 uur</strong> gereserveerd terwijl we de betaling verifiëren. Klik hieronder zodra u heeft betaald.',
+    pm_wire_sent:'✓ \u00a0Ik heb de overboeking gedaan',
+    pm_confirming:'Betaling bevestigen…',
+    pm_success_title:'Boeking bevestigd!',
+    pm_redirecting_short:'Doorverwijzen…',
+    pm_wire_pending_title:'Overboeking genoteerd',
+    pm_close:'Sluiten',
+    pm_error_title:'Betaling mislukt',
+    pm_retry:'Opnieuw proberen',
+    welcome:'Welkom, {name}!',
+    no_bookings:'Nog geen boekingen. <a href="#" onclick="showTab(\'newbook\');document.querySelector(\'[onclick*=newbook]\').classList.add(\'active\');">Boek uw eerste verblijf →</a>',
+    no_archived:'Nog geen gearchiveerde boekingen.',
+    avail_rooms:'{n} kamer(s) beschikbaar voor uw datums.',
+    no_rooms:'Geen kamers beschikbaar voor deze datums.',
+    err_dates_room:'Selecteer datums en een kamer.',
+    err_profile:'Vul uw profiel in (voornaam, achternaam) voordat u boekt.',
+    err_preparing:'Uw boeking voorbereiden…',
+    profile_saved:'Profiel bijgewerkt!',
+    profile_err:'Verbindingsfout.',
+    cancel_confirm:'Weet u zeker dat u deze boeking wilt annuleren?',
+    btn_cancel:'Annuleren', btn_too_late:'Annuleren niet meer mogelijk',
+    btn_archive:'🗂 Archiveren', btn_unarchive:'↩ Dearchiveren',
+    status_confirmed:'bevestigd', status_cancelled:'geannuleerd', status_completed:'voltooid', status_blocked:'in behandeling',
+    per_night:'Per nacht', total_lbl:'Totaal',
+    nights_1:'nacht', nights_many:'nachten',
+    seasonal_disc:'% seizoenskorting', promo_disc:'% promotiecode korting',
+    wire_sending:'Verzenden…', total_suffix:'totaal',
+    room_unavail:'Niet beschikbaar',
+    room_not_available:'Sorry, deze kamer is al geboekt voor die datums. Kies andere datums.',
+    email_invalid:'Voer een geldig e-mailadres in.',
+    dates_invalid:'Voer geldige in- en uitcheckdatums in.',
+    check_in_past:'De inchechdatum kan niet in het verleden zijn.',
+    check_out_before:'De uitcheckdatum moet na de inchechdatum zijn.',
+  }
+};
+
+function t(key) {
+  return (T_ACC[_currentLang] && T_ACC[_currentLang][key]) ||
+         (T_ACC['en'] && T_ACC['en'][key]) || key;
+}
+
+function setPageLang(lang) {
+  if (!T_ACC[lang]) lang = 'en';
+  _currentLang = lang;
+  try { localStorage.setItem('lfl_lang', lang); } catch(e) {}
+
+  // Update active language button highlight
+  document.querySelectorAll('.plang').forEach(function(a) { a.style.color = 'rgba(255,255,255,0.4)'; });
+  var el = document.getElementById('pl-' + lang);
+  if (el) el.style.color = '#C8A96E';
+
+  // Apply data-i18n (text content)
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n');
+    var val = (T_ACC[lang] && T_ACC[lang][key]) || (T_ACC['en'] && T_ACC['en'][key]);
+    if (val !== undefined) el.textContent = val;
+  });
+
+  // Apply data-i18n-html (innerHTML)
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n-html');
+    var val = (T_ACC[lang] && T_ACC[lang][key]) || (T_ACC['en'] && T_ACC['en'][key]);
+    if (val !== undefined) el.innerHTML = val;
+  });
+
+  // Apply data-i18n-ph (placeholder)
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n-ph');
+    var val = (T_ACC[lang] && T_ACC[lang][key]) || (T_ACC['en'] && T_ACC['en'][key]);
+    if (val !== undefined) el.placeholder = val;
+  });
+
+  // Update welcome title if name is already known
+  if (_userName) {
+    document.getElementById('welcomeTitle').textContent = t('welcome').replace('{name}', _userName);
+  }
+
+  // Re-render bookings so status labels / button text update
+  if (_allBookings && _allBookings.length) renderBookings();
+}
+
+function initPageLang() {
+  var lang = 'en';
+  try {
+    lang = localStorage.getItem('lfl_lang') ||
+           localStorage.getItem('lustforlife_lang') || 'en';
+  } catch(e) {}
+  if (!T_ACC[lang]) lang = 'en';
+  setPageLang(lang);
+}
+initPageLang();
+
+// ─── Messaging ───────────────────────────────────────────────────────────────
+
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/\n/g, '<br>');
+}
+
+async function toggleMessages(bookingId) {
+  var thread = document.getElementById('thread-' + bookingId);
+  if (!thread) return;
+  if (thread.style.display === 'none' || thread.style.display === '') {
+    thread.style.display = 'block';
+    await loadMessages(bookingId);
+    // Auto-focus compose area
+    var inp = document.getElementById('msgInput-' + bookingId);
+    if (inp) inp.focus();
+  } else {
+    thread.style.display = 'none';
+  }
+}
+
+async function loadMessages(bookingId) {
+  var list = document.getElementById('msgList-' + bookingId);
+  if (!list) return;
+  try {
+    var r = await fetch(API + '/bookings.php?action=get_messages&booking_id=' + bookingId);
+    var d = await r.json();
+    var msgs = d.messages || [];
+    if (msgs.length === 0) {
+      list.innerHTML = '<div class="msg-empty">No messages yet — write to us below!</div>';
+      return;
+    }
+    list.innerHTML = msgs.map(function(m) {
+      var isHotel = m.direction === 'outgoing';
+      var date = m.sent_at ? m.sent_at.substring(0, 10) : '';
+      return '<div class="msg-bubble ' + (isHotel ? 'msg-hotel' : 'msg-guest') + '">' +
+        '<div class="msg-meta">' + (isHotel ? '🏨 Lustforlife Hotel' : '👤 You') + ' · ' + date + '</div>' +
+        '<div class="msg-text">' + escapeHtml(m.body) + '</div>' +
+        '</div>';
+    }).join('');
+    // Scroll to latest
+    list.scrollTop = list.scrollHeight;
+  } catch(e) {
+    list.innerHTML = '<div class="msg-empty" style="color:var(--red);">Could not load messages.</div>';
+  }
+}
+
+async function sendMessage(bookingId) {
+  var input = document.getElementById('msgInput-' + bookingId);
+  var btn   = document.getElementById('msgBtn-' + bookingId);
+  if (!input || !btn) return;
+  var body = input.value.trim();
+  if (!body) { input.focus(); return; }
+
+  btn.disabled = true;
+  btn.textContent = '…';
+  try {
+    var r = await fetch(API + '/bookings.php?action=send_message', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({booking_id: bookingId, body: body})
+    });
+    var d = await r.json();
+    if (d.success) {
+      input.value = '';
+      await loadMessages(bookingId);
+    } else {
+      alert(d.error || 'Could not send message.');
+    }
+  } catch(e) {
+    alert('Connection error. Please try again.');
+  }
+  btn.disabled = false;
+  btn.textContent = 'Send';
+}
+
+// Allow Ctrl+Enter / Cmd+Enter to send
+document.addEventListener('keydown', function(e) {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    var active = document.activeElement;
+    if (active && active.tagName === 'TEXTAREA' && active.id.startsWith('msgInput-')) {
+      var bookingId = active.id.replace('msgInput-', '');
+      sendMessage(parseInt(bookingId));
+    }
+  }
+});
+
+</script>
+<div style="text-align:center;padding:1.5rem;font-size:0.75rem;letter-spacing:0.06em;color:#C4B8A5;font-weight:500;">Web Design &amp; Development by <a href="mailto:sgrwebsolutions@gmail.com" style="color:#D4BE8E;text-decoration:underline;text-underline-offset:3px;transition:color 0.2s;" onmouseover="this.style.color='#FEFCF9'" onmouseout="this.style.color='#D4BE8E'">SGRWebSolutions</a></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAYMENT OVERLAY  (account.html — same modal as index.html)
+═══════════════════════════════════════════════════════════ -->
+<div id="paymentOverlay" class="payment-overlay" role="dialog" aria-modal="true" aria-label="Payment">
+  <div class="payment-modal">
+    <button class="pm-close" onclick="closePaymentModal()" aria-label="Close">&times;</button>
+
+    <div class="pm-header">
+      <p class="pm-hotel-name">Lustforlife Hotel</p>
+      <h2 class="pm-title" id="pm-title" data-i18n="pm_title">Complete Your Booking</h2>
+      <div class="pm-summary" id="pm-summary"></div>
+    </div>
+
+    <div class="pm-body">
+
+      <!-- STEP 1: Method selection -->
+      <div class="pm-step" id="pm-step-methods">
+        <p class="pm-methods-title" data-i18n="pm_choose">Choose how to pay</p>
+
+        <div class="pm-method-card" id="pm-card-mono" onclick="pmSelectMono()">
+          <div class="pm-mono-logo-row">
+            <img src="/images/payment/plata-monobank.svg" alt="bPlata by monobank" class="pm-mono-brand-logo" draggable="false">
+            <div class="pm-mono-badges">
+              <img src="/images/payment/google-pay.svg" alt="Google Pay" class="pm-mono-badge-icon" draggable="false">
+              <img src="/images/payment/apple-pay.svg"  alt="Apple Pay"  class="pm-mono-badge-icon" draggable="false">
+            </div>
+          </div>
+          <p class="pm-method-desc" data-i18n="pm_mono_desc">Online card payment — Google Pay, Apple Pay or any card. Instant confirmation.</p>
+          <div class="pm-method-price-row">
+            <span class="pm-price-total" id="pm-mono-total-label">—</span>
+            <span class="pm-price-fee-note" id="pm-mono-fee-label" style="margin-left:auto"></span>
+          </div>
+          <button class="pm-mono-pay-btn" type="button" data-i18n="pm_mono_btn">Pay by card online</button>
+        </div>
+
+        <div class="pm-method-card" id="pm-card-wire" onclick="pmSelectWire()">
+          <div class="pm-method-header">
+            <span class="pm-method-icon">🏦</span>
+            <span class="pm-method-name" data-i18n="pm_wire_name">Bank Wire Transfer</span>
+            <span class="pm-method-badge">No fee</span>
+          </div>
+          <p class="pm-method-desc" data-i18n-html="pm_wire_desc">Transfer directly to our Monobank account. No processing fee. Your room is held for <strong style="color:#2c2c2c">48 hours</strong> — send us your payment screenshot on WhatsApp or Telegram and we'll confirm the same day.</p>
+          <div class="pm-method-price-row">
+            <span class="pm-price-total" id="pm-wire-total-label">—</span>
+            <span class="pm-price-fx" id="pm-wire-fx-label"></span>
+            <span class="pm-price-fee-note">0 fee</span>
+          </div>
+        </div>
+
+        <!-- Other payments card -->
+        <div class="pm-method-card" id="pm-card-other" style="cursor:default;border-style:dashed;">
+          <div class="pm-method-header">
+            <span class="pm-method-icon">💬</span>
+            <span class="pm-method-name" data-i18n="pm_other_name">Other Payment Methods</span>
+          </div>
+          <p class="pm-method-desc" data-i18n-html="pm_other_desc">For other kinds of payment — message us on <a href="https://wa.me/380637189188" target="_blank" rel="noopener" style="color:var(--gold,#b89c6e);text-decoration:underline;">WhatsApp</a> or <a href="https://t.me/lustforlifeodessa" target="_blank" rel="noopener" style="color:var(--gold,#b89c6e);text-decoration:underline;">Telegram</a> and we'll arrange it for you.</p>
+        </div>
+      </div>
+
+      <!-- STEP 2: Monobank redirect notice -->
+      <div class="pm-step" id="pm-step-mono">
+        <div class="pm-spinner-wrap">
+          <div class="pm-spinner"></div>
+          <p class="pm-spinner-text" data-i18n="pm_redirecting">Redirecting to Monobank secure checkout…</p>
+        </div>
+      </div>
+
+      <!-- STEP 3: Wire details -->
+      <div class="pm-step" id="pm-step-wire">
+        <button class="pm-back-btn" onclick="pmShowMethods()" data-i18n="pm_back">← Back</button>
+        <div class="pm-wire-block">
+          <h4 data-i18n="pw_details_title">Bank Transfer Details</h4>
+          <div class="pm-wire-row"><span class="pm-wire-label" data-i18n="pw_beneficiary">Beneficiary</span><span class="pm-wire-value" id="pw-beneficiary">—</span></div>
+          <div class="pm-wire-row">
+            <span class="pm-wire-label" data-i18n="pw_iban_lbl">IBAN</span>
+            <span class="pm-wire-value"><span id="pw-iban">—</span><button class="pm-copy-btn" onclick="pmCopy('pw-iban',this)" data-i18n="pm_copy">Copy</button></span>
+          </div>
+          <div class="pm-wire-row"><span class="pm-wire-label" data-i18n="pw_bank_lbl">Bank</span><span class="pm-wire-value" id="pw-bank">—</span></div>
+          <div class="pm-wire-row" id="pw-swift-row"><span class="pm-wire-label" data-i18n="pw_swift_lbl">SWIFT</span><span class="pm-wire-value" id="pw-swift">—</span></div>
+          <div class="pm-wire-row"><span class="pm-wire-label" data-i18n="pw_currency_lbl">Currency</span><span class="pm-wire-value" id="pw-currency">UAH</span></div>
+          <div class="pm-wire-row"><span class="pm-wire-label" data-i18n="pw_amount_lbl">Amount</span><span class="pm-wire-value" id="pw-amount">—</span></div>
+          <div class="pm-wire-row">
+            <span class="pm-wire-label" data-i18n="pw_ref_lbl">Reference</span>
+            <span class="pm-wire-value"><span class="pm-wire-ref" id="pw-ref">—</span><button class="pm-copy-btn" onclick="pmCopy('pw-ref',this)" data-i18n="pm_copy">Copy</button></span>
+          </div>
+          <div class="pm-wire-row"><span class="pm-wire-label" data-i18n="pw_note_lbl">Payment note</span><span class="pm-wire-value" id="pw-note">—</span></div>
+        </div>
+        <p class="pm-wire-notice" data-i18n-html="pm_wire_notice">
+          ⚠️ Include the booking reference exactly as shown in the payment description. Transfers without a reference cannot be matched to your booking.<br><br>
+          📸 Once sent, please share your payment screenshot with us via
+          <a href="https://wa.me/380637189188" target="_blank" rel="noopener" style="color:var(--gold)">WhatsApp</a> or
+          <a href="https://t.me/lustforlifeodessa" target="_blank" rel="noopener" style="color:var(--gold)">Telegram</a> — this helps us confirm your booking much faster.<br><br>
+          🔒 Your room is held for <strong>48 hours</strong> while we verify the transfer. Click below once you have sent it.
+        </p>
+        <button class="pm-wire-sent-btn" onclick="pmWireConfirm()" data-i18n="pm_wire_sent">✓ &nbsp;I've sent the transfer</button>
+      </div>
+
+      <!-- STEP 4: Processing spinner -->
+      <div class="pm-step" id="pm-step-processing">
+        <div class="pm-spinner-wrap">
+          <div class="pm-spinner"></div>
+          <p class="pm-spinner-text" data-i18n="pm_confirming">Confirming payment…</p>
+        </div>
+      </div>
+
+      <!-- STEP 5: Success (shown briefly before redirect to thank-you.html) -->
+      <div class="pm-step" id="pm-step-success">
+        <div class="pm-success-wrap">
+          <div class="pm-success-icon">✦</div>
+          <h3 class="pm-success-title" data-i18n="pm_success_title">Booking Confirmed!</h3>
+          <p class="pm-success-sub" data-i18n="pm_redirecting_short">Redirecting…</p>
+        </div>
+      </div>
+
+      <!-- STEP 6: Wire pending -->
+      <div class="pm-step" id="pm-step-wire-pending">
+        <div class="pm-wire-pending-wrap">
+          <div class="pm-wire-pending-icon">🏦</div>
+          <h3 class="pm-wire-pending-title" data-i18n="pm_wire_pending_title">Transfer Noted</h3>
+          <p class="pm-wire-pending-sub">
+            Thank you — we've received your notice. We will verify the transfer within 1–2 business days and email you a confirmation.<br><br>
+            Your booking reference: <strong id="pm-wire-pending-ref">—</strong>
+          </p>
+          <button class="pm-success-close" onclick="closePaymentModal()" data-i18n="pm_close">Close</button>
+        </div>
+      </div>
+
+      <!-- STEP 7: Error -->
+      <div class="pm-step" id="pm-step-error">
+        <div class="pm-error-wrap">
+          <div class="pm-error-icon">✕</div>
+          <h3 class="pm-error-title" data-i18n="pm_error_title">Payment Failed</h3>
+          <p class="pm-error-sub" id="pm-error-msg">Something went wrong. Please try again.</p>
+          <button class="pm-error-retry" onclick="pmRetry()" data-i18n="pm_retry">Try Again</button>
+        </div>
+      </div>
+
+    </div><!-- /.pm-body -->
+  </div><!-- /.payment-modal -->
+</div><!-- /#paymentOverlay -->
+</body>
+</html>

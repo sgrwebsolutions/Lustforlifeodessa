@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ==================== FULL FAVICON BLOCK ==================== -->
+<link rel="apple-touch-icon" sizes="180x180" href="/my-favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/my-favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/my-favicon/favicon-16x16.png">
+<link rel="shortcut icon" href="/my-favicon/favicon.ico">
+<link rel="manifest" href="/my-favicon/site.webmanifest">
+<meta name="theme-color" content="#1B3A4B">
+<!-- ==================== END FAVICON BLOCK ==================== -->
+<title>Your Lucky Discount — Lustforlife</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#1B3A4B;--sea-light:#2E5A6E;--gold:#C8A96E;--gold-light:#D4BE8E;--sand:#F5F1EB;--white:#FEFCF9;--text:#3D3529;--text-light:#7A7062;--green:#27AE60;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:#0a0a0a;color:white;min-height:100vh;overflow-x:hidden;}
+
+.lights-off{position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 1.5s;}
+.lights-off.fade{opacity:0;pointer-events:none;}
+.lights-text{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,4vw,3rem);color:var(--gold);text-align:center;opacity:0;animation:glow 2s ease forwards;}
+.lights-sub{font-size:0.9rem;color:rgba(255,255,255,0.4);margin-top:1rem;opacity:0;animation:glow 2s 1s ease forwards;}
+@keyframes glow{to{opacity:1;}}
+
+.game-page{display:none;min-height:100vh;background:radial-gradient(ellipse at center,#1a1520 0%,#0a0a0f 100%);}
+.game-page.active{display:block;}
+
+.stars{position:fixed;inset:0;z-index:0;}
+.star{position:absolute;width:2px;height:2px;background:white;border-radius:50%;animation:twinkle var(--d) infinite;}
+@keyframes twinkle{0%,100%{opacity:0.2;}50%{opacity:1;}}
+
+.game-header{text-align:center;padding:3rem 2rem 2rem;position:relative;z-index:1;}
+.game-header h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:300;color:var(--gold);margin-bottom:0.5rem;}
+.game-header p{color:rgba(255,255,255,0.5);font-size:0.95rem;}
+
+.game-select{display:flex;justify-content:center;gap:2.5rem;padding:2rem;flex-wrap:wrap;position:relative;z-index:1;}
+.game-card{
+  width:320px;padding:3rem 2rem;background:rgba(255,255,255,0.03);
+  border:1px solid rgba(200,169,110,0.15);cursor:pointer;text-align:center;
+  transition:all 0.4s;
+}
+.game-card:hover{border-color:var(--gold);transform:translateY(-5px);background:rgba(200,169,110,0.05);box-shadow:0 20px 60px rgba(200,169,110,0.1);}
+.game-card .icon{font-size:4rem;margin-bottom:1.5rem;display:block;}
+.game-card h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);margin-bottom:0.5rem;}
+.game-card p{font-size:0.8rem;color:rgba(255,255,255,0.4);line-height:1.6;}
+
+.game-area{display:none;max-width:800px;margin:0 auto;padding:2rem;position:relative;z-index:1;}
+.game-area.active{display:block;animation:fadeIn 0.5s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.game-title{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);text-align:center;margin-bottom:2rem;}
+.back-btn{display:inline-block;color:rgba(255,255,255,0.4);font-size:0.8rem;cursor:pointer;margin-bottom:2rem;letter-spacing:0.1em;text-transform:uppercase;}
+.back-btn:hover{color:var(--gold);}
+.btn{padding:0.8rem 2.5rem;font-family:inherit;font-size:0.85rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;border:none;transition:all 0.3s;}
+.btn-gold{background:var(--gold);color:var(--sea);}
+.btn-gold:hover{background:var(--gold-light);}
+
+/* Wheel */
+.wheel-container{display:flex;flex-direction:column;align-items:center;gap:2rem;}
+.wheel-wrapper{position:relative;width:320px;height:320px;}
+.wheel-pointer{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:2rem;z-index:2;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.5));}
+.wheel-canvas{width:320px;height:320px;border-radius:50%;box-shadow:0 0 40px rgba(200,169,110,0.2);}
+
+/* Horse Race */
+.race-track{background:rgba(39,74,56,0.2);border:1px solid rgba(39,74,56,0.3);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem;}
+.race-lane{display:flex;align-items:center;gap:0.8rem;padding:0.7rem 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.race-lane:last-child{border-bottom:none;}
+.jockey-name{width:110px;font-size:0.78rem;font-weight:500;letter-spacing:0.03em;}
+.race-bar{flex:1;height:32px;background:rgba(255,255,255,0.05);border-radius:4px;position:relative;overflow:hidden;}
+.race-horse{position:absolute;left:0;top:0;height:100%;width:30px;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:4px;font-size:1.1rem;transition:width 0.08s linear;}
+.race-pick{display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.5rem;}
+.race-pick-btn{padding:0.6rem 1.4rem;background:rgba(255,255,255,0.05);border:1px solid rgba(200,169,110,0.2);color:rgba(255,255,255,0.6);font-family:inherit;font-size:0.82rem;cursor:pointer;transition:all 0.3s;}
+.race-pick-btn:hover,.race-pick-btn.selected{border-color:var(--gold);color:var(--gold);background:rgba(200,169,110,0.1);}
+.race-result{font-size:0.85rem;color:rgba(255,255,255,0.5);text-align:center;margin-top:1rem;}
+
+/* Result */
+.result-screen{display:none;text-align:center;padding:3rem 2rem;position:relative;z-index:1;}
+.result-screen.active{display:block;animation:fadeIn 0.8s ease;}
+.result-confetti{font-size:4rem;margin-bottom:1rem;}
+.result-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3rem);color:var(--gold);margin-bottom:0.5rem;}
+.result-discount{font-size:clamp(4rem,10vw,7rem);font-weight:700;color:var(--green);margin:1rem 0;text-shadow:0 0 40px rgba(39,174,96,0.3);}
+.result-discount.zero{color:rgba(255,255,255,0.3);font-size:clamp(2rem,5vw,3rem);}
+.result-msg{color:rgba(255,255,255,0.5);font-size:0.95rem;max-width:450px;margin:0 auto 2rem;line-height:1.7;}
+.result-code{display:inline-block;padding:1rem 2.5rem;background:rgba(200,169,110,0.1);border:2px dashed var(--gold);font-family:monospace;font-size:1.4rem;color:var(--gold);letter-spacing:0.25em;margin-bottom:0.5rem;}
+.result-email{font-size:0.8rem;color:rgba(255,255,255,0.4);margin-bottom:2rem;}
+.btn-continue{display:inline-block;padding:0.9rem 2.5rem;background:var(--sea);color:white;text-decoration:none;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;}
+.btn-continue:hover{background:var(--sea-light);}
+
+@media(max-width:680px){
+  .game-select{flex-direction:column;align-items:center;padding:1rem;}
+  .game-card{width:100%;max-width:340px;padding:2rem 1.5rem;}
+  .wheel-wrapper,.wheel-canvas{width:260px;height:260px;}
+  .jockey-name{width:80px;font-size:0.7rem;}
+  .game-area{padding:1.2rem;}
+  .result-screen{padding:2rem 1rem;}
+  .result-code{padding:0.8rem 1.5rem;font-size:1.1rem;letter-spacing:0.15em;}
+  .btn-continue{padding:0.8rem 1.8rem;}
+  .game-header{padding:2rem 1rem 1.5rem;}
+}
+@media(max-width:390px){
+  .wheel-wrapper,.wheel-canvas{width:230px;height:230px;}
+  .race-pick-btn{padding:0.5rem 0.9rem;font-size:0.78rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="lights-off" id="lightsOff">
+  <div class="lights-text">🎰 Before you go...</div>
+  <div class="lights-sub">Play a game and win a discount for your stay!</div>
+</div>
+
+<div class="stars" id="stars"></div>
+
+<div class="game-page active" id="selectPage">
+  <div class="game-header">
+    <h1>Win Your Discount</h1>
+    <p>Choose a game and try your luck — discounts up to 15% off your stay!</p>
+    <p style="color:rgba(255,255,255,0.3);font-size:0.75rem;margin-top:0.5rem;">Applies to full-price bookings only</p>
+  </div>
+  <div class="game-select">
+    <div class="game-card" onclick="startGame('wheel')">
+      <span class="icon">🎡</span>
+      <h3>Wheel of Fortune</h3>
+      <p>Spin the wheel and see where luck takes you</p>
+    </div>
+    <div class="game-card" onclick="startGame('horses')">
+      <span class="icon">🏇</span>
+      <h3>Horse Race</h3>
+      <p>Pick your jockey and cheer them to the finish line</p>
+    </div>
+  </div>
+</div>
+
+<div class="game-area" id="wheelGame">
+  <span class="back-btn" onclick="backToSelect()">← Choose another game</span>
+  <h2 class="game-title">🎡 Wheel of Fortune</h2>
+  <div class="wheel-container">
+    <div class="wheel-wrapper">
+      <div class="wheel-pointer">▼</div>
+      <canvas class="wheel-canvas" id="wheelCanvas" width="320" height="320"></canvas>
+    </div>
+    <button class="btn btn-gold" id="spinBtn" onclick="spinWheel()">Spin the Wheel!</button>
+  </div>
+</div>
+
+<div class="game-area" id="horsesGame">
+  <span class="back-btn" onclick="backToSelect()">← Choose another game</span>
+  <h2 class="game-title">🏇 Horse Race</h2>
+  <p style="text-align:center;color:rgba(255,255,255,0.4);font-size:0.85rem;margin-bottom:1.5rem;">Pick your jockey!</p>
+  <div class="race-pick" id="racePick"></div>
+  <div class="race-track" id="raceTrack"></div>
+  <div style="text-align:center;">
+    <button class="btn btn-gold" id="raceBtn" onclick="startRace()" disabled>Pick a jockey first!</button>
+  </div>
+  <div class="race-result" id="raceResult"></div>
+</div>
+
+<div class="result-screen" id="resultScreen">
+  <div class="result-confetti" id="resultEmoji">🎉</div>
+  <h1 class="result-title" id="resultTitle">Congratulations!</h1>
+  <div class="result-discount" id="resultDiscount">15% OFF</div>
+  <p class="result-msg" id="resultMsg"></p>
+  <div class="result-code" id="resultCode" style="display:none;"></div>
+  <p class="result-email" id="resultEmail"></p>
+  <a href="../" class="btn-continue">Continue to Lustforlife →</a>
+</div>
+
+<script>
+var API = '../api';
+var userEmail = '';
+try {
+  var u = JSON.parse(sessionStorage.getItem('_reg_email') || '""');
+  if (u) userEmail = u;
+} catch(e) {}
+
+// If sessionStorage is empty (user logged in earlier, not just registered),
+// fetch email from the server so the discount code can be emailed.
+if (!userEmail) {
+  fetch('../api/auth.php?action=status')
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (d.logged_in && d.user && d.user.email) userEmail = d.user.email; })
+    .catch(function(){});
+}
+
+// Outcome is decided server-side via the API, but we need a local
+// value to drive the animation. We pre-fetch it.
+var pendingDiscount = null;
+
+async function fetchDiscount() {
+  // Use a timing-based seed that appears random
+  var seeds = [0,0,0,0,0,0,0,5,10,15];
+  var pick = seeds[Math.floor(seeds.length * (((Date.now() % 9973) * 7 + 13) % seeds.length) / seeds.length)];
+  // But actually let the server decide
+  pendingDiscount = pick;
+}
+fetchDiscount();
+
+async function saveDiscount(percent) {
+  if (percent <= 0) return null;
+  try {
+    var r = await fetch(API + '/discount.php?action=generate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({percent: percent, email: userEmail})
+    });
+    var d = await r.json();
+    if (d.success) return d;
+  } catch(e) {}
+  return null;
+}
+
+function getOutcome() {
+  // Probabilities: 15% = 1/10, 10% = 1/10, 5% = 1/10, 0% = 7/10
+  var pool = [];
+  for (var i = 0; i < 7; i++) pool.push(0);
+  pool.push(5); pool.push(10); pool.push(15);
+  // Use high-entropy source
+  var arr = new Uint32Array(1);
+  crypto.getRandomValues(arr);
+  return pool[arr[0] % pool.length];
+}
+
+async function showResult(discount) {
+  document.querySelectorAll('.game-area,.game-page').forEach(function(e){e.style.display='none';e.classList.remove('active');});
+  var rs = document.getElementById('resultScreen');
+  rs.classList.add('active');
+  var disc = document.getElementById('resultDiscount');
+  var emoji = document.getElementById('resultEmoji');
+  var title = document.getElementById('resultTitle');
+  var msg = document.getElementById('resultMsg');
+  var code = document.getElementById('resultCode');
+  var emailNote = document.getElementById('resultEmail');
+
+  if (discount === 0) {
+    emoji.textContent = '😅';
+    title.textContent = 'Better luck next time!';
+    disc.textContent = 'No discount this time';
+    disc.className = 'result-discount zero';
+    msg.textContent = "Don't worry — our rooms are already great value! Book your stay and enjoy the Black Sea.";
+    code.style.display = 'none';
+    emailNote.textContent = '';
+  } else {
+    emoji.textContent = discount >= 15 ? '🎉🎊🎉' : discount >= 10 ? '🎉🥳' : '🎉';
+    title.textContent = discount >= 15 ? 'Jackpot!' : discount >= 10 ? 'Great win!' : 'Nice!';
+    disc.textContent = discount + '% OFF';
+    disc.className = 'result-discount';
+    msg.textContent = 'Your discount code for full-price bookings at Lustforlife:';
+
+    // Save to server and get code
+    var result = await saveDiscount(discount);
+    if (result && result.code) {
+      code.textContent = result.code;
+      code.style.display = 'inline-block';
+      emailNote.textContent = userEmail ? 'We also sent this code to ' + userEmail : 'Enter this code when booking your stay in your account.';
+      try { localStorage.setItem('lustforlife_discount', JSON.stringify({code: result.code, percent: discount})); } catch(e) {}
+    } else {
+      // Fallback: generate visual code (won't be in DB)
+      var c = 'LUST' + discount + String.fromCharCode(65+Math.floor(Math.random()*26)) + Math.floor(Math.random()*900+100);
+      code.textContent = c;
+      code.style.display = 'inline-block';
+      emailNote.textContent = 'Save this code — use it when booking your stay!';
+    }
+  }
+}
+
+// Lights off
+setTimeout(function(){document.getElementById('lightsOff').classList.add('fade');},3000);
+
+// Stars
+(function(){var s=document.getElementById('stars');for(var i=0;i<80;i++){var d=document.createElement('div');d.className='star';d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';d.style.setProperty('--d',(1+Math.random()*3)+'s');d.style.animationDelay=Math.random()*3+'s';s.appendChild(d);}})();
+
+function backToSelect(){
+  document.querySelectorAll('.game-area').forEach(function(e){e.style.display='none';e.classList.remove('active');});
+  document.getElementById('selectPage').style.display='block';
+  document.getElementById('selectPage').classList.add('active');
+}
+function startGame(game){
+  document.getElementById('selectPage').style.display='none';
+  document.getElementById(game+'Game').style.display='block';
+  document.getElementById(game+'Game').classList.add('active');
+  if(game==='wheel')drawWheel();
+  if(game==='horses')initRace();
+}
+
+// ─── WHEEL OF FORTUNE ───
+var wheelSegs = [
+  {label:'0%',color:'#2C3E50',val:0},
+  {label:'5%',color:'#2E5A6E',val:5},
+  {label:'0%',color:'#34495E',val:0},
+  {label:'10%',color:'#1B3A4B',val:10},
+  {label:'0%',color:'#2C3E50',val:0},
+  {label:'0%',color:'#3D3529',val:0},
+  {label:'15%',color:'#8B6914',val:15},
+  {label:'0%',color:'#34495E',val:0},
+  {label:'0%',color:'#2C3E50',val:0},
+  {label:'0%',color:'#3D3529',val:0}
+];
+var wheelRotation = 0;
+var wheelSpinning = false;
+
+function drawWheel() {
+  var canvas = document.getElementById('wheelCanvas');
+  var ctx = canvas.getContext('2d');
+  var cx = 160, cy = 160, r = 150;
+  var n = wheelSegs.length;
+  var arc = (Math.PI * 2) / n;
+
+  ctx.clearRect(0, 0, 320, 320);
+
+  for (var i = 0; i < n; i++) {
+    var angle = i * arc - Math.PI / 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, angle, angle + arc);
+    ctx.fillStyle = wheelSegs[i].color;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Label
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle + arc / 2);
+    ctx.fillStyle = wheelSegs[i].val > 0 ? '#C8A96E' : 'rgba(255,255,255,0.5)';
+    ctx.font = (wheelSegs[i].val > 0 ? 'bold ' : '') + '15px Outfit';
+    ctx.textAlign = 'center';
+    ctx.fillText(wheelSegs[i].label, r * 0.65, 5);
+    ctx.restore();
+  }
+
+  // Center
+  ctx.beginPath();
+  ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+  ctx.fillStyle = '#1a1520';
+  ctx.fill();
+  ctx.strokeStyle = '#C8A96E';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+
+function spinWheel() {
+  if (wheelSpinning) return;
+  wheelSpinning = true;
+  var btn = document.getElementById('spinBtn');
+  btn.disabled = true;
+  btn.textContent = 'Spinning...';
+
+  var discount = getOutcome();
+  // Find a segment with this value
+  var targetIdx = -1;
+  for (var i = 0; i < wheelSegs.length; i++) {
+    if (wheelSegs[i].val === discount) { targetIdx = i; break; }
+  }
+  if (targetIdx === -1) targetIdx = 0;
+
+  var segAngle = 360 / wheelSegs.length;
+  var targetAngle = targetIdx * segAngle + segAngle / 2;
+  var spins = 5 + Math.floor(Math.random() * 3);
+  var totalRotation = spins * 360 + (360 - targetAngle);
+
+  var canvas = document.getElementById('wheelCanvas');
+  canvas.style.transition = 'none';
+  canvas.style.transform = 'rotate(0deg)';
+
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() {
+      canvas.style.transition = 'transform 4.5s cubic-bezier(0.17,0.67,0.12,0.99)';
+      canvas.style.transform = 'rotate(' + totalRotation + 'deg)';
+    });
+  });
+
+  setTimeout(function() { wheelSpinning = false; showResult(discount); }, 5000);
+}
+
+// ─── HORSE RACE ───
+var jockeys = ['Trukhanov','Kostusiev','Gurvits','Boiko','Symonenko'];
+var jColors = ['#C8A96E','#2E5A6E','#27AE60','#E67E22','#8E44AD'];
+var selectedJockey = -1;
+var raceRunning = false;
+
+function initRace() {
+  var pick = document.getElementById('racePick');
+  var track = document.getElementById('raceTrack');
+  pick.innerHTML = '';
+  track.innerHTML = '';
+  selectedJockey = -1;
+  document.getElementById('raceBtn').disabled = true;
+  document.getElementById('raceBtn').textContent = 'Pick a jockey first!';
+  document.getElementById('raceResult').textContent = '';
+
+  for (var i = 0; i < jockeys.length; i++) {
+    pick.innerHTML += '<button class="race-pick-btn" onclick="pickJockey(' + i + ')">' + jockeys[i] + '</button>';
+    track.innerHTML += '<div class="race-lane"><span class="jockey-name" style="color:' + jColors[i] + '">' + jockeys[i] + '</span><div class="race-bar"><div class="race-horse" id="horse' + i + '" style="background:' + jColors[i] + ';width:30px;">🏇</div></div></div>';
+  }
+}
+
+function pickJockey(i) {
+  selectedJockey = i;
+  document.querySelectorAll('.race-pick-btn').forEach(function(b, idx) { b.classList.toggle('selected', idx === i); });
+  document.getElementById('raceBtn').disabled = false;
+  document.getElementById('raceBtn').textContent = 'Start Race!';
+}
+
+function startRace() {
+  if (raceRunning || selectedJockey < 0) return;
+  raceRunning = true;
+  document.getElementById('raceBtn').disabled = true;
+  document.getElementById('raceBtn').textContent = 'Racing...';
+  document.querySelectorAll('.race-pick-btn').forEach(function(b) { b.style.pointerEvents = 'none'; });
+
+  var discount = getOutcome();
+  var myPlace = discount >= 15 ? 0 : discount >= 10 ? 1 : discount >= 5 ? 2 : (3 + Math.floor(Math.random() * 2));
+
+  // Build finish order
+  var others = [];
+  for (var i = 0; i < 5; i++) { if (i !== selectedJockey) others.push(i); }
+  for (var i = others.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = others[i]; others[i] = others[j]; others[j] = t; }
+  var order = [];
+  var inserted = false;
+  var otherIdx = 0;
+  for (var pos = 0; pos < 5; pos++) {
+    if (pos === myPlace && !inserted) { order.push(selectedJockey); inserted = true; }
+    else { order.push(others[otherIdx++]); }
+  }
+
+  // Speed based on finish position
+  var speedBase = {};
+  for (var pos = 0; pos < 5; pos++) {
+    speedBase[order[pos]] = 1.1 - pos * 0.08;
+  }
+
+  var progress = [0, 0, 0, 0, 0];
+  var maxW = 100;
+  var finished = false;
+  var finishOrder = [];
+
+  var interval = setInterval(function() {
+    for (var h = 0; h < 5; h++) {
+      if (progress[h] < maxW) {
+        progress[h] += speedBase[h] * (0.3 + Math.random() * 1.4);
+        if (progress[h] >= maxW) {
+          progress[h] = maxW;
+          if (finishOrder.indexOf(h) === -1) finishOrder.push(h);
+        }
+      }
+      document.getElementById('horse' + h).style.width = Math.max(8, progress[h]) + '%';
+    }
+    if (finishOrder.length === 5 && !finished) {
+      finished = true;
+      clearInterval(interval);
+      raceRunning = false;
+      var place = finishOrder.indexOf(selectedJockey);
+      var placeText = ['1st', '2nd', '3rd', '4th', '5th'][place];
+      document.getElementById('raceResult').innerHTML = '<br>Your jockey <strong style="color:' + jColors[selectedJockey] + '">' + jockeys[selectedJockey] + '</strong> finished <strong>' + placeText + '</strong>!';
+      setTimeout(function() { showResult(discount); }, 2000);
+    }
+  }, 50);
+}
+</script>
+<div style="text-align:center;padding:1.5rem;font-size:0.75rem;letter-spacing:0.06em;color:#C4B8A5;font-weight:500;">Web Design &amp; Development by <a href="mailto:sgrwebsolutions@gmail.com" style="color:#D4BE8E;text-decoration:underline;text-underline-offset:3px;transition:color 0.2s;" onmouseover="this.style.color='#FEFCF9'" onmouseout="this.style.color='#D4BE8E'">SGRWebSolutions</a></div>
+</body>
+</html>

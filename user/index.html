@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<!-- ==================== FULL FAVICON BLOCK ==================== -->
+<link rel="apple-touch-icon" sizes="180x180" href="/my-favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/my-favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/my-favicon/favicon-16x16.png">
+<link rel="shortcut icon" href="/my-favicon/favicon.ico">
+<link rel="manifest" href="/my-favicon/site.webmanifest">
+<meta name="theme-color" content="#1B3A4B">
+<!-- ==================== END FAVICON BLOCK ==================== -->
+<title>Lustforlife Account</title></head>
+<body>
+<script>
+// Check if logged in, redirect accordingly
+fetch('../api/auth.php?action=status')
+  .then(r => r.json())
+  .then(d => {
+    if (d.logged_in) {
+      window.location.href = 'account.html';
+    } else {
+      window.location.href = '../';
+    }
+  })
+  .catch(() => { window.location.href = '../'; });
+</script>
+</body>
+</html>

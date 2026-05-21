@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T3KSWL1WJD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T3KSWL1WJD');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ==================== FULL FAVICON BLOCK ==================== -->
+<link rel="apple-touch-icon" sizes="180x180" href="/my-favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/my-favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/my-favicon/favicon-16x16.png">
+<link rel="shortcut icon" href="/my-favicon/favicon.ico">
+<link rel="manifest" href="/my-favicon/site.webmanifest">
+<meta name="theme-color" content="#1B3A4B">
+<!-- ==================== END FAVICON BLOCK ==================== -->
+<title>Reset Password — Lustforlife</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#1B3A4B;--sea-light:#2E5A6E;--gold:#C8A96E;--sand:#F5F1EB;--sand-dark:#C4B8A5;--white:#FEFCF9;--text:#3D3529;--text-light:#7A7062;--red:#C0392B;--green:#27AE60;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--sand);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+.topbar{background:var(--sea);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+.topbar a.logo{color:var(--gold);text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:1.4rem;}
+.lang-row{display:flex;gap:0.55rem;align-items:center;}
+.plang{font-size:0.65rem;letter-spacing:0.1em;color:rgba(255,255,255,0.4);cursor:pointer;text-decoration:none;transition:color 0.2s;}
+.plang:hover{color:rgba(255,255,255,0.75);}
+.page-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem;}
+.card{background:var(--white);padding:2.5rem;max-width:420px;width:100%;box-shadow:0 2px 15px rgba(0,0,0,0.05);}
+h1{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--sea);margin-bottom:0.5rem;text-align:center;}
+.sub{color:var(--text-light);font-size:0.85rem;text-align:center;margin-bottom:2rem;}
+.fg{margin-bottom:1.2rem;}
+.fg label{display:block;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-light);margin-bottom:0.4rem;}
+.fg input{width:100%;padding:0.75rem 0.9rem;border:1px solid var(--sand-dark);font-family:inherit;font-size:0.85rem;outline:none;}
+.fg input:focus{border-color:var(--sea);}
+.btn{width:100%;padding:0.9rem;background:var(--sea);color:white;border:none;font-family:inherit;font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;}
+.btn:hover{background:var(--sea-light);}
+.msg{padding:0.7rem 1rem;font-size:0.8rem;margin-bottom:1rem;display:none;border-left:3px solid;}
+.msg.ok{background:#E8F5E9;color:var(--green);border-color:var(--green);display:block;}
+.msg.err{background:#FFEBEE;color:var(--red);border-color:var(--red);display:block;}
+a.link{display:inline-block;margin-top:1.2rem;font-size:0.85rem;color:var(--sea);text-decoration:none;border-bottom:1px solid var(--gold);}
+@media(max-width:480px){
+  .card{padding:2rem 1.2rem;}
+  body{padding:1rem;}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../" class="logo">Lustforlife</a>
+  <div class="lang-row">
+    <a onclick="setPageLang('en')" class="plang" id="pl-en">EN</a>
+    <a onclick="setPageLang('ua')" class="plang" id="pl-ua">UA</a>
+    <a onclick="setPageLang('od')" class="plang" id="pl-od">ОД</a>
+    <a onclick="setPageLang('fr')" class="plang" id="pl-fr">FR</a>
+    <a onclick="setPageLang('nl')" class="plang" id="pl-nl">NL</a>
+  </div>
+</div>
+<div class="page-body">
+<div class="card">
+  <h1 data-i18n="res_title">Set New Password</h1>
+  <p class="sub" data-i18n="res_sub">Enter your new password below.</p>
+  <div id="msg" class="msg"></div>
+  <div class="fg"><label data-i18n="lbl_pass">New Password</label><input type="password" id="pass1" data-i18n-ph="ph_pass" placeholder="Min. 6 characters"></div>
+  <div class="fg"><label data-i18n="lbl_pass2">Confirm Password</label><input type="password" id="pass2" data-i18n-ph="ph_pass2" placeholder="Re-enter password"></div>
+  <button class="btn" onclick="resetPass()" data-i18n="btn_reset">Reset Password</button>
+  <a href="../" class="link" data-i18n="btn_back">← Back to website</a>
+</div>
+</div>
+<script>
+async function resetPass() {
+  const token = new URLSearchParams(window.location.search).get('token');
+  const pass = document.getElementById('pass1').value;
+  const pass2 = document.getElementById('pass2').value;
+  const msg = document.getElementById('msg');
+
+  if (!token) { msg.className='msg err'; msg.textContent=tr('err_inv_link'); return; }
+  if (pass.length < 6) { msg.className='msg err'; msg.textContent=tr('err_pass_len'); return; }
+  if (pass !== pass2) { msg.className='msg err'; msg.textContent=tr('err_pass_match'); return; }
+
+  try {
+    const r = await fetch('../api/auth.php?action=reset_password', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({token, password:pass, password_confirm:pass2})
+    });
+    const d = await r.json();
+    if (d.success) { msg.className='msg ok'; msg.textContent=tr('ok_reset'); }
+    else { msg.className='msg err'; msg.textContent=d.error; }
+  } catch(e) { msg.className='msg err'; msg.textContent=tr('err_conn'); }
+}
+document.getElementById('pass2').addEventListener('keyup',e=>{if(e.key==='Enter')resetPass();});
+
+var _resLang = 'en';
+var T_RES = {
+  en: {
+    res_title:'Set New Password', res_sub:'Enter your new password below.',
+    lbl_pass:'New Password', ph_pass:'Min. 6 characters',
+    lbl_pass2:'Confirm Password', ph_pass2:'Re-enter password',
+    btn_reset:'Reset Password', btn_back:'← Back to website',
+    err_inv_link:'Invalid reset link.',
+    err_pass_len:'Password must be at least 6 characters.',
+    err_pass_match:'Passwords do not match.',
+    ok_reset:'Password reset! You can now log in.',
+    err_conn:'Connection error.'
+  },
+  ua: {
+    res_title:'Новий пароль', res_sub:'Введіть новий пароль нижче.',
+    lbl_pass:'Новий пароль', ph_pass:'Мін. 6 символів',
+    lbl_pass2:'Підтвердіть пароль', ph_pass2:'Повторіть пароль',
+    btn_reset:'Скинути пароль', btn_back:'← Назад на сайт',
+    err_inv_link:'Недійсне посилання для скидання.',
+    err_pass_len:'Пароль повинен містити мінімум 6 символів.',
+    err_pass_match:'Паролі не співпадають.',
+    ok_reset:'Пароль змінено! Тепер можете увійти.',
+    err_conn:'Помилка з\'єднання.'
+  },
+  od: {
+    res_title:'Новий пароль', res_sub:'Введіть новий пароль.',
+    lbl_pass:'Новий пароль', ph_pass:'Від 6 символів',
+    lbl_pass2:'Підтвердіть пароль', ph_pass2:'Ще раз пароль',
+    btn_reset:'Змінити пароль', btn_back:'← Назад на сайт',
+    err_inv_link:'Посилання не підходить.',
+    err_pass_len:'Пароль від 6 символів.',
+    err_pass_match:'Паролі не однакові.',
+    ok_reset:'Пароль змінено! Тепер входьте.',
+    err_conn:'Помилка з\'єднання.'
+  },
+  fr: {
+    res_title:'Nouveau mot de passe', res_sub:'Entrez votre nouveau mot de passe ci-dessous.',
+    lbl_pass:'Nouveau mot de passe', ph_pass:'Min. 6 caractères',
+    lbl_pass2:'Confirmer le mot de passe', ph_pass2:'Resaisissez le mot de passe',
+    btn_reset:'Réinitialiser', btn_back:'← Retour au site',
+    err_inv_link:'Lien de réinitialisation invalide.',
+    err_pass_len:'Le mot de passe doit contenir au moins 6 caractères.',
+    err_pass_match:'Les mots de passe ne correspondent pas.',
+    ok_reset:'Mot de passe réinitialisé ! Vous pouvez maintenant vous connecter.',
+    err_conn:'Erreur de connexion.'
+  },
+  nl: {
+    res_title:'Nieuw wachtwoord instellen', res_sub:'Voer hieronder uw nieuwe wachtwoord in.',
+    lbl_pass:'Nieuw wachtwoord', ph_pass:'Min. 6 tekens',
+    lbl_pass2:'Bevestig wachtwoord', ph_pass2:'Herhaal wachtwoord',
+    btn_reset:'Wachtwoord instellen', btn_back:'← Terug naar website',
+    err_inv_link:'Ongeldige resetlink.',
+    err_pass_len:'Wachtwoord moet minimaal 6 tekens bevatten.',
+    err_pass_match:'Wachtwoorden komen niet overeen.',
+    ok_reset:'Wachtwoord ingesteld! U kunt nu inloggen.',
+    err_conn:'Verbindingsfout.'
+  }
+};
+function tr(key) {
+  return (T_RES[_resLang] && T_RES[_resLang][key]) || (T_RES['en'] && T_RES['en'][key]) || key;
+}
+function setPageLang(lang) {
+  if (!T_RES[lang]) lang = 'en';
+  _resLang = lang;
+  try { localStorage.setItem('lfl_lang', lang); localStorage.setItem('lustforlife_lang', lang); } catch(e) {}
+  document.querySelectorAll('.plang').forEach(function(a) { a.style.color = 'rgba(255,255,255,0.4)'; });
+  var hl = document.getElementById('pl-' + lang);
+  if (hl) hl.style.color = '#C8A96E';
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var k = el.getAttribute('data-i18n'); if (tr(k) !== k) el.textContent = tr(k);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el) {
+    var k = el.getAttribute('data-i18n-ph'); if (tr(k) !== k) el.placeholder = tr(k);
+  });
+}
+function initPageLang() {
+  var lang = 'en';
+  try { lang = localStorage.getItem('lfl_lang') || localStorage.getItem('lustforlife_lang') || 'en'; } catch(e) {}
+  if (!T_RES[lang]) lang = 'en';
+  setPageLang(lang);
+}
+initPageLang();
+
+</script>
+</div>
+<div style="text-align:center;padding:1.5rem;font-size:0.75rem;letter-spacing:0.06em;color:#C4B8A5;font-weight:500;">Web Design &amp; Development by <a href="mailto:sgrwebsolutions@gmail.com" style="color:#D4BE8E;text-decoration:underline;text-underline-offset:3px;transition:color 0.2s;" onmouseover="this.style.color='#FEFCF9'" onmouseout="this.style.color='#D4BE8E'">SGRWebSolutions</a></div>
+</body>
+</html>

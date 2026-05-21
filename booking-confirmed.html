@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) — GA4 + Google Ads (fires after confirmed via API) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T3KSWL1WJD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T3KSWL1WJD');
+  gtag('config', 'AW-18006989631');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ==================== FULL FAVICON BLOCK ==================== -->
+<link rel="apple-touch-icon" sizes="180x180" href="/my-favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/my-favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/my-favicon/favicon-16x16.png">
+<link rel="shortcut icon" href="/my-favicon/favicon.ico">
+<link rel="manifest" href="/my-favicon/site.webmanifest">
+<meta name="theme-color" content="#1B3A4B">
+<!-- ==================== END FAVICON BLOCK ==================== -->
+<title>Booking Confirmed — Lustforlife Hotel</title>
+<meta name="description" content="Your booking at Lustforlife Hotel is confirmed. We look forward to welcoming you to the Black Sea.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.lustforlifeodessa.com/booking-confirmed.html">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #E8DFD0;
+    --sand-light: #F5F1EB;
+    --sand-dark: #C4B8A5;
+    --sea: #1B3A4B;
+    --sea-light: #2E5A6E;
+    --sea-bright: #4A90A4;
+    --gold: #C8A96E;
+    --gold-light: #D4BE8E;
+    --white: #FEFCF9;
+    --warm-black: #1A1612;
+    --text: #3D3529;
+    --text-light: #7A7062;
+    --green: #27AE60;
+    --red: #C0392B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  /* ── Shared body — dark sea background ──────────────────────────────── */
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--sea);
+    color: var(--sand);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 60% 30%, rgba(200,169,110,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(46,90,110,0.6) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -60px;
+    left: -10%;
+    width: 120%;
+    height: 220px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 220'%3E%3Cpath fill='rgba(46,90,110,0.18)' d='M0,160 C360,220 720,80 1440,160 L1440,220 L0,220 Z'/%3E%3Cpath fill='rgba(200,169,110,0.05)' d='M0,180 C480,120 960,200 1440,180 L1440,220 L0,220 Z'/%3E%3C/svg%3E") no-repeat bottom center;
+    background-size: cover;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Container ───────────────────────────────────────────────────────── */
+  .container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 3rem 2rem;
+    max-width: 660px;
+    width: 100%;
+    animation: fadeInUp 0.9s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Loading state ───────────────────────────────────────────────────── */
+  #stateLoading { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+  .spinner-ring {
+    width: 56px; height: 56px;
+    border: 2px solid rgba(200,169,110,0.2);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(232,223,208,0.5);
+  }
+
+  /* ── Processing state ────────────────────────────────────────────────── */
+  #stateProcessing { display: none; flex-direction: column; align-items: center; gap: 1.5rem; }
+  .processing-ref {
+    font-family: monospace;
+    font-size: 1.05rem;
+    color: var(--gold);
+    background: rgba(200,169,110,0.08);
+    border: 1px dashed rgba(200,169,110,0.3);
+    padding: 0.4rem 1.2rem;
+    letter-spacing: 0.06em;
+  }
+  .processing-note {
+    font-size: 0.85rem;
+    color: rgba(232,223,208,0.6);
+    line-height: 1.7;
+    max-width: 400px;
+    text-align: center;
+  }
+
+  /* ── Confirmed state ─────────────────────────────────────────────────── */
+  #stateConfirmed { display: none; }
+
+  /* Check animation */
+  .check-wrap {
+    width: 72px;
+    height: 72px;
+    border: 1px solid rgba(200,169,110,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2.2rem;
+    position: relative;
+  }
+  .check-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.12);
+  }
+  .check-wrap svg {
+    width: 30px;
+    height: 30px;
+    stroke: var(--gold);
+    stroke-width: 2.2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+    animation: drawCheck 0.7s ease 0.5s forwards;
+  }
+  @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+  .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-bottom: 0.3rem;
+  }
+
+  .divider {
+    width: 50px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(200,169,110,0.6), transparent);
+    margin: 1.4rem auto;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    font-weight: 300;
+    color: var(--sand);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+  h1 em { font-style: italic; color: var(--gold-light); }
+
+  .subtitle {
+    font-size: 0.6rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.8rem;
+  }
+
+  /* ── Message box ─────────────────────────────────────────────────────── */
+  .message {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,169,110,0.15);
+    padding: 1.8rem 2rem;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    color: rgba(232,223,208,0.75);
+    line-height: 1.75;
+    font-weight: 300;
+    text-align: left;
+  }
+  .message strong { color: var(--sand); font-weight: 500; }
+
+  /* ── Info row (room · dates · ref) ──────────────────────────────────── */
+  .info-row {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .info-item { text-align: center; }
+  .info-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+    display: block;
+  }
+  .info-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--sand);
+    font-weight: 400;
+  }
+
+  /* ── Booking detail table ────────────────────────────────────────────── */
+  .detail-block {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,169,110,0.12);
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.7rem 1.4rem;
+    border-bottom: 1px solid rgba(200,169,110,0.08);
+    font-size: 0.88rem;
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(200,169,110,0.7);
+    flex-shrink: 0;
+  }
+  .detail-value {
+    color: var(--sand);
+    font-weight: 400;
+    text-align: right;
+  }
+  .detail-total {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  /* ── Email note ──────────────────────────────────────────────────────── */
+  .email-note {
+    background: rgba(39,174,96,0.07);
+    border-left: 2px solid rgba(39,174,96,0.5);
+    padding: 0.85rem 1.2rem;
+    font-size: 0.82rem;
+    color: rgba(232,223,208,0.65);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    text-align: left;
+  }
+  .cancel-note {
+    background: rgba(200,169,110,0.07);
+    border-left: 2px solid rgba(200,169,110,0.4);
+    padding: 0.85rem 1.2rem;
+    font-size: 0.82rem;
+    color: rgba(232,223,208,0.55);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    text-align: left;
+  }
+  .cancel-note a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ── Social icons ────────────────────────────────────────────────────── */
+  .social-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+    margin-bottom: 2rem;
+  }
+  .social-row a {
+    display: flex;
+    align-items: center;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+  }
+  .social-row a:hover { opacity: 1; }
+  .social-row img { width: 20px; height: 20px; object-fit: contain; display: block; }
+
+  /* ── Buttons ─────────────────────────────────────────────────────────── */
+  .btn-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--sea);
+    font-weight: 500;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(200,169,110,0.25);
+  }
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid rgba(200,169,110,0.3);
+    color: var(--sand);
+    font-weight: 400;
+  }
+  .btn-secondary:hover {
+    border-color: rgba(200,169,110,0.7);
+    background: rgba(200,169,110,0.06);
+    transform: translateY(-2px);
+  }
+
+  .footer-note {
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(232,223,208,0.2);
+    margin-bottom: 0.75rem;
+  }
+
+  @media (max-width: 480px) {
+    .container { padding: 2.5rem 1.2rem; }
+    .message { padding: 1.4rem 1.2rem; }
+    .info-row { gap: 1.5rem; }
+    .btn { padding: 0.85rem 1.5rem; }
+    .detail-row { padding: 0.65rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ── Loading state ─────────────────────────────────────────── -->
+  <div id="stateLoading">
+    <div class="spinner-ring"></div>
+    <div class="loading-text">Confirming your booking…</div>
+  </div>
+
+  <!-- ── Processing state (webhook not yet received) ───────────── -->
+  <div id="stateProcessing">
+    <div class="spinner-ring"></div>
+    <div class="brand">Lustforlife</div>
+    <div class="loading-text" style="font-size:1rem;letter-spacing:0.05em;text-transform:none;color:rgba(232,223,208,0.7);">Payment is processing…</div>
+    <div class="processing-ref" id="procRef">—</div>
+    <div class="processing-note">
+      Your payment is being confirmed by Monobank.<br>
+      This usually takes a few seconds. Please don't close this page.
+    </div>
+  </div>
+
+  <!-- ── Confirmed state ───────────────────────────────────────── -->
+  <div id="stateConfirmed">
+
+    <div class="check-wrap">
+      <svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,7"/></svg>
+    </div>
+
+    <div class="brand">Lustforlife</div>
+    <div class="subtitle" id="conf-subtitle">Family Hotel · Black Sea</div>
+
+    <div class="divider"></div>
+
+    <h1 id="conf-heading">Booking <em>Confirmed</em></h1>
+
+    <div class="divider"></div>
+
+    <div class="message" id="conf-message">
+      Thank you for choosing <strong>Lustforlife</strong>.<br>
+      Your payment has been received and your reservation is confirmed. We look forward to welcoming you.
+    </div>
+
+    <!-- Info pills: Room · Dates · Ref -->
+    <div class="info-row">
+      <div class="info-item">
+        <span class="info-label">Room</span>
+        <span class="info-value" id="conf-room">—</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Dates</span>
+        <span class="info-value" id="conf-dates">—</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Reference</span>
+        <span class="info-value" id="conf-ref">—</span>
+      </div>
+    </div>
+
+    <!-- Detail block: full booking breakdown -->
+    <div class="detail-block" id="conf-detail">
+      <!-- filled by JS -->
+    </div>
+
+    <div class="email-note">
+      ✉️ &nbsp;A confirmation email with all details has been sent to your inbox.
+      Please check your spam folder if you don't see it within a few minutes.
+    </div>
+
+    <div class="cancel-note" id="conf-cancel-note">
+      Free cancellation up to 72 hours before check-in. See our <a href="/terms.html">Terms &amp; Refund Policy</a>.
+    </div>
+
+    <!-- Social icons -->
+    <div class="social-row">
+      <a href="https://www.instagram.com/lustforlife_hotel/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <img src="/my-favicon/instagram.png" alt="Instagram">
+      </a>
+      <a href="https://t.me/lustforlifeodessa" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+        <img src="/my-favicon/telegram.png" alt="Telegram">
+      </a>
+      <a href="https://wa.me/380637189188" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <img src="/my-favicon/whatsapp.png" alt="WhatsApp">
+      </a>
+      <a href="javascript:void(0)" aria-label="Viber">
+        <img src="/my-favicon/viber.png" alt="Viber">
+      </a>
+    </div>
+
+    <div class="btn-group">
+      <a href="/index.html" class="btn btn-primary" id="conf-btn-home">Back to Home</a>
+      <a href="/user/account.html" class="btn btn-secondary" id="conf-btn-account">My Bookings</a>
+    </div>
+
+    <div class="footer-note">Lustforlife &copy; <span id="yr"></span> &nbsp;·&nbsp; All rights reserved</div>
+    <div style="font-size:0.75rem;letter-spacing:0.08em;color:#C4B8A5;font-weight:500;margin-top:0.4rem;">
+      Web Design &amp; Development by
+      <a href="mailto:sgrwebsolutions@gmail.com" style="color:#D4BE8E;text-decoration:underline;text-underline-offset:3px;transition:color 0.2s;"
+         onmouseover="this.style.color='#FEFCF9'" onmouseout="this.style.color='#D4BE8E'">SGRWebSolutions</a>
+    </div>
+
+  </div><!-- /#stateConfirmed -->
+
+</div><!-- /.container -->
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+var ref      = new URLSearchParams(window.location.search).get('ref') || '';
+var maxPolls = 20;   // 20 × 2 s = 40 s max
+var polls    = 0;
+var pollTimer = null;
+var gaFired  = false;
+
+/* ── Helpers ──────────────────────────────────────────────────────── */
+function fmtDate(iso) {
+  if (!iso) return '—';
+  var d = new Date(iso + 'T12:00:00');
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+function getLang() {
+  try { var s = localStorage.getItem('lustforlife_lang') || localStorage.getItem('lfl_lang') || 'en'; return s; }
+  catch(e) { return 'en'; }
+}
+
+/* ── Show confirmed screen ────────────────────────────────────────── */
+function showConfirmed(data) {
+  document.getElementById('stateLoading').style.display   = 'none';
+  document.getElementById('stateProcessing').style.display = 'none';
+  document.getElementById('stateConfirmed').style.display  = 'block';
+
+  var nights   = data.nights || 1;
+  var nightStr = nights + ' night' + (nights !== 1 ? 's' : '');
+  var amount   = data.base_uah ? data.base_uah.toLocaleString() + ' ₴' : '—';
+  var refVal   = data.ref || ref;
+
+  /* Info pills */
+  document.getElementById('conf-room').textContent  = data.room_name || '—';
+  document.getElementById('conf-dates').textContent = (data.check_in && data.check_out)
+    ? fmtDate(data.check_in) + ' → ' + fmtDate(data.check_out) : '—';
+  document.getElementById('conf-ref').textContent   = refVal;
+
+  /* Detail block */
+  var rows = [
+    ['Check-in',   fmtDate(data.check_in)  + '&nbsp;&nbsp;<span style="opacity:0.5;font-size:0.8em;">(from 14:00)</span>'],
+    ['Check-out',  fmtDate(data.check_out) + '&nbsp;&nbsp;<span style="opacity:0.5;font-size:0.8em;">(by 11:00)</span>'],
+    ['Duration',   nightStr],
+    ['Payment',    'Monobank card'],
+    ['Total paid', '<span class="detail-total">' + amount + '</span>'],
+  ];
+  var html = rows.map(function(r) {
+    return '<div class="detail-row"><span class="detail-label">' + r[0] +
+           '</span><span class="detail-value">' + r[1] + '</span></div>';
+  }).join('');
+  document.getElementById('conf-detail').innerHTML = html;
+
+  /* Localise labels */
+  applyLang(getLang(), data);
+
+  /* GA4 conversion — fires once */
+  if (!gaFired) {
+    gaFired = true;
+    gtag('event', 'conversion', {
+      send_to:        'AW-18006989631',
+      value:          data.base_uah || 0,
+      currency:       'UAH',
+      transaction_id: refVal
+    });
+    gtag('event', 'purchase', {
+      transaction_id: refVal,
+      value:          data.base_uah || 0,
+      currency:       'UAH',
+      items: [{
+        item_id:   'lfl-room',
+        item_name: data.room_name || 'Lustforlife Hotel Room',
+        price:     data.base_uah || 0,
+        quantity:  1
+      }]
+    });
+  }
+}
+
+/* ── Show processing screen ───────────────────────────────────────── */
+function showProcessing() {
+  document.getElementById('stateLoading').style.display    = 'none';
+  document.getElementById('stateConfirmed').style.display  = 'none';
+  document.getElementById('stateProcessing').style.display = 'flex';
+  document.getElementById('procRef').textContent = ref || '—';
+}
+
+/* ── Polling ──────────────────────────────────────────────────────── */
+async function checkStatus() {
+  if (!ref) {
+    // No ref — probably direct navigation
+    window.location.href = '/';
+    return;
+  }
+
+  try {
+    var r = await fetch('/api/payment/status.php?ref=' + encodeURIComponent(ref));
+    var d = await r.json();
+
+    if (!d.ok) {
+      window.location.href = '/';
+      return;
+    }
+
+    if (d.status === 'paid') {
+      clearTimeout(pollTimer);
+      showConfirmed(d);
+      return;
+    }
+
+    if (d.status === 'payment_failed' || d.status === 'expired') {
+      clearTimeout(pollTimer);
+      window.location.href = '/?payment=failed&ref=' + encodeURIComponent(ref) + '#booking';
+      return;
+    }
+
+    // Still pending — keep polling
+    polls++;
+    if (polls < maxPolls) {
+      showProcessing();
+      pollTimer = setTimeout(checkStatus, 2000);
+    } else {
+      // 40 s elapsed — Monobank webhook may still arrive later
+      showProcessing();
+    }
+
+  } catch(e) {
+    polls++;
+    if (polls < maxPolls) {
+      pollTimer = setTimeout(checkStatus, 2000);
+    }
+  }
+}
+
+/* ── Translations ─────────────────────────────────────────────────── */
+var T = {
+  en: {
+    subtitle:  'Family Hotel · Black Sea',
+    heading:   'Booking <em>Confirmed</em>',
+    message:   'Thank you for choosing <strong>Lustforlife</strong>.<br>Your payment has been received and your reservation is confirmed. We look forward to welcoming you.',
+    btn_home:  'Back to Home',
+    btn_acct:  'My Bookings',
+    cancel:    'Free cancellation up to 72 hours before check-in. See our <a href="/terms.html">Terms &amp; Refund Policy</a>.',
+  },
+  ua: {
+    subtitle:  'Сімейний готель · Чорне море',
+    heading:   'Бронювання <em>підтверджено</em>',
+    message:   'Дякуємо, що обрали <strong>Lustforlife</strong>.<br>Оплату отримано, ваше бронювання підтверджено. Чекаємо на вас!',
+    btn_home:  'На головну',
+    btn_acct:  'Мої бронювання',
+    cancel:    'Безкоштовне скасування за 72+ годин до заїзду. Дивіться <a href="/terms.html">Умови та повернення</a>.',
+  },
+  od: {
+    subtitle:  'Сімейний готель · Чорне море',
+    heading:   'Бронювання <em>підтверджено</em>',
+    message:   'Дякуємо, що обрали <strong>Lustforlife</strong>.<br>Оплату отримано, ваше бронювання підтверджено. Чекаємо на вас!',
+    btn_home:  'На головну',
+    btn_acct:  'Мої бронювання',
+    cancel:    'Безкоштовне скасування за 72+ годин до заїзду. Дивіться <a href="/terms.html">Умови та повернення</a>.',
+  },
+  fr: {
+    subtitle:  'Hôtel familial · Mer Noire',
+    heading:   'Réservation <em>confirmée</em>',
+    message:   'Merci d\'avoir choisi <strong>Lustforlife</strong>.<br>Votre paiement a été reçu et votre réservation est confirmée. Nous avons hâte de vous accueillir.',
+    btn_home:  'Retour à l\'accueil',
+    btn_acct:  'Mes réservations',
+    cancel:    'Annulation gratuite jusqu\'à 72 heures avant l\'arrivée. Voir nos <a href="/terms.html">Conditions et remboursements</a>.',
+  },
+  nl: {
+    subtitle:  'Familiehotel · Zwarte Zee',
+    heading:   'Boeking <em>bevestigd</em>',
+    message:   'Bedankt voor uw keuze voor <strong>Lustforlife</strong>.<br>Uw betaling is ontvangen en uw reservering is bevestigd. We kijken ernaar uit u te verwelkomen.',
+    btn_home:  'Terug naar home',
+    btn_acct:  'Mijn boekingen',
+    cancel:    'Gratis annulering tot 72 uur voor aankomst. Zie onze <a href="/terms.html">Voorwaarden en terugbetaling</a>.',
+  },
+};
+
+function applyLang(lang, data) {
+  var t = T[lang] || T.en;
+  var sub = document.getElementById('conf-subtitle');
+  var h   = document.getElementById('conf-heading');
+  var msg = document.getElementById('conf-message');
+  var bh  = document.getElementById('conf-btn-home');
+  var ba  = document.getElementById('conf-btn-account');
+  if (sub) sub.textContent  = t.subtitle;
+  if (h)   h.innerHTML      = t.heading;
+  if (msg) msg.innerHTML    = t.message;
+  if (bh)  bh.textContent   = t.btn_home;
+  if (ba)  ba.textContent   = t.btn_acct;
+  var cn = document.getElementById('conf-cancel-note');
+  if (cn && t.cancel) cn.innerHTML = t.cancel;
+}
+
+// Start polling immediately
+checkStatus();
+</script>
+
+</body>
+</html>

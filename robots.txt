@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /lfl-hq/
+Disallow: /api/
+Disallow: /includes/
+Disallow: /test/
+Disallow: /data/
+Disallow: /bookings_data/
+
+Sitemap: https://lustforlifeodessa.com/sitemap.xml

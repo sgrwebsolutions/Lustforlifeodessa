@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T3KSWL1WJD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T3KSWL1WJD');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ==================== FULL FAVICON BLOCK ==================== -->
+<link rel="apple-touch-icon" sizes="180x180" href="/my-favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/my-favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/my-favicon/favicon-16x16.png">
+<link rel="shortcut icon" href="/my-favicon/favicon.ico">
+<link rel="manifest" href="/my-favicon/site.webmanifest">
+<meta name="theme-color" content="#1B3A4B">
+<!-- ==================== END FAVICON BLOCK ==================== -->
+<title>Verify Email — Lustforlife</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#1B3A4B;--gold:#C8A96E;--sand:#F5F1EB;--white:#FEFCF9;--text:#3D3529;--text-light:#7A7062;--red:#C0392B;--green:#27AE60;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--sand);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+.topbar{background:var(--sea);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+.topbar a.logo{color:var(--gold);text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:1.4rem;}
+.lang-row{display:flex;gap:0.55rem;align-items:center;}
+.plang{font-size:0.65rem;letter-spacing:0.1em;color:rgba(255,255,255,0.4);cursor:pointer;text-decoration:none;transition:color 0.2s;}
+.plang:hover{color:rgba(255,255,255,0.75);}
+.page-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem;}
+.card{background:var(--white);padding:3rem;max-width:480px;width:100%;text-align:center;box-shadow:0 2px 15px rgba(0,0,0,0.05);}
+.card .icon{font-size:4rem;margin-bottom:1rem;}
+.card h1{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--sea);margin-bottom:0.5rem;}
+.card p{color:var(--text-light);font-size:0.9rem;line-height:1.7;}
+.card a{display:inline-block;margin-top:1.5rem;padding:0.8rem 2rem;background:var(--sea);color:white;text-decoration:none;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;}
+.card a:hover{background:#2E5A6E;}
+.err{color:var(--red);}
+.ok{color:var(--green);}
+.spinner{width:40px;height:40px;border:3px solid var(--sand);border-top:3px solid var(--sea);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1rem;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@media(max-width:480px){
+  .card{padding:2rem 1.5rem;}
+  body{padding:1rem;}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../" class="logo">Lustforlife</a>
+  <div class="lang-row">
+    <a onclick="setPageLang('en')" class="plang" id="pl-en">EN</a>
+    <a onclick="setPageLang('ua')" class="plang" id="pl-ua">UA</a>
+    <a onclick="setPageLang('od')" class="plang" id="pl-od">ОД</a>
+    <a onclick="setPageLang('fr')" class="plang" id="pl-fr">FR</a>
+    <a onclick="setPageLang('nl')" class="plang" id="pl-nl">NL</a>
+  </div>
+</div>
+<div class="page-body">
+<div class="card" id="card">
+  <div class="spinner" id="spinner"></div>
+  <h1 id="title" data-i18n="ver_title">Verifying...</h1>
+  <p id="message" data-i18n="ver_msg">Please wait while we verify your email.</p>
+</div>
+<script>
+var _verLang = 'en';
+var T_VER = {
+  en: {
+    ver_title:'Verifying...', ver_msg:'Please wait while we verify your email.',
+    inv_title:'Invalid Link', inv_msg:'This verification link is invalid.',
+    ok_title:'Email Verified!', ok_msg:'Your account is now active. You can log in and start booking your stay at Lustforlife.',
+    ok_btn:'Go to Website & Log In',
+    fail_title:'Verification Failed', fail_default:'This link may be expired or invalid.',
+    conn_title:'Connection Error', conn_msg:'Could not verify. Please try again later.',
+    back_btn:'Back to website'
+  },
+  ua: {
+    ver_title:'Перевірка...', ver_msg:'Будь ласка, зачекайте — перевіряємо вашу email адресу.',
+    inv_title:'Недійсне посилання', inv_msg:'Це посилання для підтвердження недійсне.',
+    ok_title:'Email підтверджено!', ok_msg:'Ваш акаунт активовано. Ви можете увійти та розпочати бронювання у Lustforlife.',
+    ok_btn:'На сайт та Увійти',
+    fail_title:'Підтвердження не вдалося', fail_default:'Посилання могло застаріти або є недійсним.',
+    conn_title:'Помилка з\'єднання', conn_msg:'Не вдалося перевірити. Спробуйте пізніше.',
+    back_btn:'Назад на сайт'
+  },
+  od: {
+    ver_title:'Перевіряємо...', ver_msg:'Зачекайте, перевіряємо ваш email.',
+    inv_title:'Погане посилання', inv_msg:'Це посилання не підходить.',
+    ok_title:'Email підтверджено!', ok_msg:'Акаунт активовано. Можна входити та бронювати у Lustforlife.',
+    ok_btn:'На сайт та Увійти',
+    fail_title:'Не вийшло підтвердити', fail_default:'Посилання могло застаріти.',
+    conn_title:'Помилка з\'єднання', conn_msg:'Не вдалося перевірити. Спробуйте пізніше.',
+    back_btn:'Назад на сайт'
+  },
+  fr: {
+    ver_title:'Vérification...', ver_msg:'Veuillez patienter pendant la vérification de votre e-mail.',
+    inv_title:'Lien invalide', inv_msg:'Ce lien de vérification est invalide.',
+    ok_title:'E-mail vérifié !', ok_msg:'Votre compte est maintenant actif. Vous pouvez vous connecter et commencer à réserver chez Lustforlife.',
+    ok_btn:'Aller au site & Se connecter',
+    fail_title:'Échec de la vérification', fail_default:'Ce lien est peut-être expiré ou invalide.',
+    conn_title:'Erreur de connexion', conn_msg:'Impossible de vérifier. Veuillez réessayer plus tard.',
+    back_btn:'Retour au site'
+  },
+  nl: {
+    ver_title:'Verifiëren...', ver_msg:'Even geduld terwijl we uw e-mail verifiëren.',
+    inv_title:'Ongeldige link', inv_msg:'Deze verificatielink is ongeldig.',
+    ok_title:'E-mail geverifieerd!', ok_msg:'Uw account is nu actief. U kunt inloggen en uw verblijf bij Lustforlife boeken.',
+    ok_btn:'Naar website & Inloggen',
+    fail_title:'Verificatie mislukt', fail_default:'Deze link is mogelijk verlopen of ongeldig.',
+    conn_title:'Verbindingsfout', conn_msg:'Kon niet verifiëren. Probeer het later opnieuw.',
+    back_btn:'Terug naar website'
+  }
+};
+function tv(key) {
+  return (T_VER[_verLang] && T_VER[_verLang][key]) || (T_VER['en'] && T_VER['en'][key]) || key;
+}
+function setPageLang(lang) {
+  if (!T_VER[lang]) lang = 'en';
+  _verLang = lang;
+  try { localStorage.setItem('lfl_lang', lang); localStorage.setItem('lustforlife_lang', lang); } catch(e) {}
+  document.querySelectorAll('.plang').forEach(function(a) { a.style.color = 'rgba(255,255,255,0.4)'; });
+  var hl = document.getElementById('pl-' + lang);
+  if (hl) hl.style.color = '#C8A96E';
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var k = el.getAttribute('data-i18n'); if (tv(k) !== k) el.textContent = tv(k);
+  });
+}
+function initPageLang() {
+  var lang = 'en';
+  try { lang = localStorage.getItem('lfl_lang') || localStorage.getItem('lustforlife_lang') || 'en'; } catch(e) {}
+  if (!T_VER[lang]) lang = 'en';
+  setPageLang(lang);
+}
+initPageLang();
+
+async function verify() {
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get('token');
+  const card = document.getElementById('card');
+
+  if (!token) {
+    document.getElementById('spinner').style.display = 'none';
+    document.getElementById('title').textContent = tv('inv_title');
+    document.getElementById('title').className = 'err';
+    document.getElementById('message').textContent = tv('inv_msg');
+    card.innerHTML += '<a href="../">' + tv('back_btn') + '</a>';
+    return;
+  }
+
+  try {
+    const r = await fetch('../api/auth.php?action=verify&token=' + token);
+    const d = await r.json();
+    document.getElementById('spinner').style.display = 'none';
+
+    if (d.success) {
+      card.innerHTML = '<div class="icon">✅</div><h1>' + tv('ok_title') + '</h1><p>' + tv('ok_msg') + '</p><a href="../">' + tv('ok_btn') + '</a>';
+    } else {
+      card.innerHTML = '<div class="icon">❌</div><h1 class="err">' + tv('fail_title') + '</h1><p>' + (d.error || tv('fail_default')) + '</p><a href="../">' + tv('back_btn') + '</a>';
+    }
+  } catch(e) {
+    document.getElementById('spinner').style.display = 'none';
+    card.innerHTML = '<div class="icon">⚠️</div><h1>' + tv('conn_title') + '</h1><p>' + tv('conn_msg') + '</p><a href="../">' + tv('back_btn') + '</a>';
+  }
+}
+verify();
+
+</script>
+</div>
+<div style="text-align:center;padding:1.5rem;font-size:0.75rem;letter-spacing:0.06em;color:#C4B8A5;font-weight:500;">Web Design &amp; Development by <a href="mailto:sgrwebsolutions@gmail.com" style="color:#D4BE8E;text-decoration:underline;text-underline-offset:3px;transition:color 0.2s;" onmouseover="this.style.color='#FEFCF9'" onmouseout="this.style.color='#D4BE8E'">SGRWebSolutions</a></div>
+</body>
+</html>
