@@ -1,6 +1,7 @@
 {
-  "name": "MyWebSite",
-  "short_name": "MySite",
+  "name": "Lustforlife Odessa",
+  "short_name": "Lustforlife",
+  "description": "Boutique family hotel near the Black Sea in Odessa.",
   "icons": [
     {
       "src": "/my-favicon/web-app-manifest-192x192.png",
@@ -15,7 +16,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#1B3A4B",
+  "background_color": "#F8F4EF",
   "display": "standalone"
 }

@@ -7,4 +7,4 @@ Disallow: /test/
 Disallow: /data/
 Disallow: /bookings_data/
 
-Sitemap: https://lustforlifeodessa.com/sitemap.xml
+Sitemap: https://www.lustforlifeodessa.com/sitemap.xml
